@@ -1122,4 +1122,17 @@
         if (!name || !email || !subject || !message) {
           formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-500 border border-rose-500/30';
           formFeedback.textContent = 'Please fill in all fields before sending.';
-          formFeedback.classList
+          formFeedback.classList.remove('hidden');
+          return;
+        }
+        formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
+        formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your message regarding "<em>${subject}</em>" has been recorded.`;
+        formFeedback.classList.remove('hidden');
+        contactForm.reset();
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    })();
+  </script>
+</body>
+</html>
