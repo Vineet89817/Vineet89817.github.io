@@ -130,8 +130,9 @@
   <header class="sticky top-0 z-50 glass-nav">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
       <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
-        <img src="./vineet.jpg" alt="Vineet Kumar"
-          class="w-9 h-9 rounded-xl object-cover border border-brand-500/40 shadow-md group-hover:scale-105 transition-transform" />
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
+          VK
+        </div>
         <div class="flex flex-col">
           <span class="font-bold text-base tracking-tight leading-none">Vineet Kumar</span>
           <span class="text-[11px] font-mono text-brand-500 dark:text-brand-400">portfolio.2026</span>
@@ -280,16 +281,8 @@
               </div>
 
               <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-slate-950 text-slate-200">
-                <div class="flex items-center gap-3.5 mb-4 pb-3 border-b border-slate-800 font-sans">
-                  <img src="./vineet.jpg" alt="Vineet Kumar Portrait"
-                    class="w-14 h-14 rounded-xl object-cover border border-brand-500/40 shadow-md shrink-0" />
-                  <div>
-                    <div class="font-bold text-sm text-white">Vineet Kumar</div>
-                    <div class="text-xs text-slate-400">B.Tech CSE (AI &amp; ML) &bull; MIPS Kanpur</div>
-                  </div>
-                </div>
 <pre><code><span class="text-indigo-400">class</span> <span class="text-amber-300">DeveloperProfile</span>:
-    <span class="text-indigo-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-rose-300">self</span>):
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">_init_</span>(<span class="text-rose-300">self</span>):
         <span class="text-rose-300">self</span>.name = <span class="text-emerald-400">"Vineet Kumar"</span>
         <span class="text-rose-300">self</span>.college = <span class="text-emerald-400">"MIPS Kanpur"</span>
         <span class="text-rose-300">self</span>.cgpa = <span class="text-amber-300">7.51</span>
@@ -1049,13 +1042,13 @@
         modalBody.innerHTML = `
           <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 font-medium">${project.summary}</p>
           <ul class="space-y-2 list-disc pl-5 text-sm">
-            ${project.architecture.map(item => `<li>${item}</li>`).join('')}
+            ${project.architecture.map(item => ⁠ <li>${item}</li> ⁠).join('')}
           </ul>
         `;
         modalFooter.innerHTML = `
           <button type="button" id="modal-dismiss" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700">Close</button>
           ${project.interactiveDemo === 'fake-news' ? '<button type="button" id="modal-open-fakenews" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">Launch Live Demo</button>' : ''}
-          ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-accent-500 text-slate-950">Open Live Demo</a>` : ''}
+          ${project.liveUrl ? ⁠ <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-accent-500 text-slate-950">Open Live Demo</a> ⁠ : ''}
           <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">GitHub</a>
         `;
         showModal();
@@ -1129,17 +1122,4 @@
         if (!name || !email || !subject || !message) {
           formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-500 border border-rose-500/30';
           formFeedback.textContent = 'Please fill in all fields before sending.';
-          formFeedback.classList.remove('hidden');
-          return;
-        }
-        formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
-        formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your message regarding "<em>${subject}</em>" has been recorded.`;
-        formFeedback.classList.remove('hidden');
-        contactForm.reset();
-      });
-
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-    })();
-  </script>
-</body>
-</html>
+          formFeedback.classList
