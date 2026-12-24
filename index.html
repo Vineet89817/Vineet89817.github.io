@@ -75,7 +75,6 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Glassmorphic Navbar */
     .glass-nav {
       background: var(--glass-bg);
       backdrop-filter: blur(14px);
@@ -83,7 +82,6 @@
       border-bottom: 1px solid var(--border-color);
     }
 
-    /* Elevated Adaptive Cards */
     .surface-card {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
@@ -97,7 +95,6 @@
       box-shadow: 0 18px 40px -12px var(--glow-color);
     }
 
-    /* Ambient Mesh Background */
     .hero-grid-bg {
       background-image:
         radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.16), transparent 42%),
@@ -107,7 +104,6 @@
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
-    /* Typing Cursor Animation */
     .cursor-blink {
       display: inline-block;
       width: 2px;
@@ -123,7 +119,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Scroll Reveal Utility */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -135,28 +130,16 @@
       transform: translateY(0);
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #6366f1;
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-500 selection:text-white">
 
-  <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
   <header class="sticky top-0 z-50 glass-nav">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
-      <!-- Brand Logo -->
       <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
           VK
@@ -167,7 +150,6 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#home" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
         <a href="#skills" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
@@ -176,22 +158,18 @@
         <a href="#contact" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
       </div>
 
-      <!-- Right Controls: Theme Toggle, GitHub Quick Link & Mobile Menu Button -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Theme Toggle Button -->
         <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode"
           class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-colors">
           <i id="theme-icon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
         </button>
 
-        <!-- Direct GitHub Header CTA -->
         <a href="https://github.com/Vineet89817" target="_blank" rel="noopener noreferrer"
           class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity shadow-sm">
           <i class="fa-brands fa-github text-sm"></i>
           <span>GitHub</span>
         </a>
 
-        <!-- Mobile Hamburger Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
           class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-colors">
           <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
@@ -199,7 +177,6 @@
       </div>
     </nav>
 
-    <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/80 px-4 pt-3 pb-5 space-y-2 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg">
       <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Home</a>
       <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
@@ -218,14 +195,10 @@
   </header>
 
   <main>
-    <!-- ==================== 2. HERO SECTION ==================== -->
     <section id="home" class="hero-grid-bg relative pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-
-          <!-- Left Column: Intro, Dynamic Typing, CTAs & Socials -->
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <!-- Developer Status Badge -->
             <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/25">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
@@ -234,25 +207,21 @@
               <span>B.Tech CSE (AI/ML) &bull; Final Year &bull; Kanpur, IN</span>
             </div>
 
-            <!-- Main Headline -->
             <div class="space-y-3">
               <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
                 Hi, I'm <span class="bg-gradient-to-r from-brand-500 via-indigo-400 to-accent-400 bg-clip-text text-transparent">Vineet Kumar</span>
               </h1>
 
-              <!-- Dynamic Typing Role Subtitle -->
               <div class="h-9 sm:h-10 flex items-center justify-center lg:justify-start text-lg sm:text-2xl font-mono font-semibold text-slate-700 dark:text-slate-200">
                 <span class="text-brand-500 mr-2">&gt;</span>
                 <span id="typed-role">AI/ML Engineer</span><span class="cursor-blink" aria-hidden="true"></span>
               </div>
             </div>
 
-            <!-- Concise Bio -->
             <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Final-year Computer Science &amp; Engineering undergraduate specializing in <strong class="font-semibold text-slate-800 dark:text-slate-200">Artificial Intelligence, Computer Vision, and Scalable Web Systems</strong>. Passionate about building intelligent, real-time software solutions and deploying clean web experiences on GitHub Pages.
             </p>
 
-            <!-- Primary & Secondary CTA Buttons -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
               <a href="#projects"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-indigo-500 shadow-lg shadow-brand-500/25 transition-all">
@@ -273,7 +242,6 @@
               </button>
             </div>
 
-            <!-- Direct GitHub & LinkedIn Integration Bar -->
             <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm">
               <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Connect:</span>
               <a href="https://github.com/Vineet89817" target="_blank" rel="noopener noreferrer"
@@ -289,10 +257,8 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Code / Terminal Profile Card -->
           <div class="lg:col-span-5">
             <div class="surface-card rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800">
-              <!-- Terminal Window Header -->
               <div class="px-4 py-3 bg-slate-100/90 dark:bg-slate-900/95 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -303,7 +269,6 @@
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">READY</span>
               </div>
 
-              <!-- Terminal Body -->
               <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-slate-950 text-slate-200">
 <pre><code><span class="text-indigo-400">class</span> <span class="text-amber-300">DeveloperProfile</span>:
     <span class="text-indigo-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-rose-300">self</span>):
@@ -322,7 +287,6 @@
         <span class="text-indigo-400">return</span> <span class="text-emerald-400">"Open to SDE & AI/ML Roles"</span></code></pre>
               </div>
 
-              <!-- Quick Metrics Footer -->
               <div class="grid grid-cols-3 divide-x divide-slate-200 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-900/70 text-center py-3.5">
                 <div>
                   <div class="text-base sm:text-lg font-extrabold text-brand-500">6+</div>
@@ -339,15 +303,12 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. TECHNICAL SKILLS SECTION ==================== -->
     <section id="skills" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
         <div class="text-center max-w-2xl mx-auto mb-14 reveal">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Technical Arsenal</span>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Skills &amp; Technologies</h2>
@@ -356,9 +317,7 @@
           </p>
         </div>
 
-        <!-- 3 Categorized Skill Cards -->
         <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Category 1: Programming Languages -->
           <div class="surface-card rounded-2xl p-6 sm:p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-code"></i>
@@ -374,7 +333,6 @@
             </div>
           </div>
 
-          <!-- Category 2: AI/ML & Computer Vision -->
           <div class="surface-card rounded-2xl p-6 sm:p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-accent-500/10 text-accent-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-brain"></i>
@@ -390,7 +348,6 @@
             </div>
           </div>
 
-          <!-- Category 3: Web & Cloud -->
           <div class="surface-card rounded-2xl p-6 sm:p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-cloud"></i>
@@ -410,10 +367,8 @@
       </div>
     </section>
 
-    <!-- ==================== 4. FEATURED PROJECTS SECTION ==================== -->
     <section id="projects" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 border-y border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header & Filter Controls -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
           <div>
             <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Engineering Portfolio</span>
@@ -423,7 +378,6 @@
             </p>
           </div>
 
-          <!-- Interactive Category Filter Pills -->
           <div class="inline-flex p-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start md:self-auto" role="tablist" aria-label="Project Category Filters">
             <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all">
               All (6)
@@ -437,12 +391,10 @@
           </div>
         </div>
 
-        <!-- Projects Grid -->
         <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
       </div>
     </section>
 
-    <!-- ==================== 5. CERTIFICATIONS & ACHIEVEMENTS ==================== -->
     <section id="achievements" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal">
@@ -517,7 +469,6 @@
       </div>
     </section>
 
-    <!-- ==================== 6. PROFESSIONAL NETWORKING & CONTACT ==================== -->
     <section id="contact" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 border-t border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal">
@@ -529,7 +480,6 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Column -->
           <div class="lg:col-span-5 space-y-4 reveal">
             <div class="surface-card rounded-2xl p-5">
               <div class="flex items-center justify-between gap-3">
@@ -564,6 +514,20 @@
                 </div>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-accent-500 transition-colors"></i>
+            </a>
+
+            <a href="https://github.com/Vineet89817/Online-exam-proctor" target="_blank" rel="noopener noreferrer"
+              class="surface-card rounded-2xl p-5 flex items-center justify-between group block">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-eye"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold group-hover:text-brand-500 transition-colors">Online Exam Proctor Repo</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">OpenCV &amp; computer vision proctoring code</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-brand-500 transition-colors"></i>
             </a>
 
             <a href="https://github.com/Vineet89817" target="_blank" rel="noopener noreferrer"
@@ -605,7 +569,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Contact Form -->
           <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 reveal">
             <h3 class="text-lg font-bold mb-1">Send a Direct Message</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Have a project idea, internship role, or question? Drop a note below.</p>
@@ -650,7 +613,6 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="py-8 border-t border-slate-200/70 dark:border-slate-800/70 text-center sm:text-left">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-xs text-slate-500 dark:text-slate-400">
@@ -659,6 +621,9 @@
       <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
         <a href="https://vineet89817.github.io/ai-interview-assistant/" target="_blank" rel="noopener noreferrer" aria-label="AI Interview Assistant" class="hover:text-accent-500 transition-colors">
           <i class="fa-solid fa-microphone-lines text-lg"></i>
+        </a>
+        <a href="https://github.com/Vineet89817/Online-exam-proctor" target="_blank" rel="noopener noreferrer" aria-label="Online Exam Proctor" class="hover:text-brand-500 transition-colors">
+          <i class="fa-solid fa-eye text-lg"></i>
         </a>
         <a href="https://github.com/Vineet89817" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-brand-500 transition-colors">
           <i class="fa-brands fa-github text-lg"></i>
@@ -674,7 +639,6 @@
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE PROJECT & RESUME MODAL ==================== -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="surface-card w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl">
       <div class="px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
@@ -693,7 +657,6 @@
     </div>
   </div>
 
-  <!-- ==================== VANILLA JAVASCRIPT LOGIC ==================== -->
   <script>
     (function () {
       'use strict';
@@ -789,341 +752,3 @@
           accent: 'from-accent-500 to-teal-600',
           summary: 'Multimodal mock interview platform with resume keyword extraction, WebRTC & vision telemetry, Indian English/Hindi TTS, live WPM pacing feedback, and evaluation reports.',
           tech: ['WebRTC', 'Speech AI', 'MediaPipe CV', 'Evaluation Dashboard'],
-          architecture: [
-            'Extracts resume skills dynamically to tailor role-specific technical questions across AI/ML, Full-Stack, Frontend, and PM tracks.',
-            'Supports Indian English (en-IN) and Hindi (hi-IN) voice prompts, live microphone transcription, and real-time WPM / filler-word coaching.',
-            'Generates downloadable .txt and printable PDF performance reports plus a Viva defense guide.'
-          ],
-          liveUrl: 'https://vineet89817.github.io/ai-interview-assistant/',
-          repoUrl: 'https://github.com/Vineet89817/ai-interview-assistant'
-        },
-        {
-          id: 'exam-proctoring',
-          title: 'Online Exam Proctoring System',
-          category: 'ai-ml',
-          categoryLabel: 'AI / Computer Vision',
-          icon: 'fa-eye',
-          accent: 'from-brand-500 to-indigo-600',
-          summary: 'Real-time automated exam integrity monitor leveraging facial landmark tracking, head-pose estimation, and multi-person detection.',
-          tech: ['Python', 'OpenCV', 'MediaPipe', 'Computer Vision'],
-          architecture: [
-            'Implemented real-time webcam frame pipeline using OpenCV and MediaPipe Face Mesh (468 landmarks) to track gaze direction and head orientation.',
-            'Engineered automated anomaly triggers for tab/window switching, multiple faces in frame, and prolonged candidate absence.',
-            'Optimized frame-processing latency to maintain smooth 25+ FPS inference on standard CPU hardware.'
-          ],
-          repoUrl: 'https://github.com/Vineet89817'
-        },
-        {
-          id: 'fake-news-detection',
-          title: 'Fake News Detection Using Machine Learning',
-          category: 'ai-ml',
-          categoryLabel: 'NLP / Machine Learning',
-          icon: 'fa-newspaper',
-          accent: 'from-emerald-500 to-teal-600',
-          summary: 'End-to-end NLP classification pipeline that analyzes news articles and headlines to distinguish credible journalism from misinformation.',
-          tech: ['Python', 'NLP', 'Scikit-Learn', 'TF-IDF'],
-          architecture: [
-            'Built a text preprocessing pipeline featuring tokenization, stop-word removal, lemmatization, and TF-IDF n-gram vectorization.',
-            'Benchmarked Passive Aggressive Classifier, Logistic Regression, and Multinomial Naive Bayes models on labeled news corpora.',
-            'Evaluated precision, recall, and F1-scores via confusion matrices to minimize false positives on real-world headlines.'
-          ],
-          repoUrl: 'https://github.com/Vineet89817'
-        },
-        {
-          id: 'face-detection-haar',
-          title: 'Face Detection System with Haar Cascade Classifier',
-          category: 'ai-ml',
-          categoryLabel: 'Computer Vision',
-          icon: 'fa-face-viewfinder',
-          accent: 'from-sky-500 to-blue-600',
-          summary: 'Lightweight, low-latency human face localization engine engineered for real-time video streams and static image batches.',
-          tech: ['Python', 'OpenCV', 'Haar Cascades', 'NumPy'],
-          architecture: [
-            'Utilized OpenCV Haar Feature-based Cascade Classifiers with integral image representations for rapid multi-scale face detection.',
-            'Tuned scaleFactor and minNeighbors hyperparameters to balance detection sensitivity against false-positive bounding boxes.',
-            'Designed modular ROI (Region of Interest) extraction hooks for downstream attendance or recognition modules.'
-          ],
-          repoUrl: 'https://github.com/Vineet89817'
-        },
-        {
-          id: 'sih-travel-system',
-          title: 'SIH Travel Management System',
-          category: 'web',
-          categoryLabel: 'Full-Stack & Systems',
-          icon: 'fa-route',
-          accent: 'from-amber-500 to-orange-600',
-          summary: 'Smart India Hackathon architecture designed for concurrency-safe seat booking, itinerary scheduling, and resilient transaction handling.',
-          tech: ['Concurrency-Safe Architecture', 'SQL', 'JavaScript', 'System Design'],
-          architecture: [
-            'Architected atomic booking workflows using database row-level locking and idempotent request tokens to prevent double-booking under concurrent load.',
-            'Designed normalized relational schemas for multi-leg transit routes, dynamic seat inventory, and real-time booking status updates.',
-            'Built responsive traveler and operator dashboards for streamlined ticket verification and route analytics.'
-          ],
-          repoUrl: 'https://github.com/Vineet89817'
-        },
-        {
-          id: 'portfolio-2026',
-          title: 'Personal Portfolio Website 2026',
-          category: 'web',
-          categoryLabel: 'Frontend & Cloud Hosting',
-          icon: 'fa-laptop-code',
-          accent: 'from-purple-500 to-pink-600',
-          summary: 'Responsive, zero-dependency developer portfolio engineered with semantic HTML5, modern CSS3, and vanilla JS hosted on GitHub Pages.',
-          tech: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
-          architecture: [
-            'Designed and developed a mobile-first responsive UI with adaptive dark/light theme persistence and glassmorphic navigation.',
-            'Showcased categorized technical skills, interactive project filtering, and verified academic certifications.',
-            'Integrated direct GitHub and LinkedIn networking workflows with zero-build static deployment on GitHub Pages.'
-          ],
-          repoUrl: 'https://github.com/Vineet89817'
-        }
-      ];
-
-      const projectsGrid = document.getElementById('projects-grid');
-      const filterBtns = document.querySelectorAll('.filter-btn');
-
-      function renderProjects(filter = 'all') {
-        const filtered = filter === 'all'
-          ? projectsData
-          : projectsData.filter(p => p.category === filter);
-
-        projectsGrid.innerHTML = filtered.map(project => `
-          <article class="surface-card rounded-2xl p-6 flex flex-col justify-between group">
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-4">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${project.accent} text-white flex items-center justify-center text-lg shadow-md">
-                  <i class="fa-solid ${project.icon}"></i>
-                </div>
-                <span class="text-[11px] font-mono font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  ${project.categoryLabel}
-                </span>
-              </div>
-
-              <h3 class="text-lg font-bold mb-2 group-hover:text-brand-500 transition-colors">
-                ${project.title}
-              </h3>
-
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
-                ${project.summary}
-              </p>
-            </div>
-
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-5">
-                ${project.tech.map(t => `
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-brand-500/10 text-brand-600 dark:text-brand-400">
-                    ${t}
-                  </span>
-                `).join('')}
-              </div>
-
-              <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
-                <button type="button" data-project-id="${project.id}"
-                  class="open-project-btn inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-                  <span>Details</span>
-                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </button>
-
-                <div class="flex items-center gap-3">
-                  ${project.liveUrl ? `
-                    <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-xs font-semibold text-accent-500 hover:underline">
-                      <span>Live Demo</span>
-                      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
-                  ` : ''}
-                  <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View ${project.title} on GitHub"
-                    class="text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
-                    <i class="fa-brands fa-github mr-1"></i>Code
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        `).join('');
-
-        document.querySelectorAll('.open-project-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const proj = projectsData.find(p => p.id === btn.dataset.projectId);
-            if (proj) openProjectModal(proj);
-          });
-        });
-      }
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => {
-            b.classList.remove('bg-brand-600', 'text-white');
-            b.classList.add('text-slate-600', 'dark:text-slate-300');
-          });
-          btn.classList.add('bg-brand-600', 'text-white');
-          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
-          renderProjects(btn.dataset.filter);
-        });
-      });
-
-      renderProjects('all');
-
-      const modal = document.getElementById('detail-modal');
-      const modalBadge = document.getElementById('modal-badge');
-      const modalTitle = document.getElementById('modal-title');
-      const modalBody = document.getElementById('modal-body');
-      const modalFooter = document.getElementById('modal-footer');
-      const closeModalBtn = document.getElementById('close-modal-btn');
-
-      function showModal() {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function hideModal() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-
-      function openProjectModal(project) {
-        modalBadge.textContent = project.categoryLabel.toUpperCase();
-        modalTitle.textContent = project.title;
-        modalBody.innerHTML = `
-          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 font-medium">${project.summary}</p>
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Key Technical Highlights</h4>
-            <ul class="space-y-2 list-disc pl-5 text-sm">
-              ${project.architecture.map(item => `<li>${item}</li>`).join('')}
-            </ul>
-          </div>
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technology Stack</h4>
-            <div class="flex flex-wrap gap-2">
-              ${project.tech.map(t => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-brand-500/10 text-brand-500">${t}</span>`).join('')}
-            </div>
-          </div>
-        `;
-        modalFooter.innerHTML = `
-          <button type="button" id="modal-dismiss" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
-          ${project.liveUrl ? `
-            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              <span>Open Live Demo</span>
-            </a>
-          ` : ''}
-          <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-500">
-            <i class="fa-brands fa-github"></i>
-            <span>View on GitHub</span>
-          </a>
-        `;
-        showModal();
-        document.getElementById('modal-dismiss').addEventListener('click', hideModal);
-      }
-
-      document.getElementById('open-resume-btn').addEventListener('click', () => {
-        modalBadge.textContent = 'RESUME SNAPSHOT';
-        modalTitle.textContent = 'Vineet Kumar — B.Tech CSE (AI/ML)';
-        modalBody.innerHTML = `
-          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1">
-            <div class="font-bold text-base text-slate-900 dark:text-white">Education</div>
-            <div class="text-sm">B.Tech in Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning) — Final Year</div>
-            <div class="text-xs font-mono text-slate-500">Kanpur, Uttar Pradesh, India</div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="font-bold text-slate-900 dark:text-white">Core Focus Areas</div>
-            <ul class="list-disc pl-5 space-y-1 text-sm">
-              <li><strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP pipelines.</li>
-              <li><strong>Software Engineering:</strong> Python, C/C++, Java, JavaScript, SQL, Concurrency-safe backend systems.</li>
-              <li><strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Cloud Computing, Git/GitHub Pages CI/CD.</li>
-            </ul>
-          </div>
-          <div class="space-y-1.5">
-            <div class="font-bold text-slate-900 dark:text-white">Highlights &amp; Assessments</div>
-            <p class="text-sm">GATE 2027 Aspirant &bull; HackerRank Algorithmic Problem Solving &bull; Amazon SDE &amp; HCLTech Campus Assessments.</p>
-          </div>
-        `;
-        modalFooter.innerHTML = `
-          <button type="button" id="modal-dismiss" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700">Close</button>
-          <a href="#contact" id="modal-contact-jump" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-500">
-            <span>Request Full PDF Resume</span>
-          </a>
-        `;
-        showModal();
-        document.getElementById('modal-dismiss').addEventListener('click', hideModal);
-        document.getElementById('modal-contact-jump').addEventListener('click', hideModal);
-      });
-
-      closeModalBtn.addEventListener('click', hideModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) hideModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) hideModal();
-      });
-
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      const emailText = document.getElementById('email-text').textContent.trim();
-      const copyFeedback = document.getElementById('copy-feedback');
-
-      copyEmailBtn.addEventListener('click', () => {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = emailText;
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          copyFeedback.classList.remove('hidden');
-          copyEmailBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Copied';
-          setTimeout(() => {
-            copyFeedback.classList.add('hidden');
-            copyEmailBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copy';
-          }, 2600);
-        } catch (err) {
-          copyFeedback.textContent = 'Email: ' + emailText;
-          copyFeedback.classList.remove('hidden');
-        }
-        document.body.removeChild(tempInput);
-      });
-
-      const contactForm = document.getElementById('contact-form');
-      const formFeedback = document.getElementById('form-feedback');
-
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const email = document.getElementById('sender-email').value.trim();
-        const subject = document.getElementById('sender-subject').value.trim();
-        const message = document.getElementById('sender-message').value.trim();
-
-        if (!name || !email || !subject || !message) {
-          formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-500 border border-rose-500/30';
-          formFeedback.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1.5"></i>Please fill in all fields before sending your message.';
-          formFeedback.classList.remove('hidden');
-          return;
-        }
-
-        formFeedback.className = 'p-3.5 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-500 border border-emerald-500/30';
-        formFeedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>Thank you, <strong>${name}</strong>! Your message regarding "<em>${subject}</em>" has been recorded. Vineet will respond via <strong>${email}</strong> shortly.`;
-        formFeedback.classList.remove('hidden');
-        contactForm.reset();
-      });
-
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('visible'));
-      }
-    })();
-  </script>
-</body>
-</html>
