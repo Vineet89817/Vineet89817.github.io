@@ -282,7 +282,7 @@
 
               <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-slate-950 text-slate-200">
 <pre><code><span class="text-indigo-400">class</span> <span class="text-amber-300">DeveloperProfile</span>:
-    <span class="text-indigo-400">def</span> <span class="text-sky-400">_init_</span>(<span class="text-rose-300">self</span>):
+    <span class="text-indigo-400">def</span> <span class="text-sky-400">__init__</span>(<span class="text-rose-300">self</span>):
         <span class="text-rose-300">self</span>.name = <span class="text-emerald-400">"Vineet Kumar"</span>
         <span class="text-rose-300">self</span>.college = <span class="text-emerald-400">"MIPS Kanpur"</span>
         <span class="text-rose-300">self</span>.cgpa = <span class="text-amber-300">7.51</span>
@@ -1042,13 +1042,13 @@
         modalBody.innerHTML = `
           <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 font-medium">${project.summary}</p>
           <ul class="space-y-2 list-disc pl-5 text-sm">
-            ${project.architecture.map(item => ⁠ <li>${item}</li> ⁠).join('')}
+            ${project.architecture.map(item => `<li>${item}</li>`).join('')}
           </ul>
         `;
         modalFooter.innerHTML = `
           <button type="button" id="modal-dismiss" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700">Close</button>
           ${project.interactiveDemo === 'fake-news' ? '<button type="button" id="modal-open-fakenews" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">Launch Live Demo</button>' : ''}
-          ${project.liveUrl ? ⁠ <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-accent-500 text-slate-950">Open Live Demo</a> ⁠ : ''}
+          ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-accent-500 text-slate-950">Open Live Demo</a>` : ''}
           <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">GitHub</a>
         `;
         showModal();
