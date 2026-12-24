@@ -544,6 +544,21 @@
               <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-pink-500 transition-colors"></i>
             </a>
 
+            <!-- Face Detection Live Demo -->
+            <a href="https://vineet89817.github.io/face-detection-haar/" target="_blank" rel="noopener noreferrer"
+              class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between group block">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-face-viewfinder"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold group-hover:text-sky-400 transition-colors">Face Detection (Haar Cascade)</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Live OpenCV.js webcam &amp; image detector</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+            </a>
+
             <!-- AI Interview Assistant -->
             <a href="https://vineet89817.github.io/ai-interview-assistant/" target="_blank" rel="noopener noreferrer"
               class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between group block">
@@ -1030,8 +1045,8 @@
           'institute', 'survey', 'percent', 'study', 'confirmed'
         ];
 
-        let fakeHits = sensationalTerms.filter(t => lower.includes(t));
-        let realHits = credibleTerms.filter(t => lower.includes(t));
+        const fakeHits = sensationalTerms.filter(t => lower.includes(t));
+        const realHits = credibleTerms.filter(t => lower.includes(t));
 
         const exclamations = (text.match(/!/g) || []).length;
         const capsWords = words.filter(w => w.length >= 4 && w === w.toUpperCase() && /[A-Z]/.test(w)).length;
