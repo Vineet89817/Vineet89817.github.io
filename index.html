@@ -43,24 +43,24 @@
   <style>
     :root {
       --bg-primary: #f8fafc;
-      --bg-secondary: rgba(255, 255, 255, 0.88);
+      --bg-secondary: rgba(255, 255, 255, 0.86);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --border-color: rgba(148, 163, 184, 0.25);
       --glass-bg: rgba(255, 255, 255, 0.78);
-      --card-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.1);
-      --glow-color: rgba(99, 102, 241, 0.22);
+      --card-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.1);
+      --glow-color: rgba(99, 102, 241, 0.24);
     }
 
     html.dark {
-      --bg-primary: #050811;
-      --bg-secondary: rgba(15, 23, 42, 0.78);
+      --bg-primary: #030610;
+      --bg-secondary: rgba(13, 20, 38, 0.76);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --border-color: rgba(148, 163, 184, 0.16);
-      --glass-bg: rgba(7, 11, 22, 0.76);
-      --card-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.7);
-      --glow-color: rgba(99, 102, 241, 0.34);
+      --glass-bg: rgba(5, 9, 20, 0.76);
+      --card-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.75);
+      --glow-color: rgba(99, 102, 241, 0.36);
     }
 
     body {
@@ -68,6 +68,17 @@
       color: var(--text-primary);
       transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
+      perspective: 1400px;
+    }
+
+    /* Full-Page Fixed 3D Ambient Background Canvas */
+    #global-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* Cinematic Top Progress Beam */
@@ -77,11 +88,11 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, #6366f1, #2dd4bf, #ec4899, #6366f1);
+      background: linear-gradient(90deg, #6366f1, #2dd4bf, #ec4899, #818cf8);
       background-size: 200% 100%;
-      animation: gradientFlow 3s linear infinite;
+      animation: gradientFlow 2.8s linear infinite;
       z-index: 60;
-      box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.85);
     }
 
     @keyframes gradientFlow {
@@ -116,34 +127,49 @@
     }
 
     /* Video-Style Moving Aurora Backdrop */
-    .aurora-stage {
-      position: relative;
-      isolation: isolate;
-    }
     .aurora-ribbon {
       position: absolute;
       inset: -35%;
       background:
-        radial-gradient(circle at 25% 30%, rgba(99, 102, 241, 0.24), transparent 45%),
-        radial-gradient(circle at 75% 25%, rgba(20, 184, 166, 0.22), transparent 45%),
-        radial-gradient(circle at 50% 75%, rgba(168, 85, 247, 0.16), transparent 50%);
-      filter: blur(45px);
-      animation: auroraMotion 14s ease-in-out infinite alternate;
-      z-index: -2;
+        radial-gradient(circle at 22% 28%, rgba(99, 102, 241, 0.28), transparent 45%),
+        radial-gradient(circle at 78% 24%, rgba(20, 184, 166, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.14), transparent 50%);
+      filter: blur(52px);
+      animation: auroraMotion 12s ease-in-out infinite alternate;
+      z-index: 0;
       pointer-events: none;
     }
     @keyframes auroraMotion {
-      0% { transform: translate(-4%, -3%) rotate(0deg) scale(1); }
-      50% { transform: translate(4%, 2%) rotate(4deg) scale(1.07); }
-      100% { transform: translate(-2%, 5%) rotate(-3deg) scale(1.03); }
+      0% { transform: translate(-5%, -3%) rotate(0deg) scale(1); }
+      50% { transform: translate(5%, 3%) rotate(5deg) scale(1.09); }
+      100% { transform: translate(-3%, 6%) rotate(-4deg) scale(1.04); }
+    }
+
+    /* 3D Perspective Grid Floor in Hero */
+    .cyber-floor {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.1) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      animation: gridDrift 18s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes gridDrift {
+      0% { transform: perspective(600px) rotateX(28deg) translateY(0px); }
+      100% { transform: perspective(600px) rotateX(28deg) translateY(56px); }
     }
 
     /* Interactive 3D Tilt & Glass Surface Card */
     .surface-card {
       position: relative;
       background-color: var(--bg-secondary);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       box-shadow: var(--card-shadow);
       transform-style: preserve-3d;
@@ -152,8 +178,8 @@
     }
 
     .surface-card:hover {
-      border-color: rgba(99, 102, 241, 0.65);
-      box-shadow: 0 24px 50px -12px var(--glow-color);
+      border-color: rgba(99, 102, 241, 0.7);
+      box-shadow: 0 26px 55px -12px var(--glow-color);
     }
 
     /* Cursor Spotlight Reflection */
@@ -165,9 +191,9 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(99, 102, 241, 0.18),
-        rgba(45, 212, 191, 0.06) 40%,
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.2),
+        rgba(45, 212, 191, 0.08) 40%,
         transparent 70%
       );
       opacity: 0;
@@ -183,11 +209,11 @@
     .cyber-frame {
       position: relative;
       border-radius: 1rem;
-      padding: 1.5px;
-      background: linear-gradient(120deg, #6366f1, #2dd4bf, #a855f7, #6366f1);
+      padding: 2px;
+      background: linear-gradient(120deg, #6366f1, #2dd4bf, #ec4899, #818cf8, #6366f1);
       background-size: 300% 300%;
-      animation: borderStream 5s linear infinite;
-      box-shadow: 0 25px 60px -15px rgba(99, 102, 241, 0.38);
+      animation: borderStream 4.5s linear infinite;
+      box-shadow: 0 28px 65px -14px rgba(99, 102, 241, 0.45);
     }
     @keyframes borderStream {
       0% { background-position: 0% 50%; }
@@ -201,10 +227,10 @@
       width: 3px;
       border-radius: 9999px;
       background: #2dd4bf;
-      animation: eqPulse 1s ease-in-out infinite alternate;
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
     }
     @keyframes eqPulse {
-      0% { height: 4px; opacity: 0.5; }
+      0% { height: 4px; opacity: 0.45; }
       100% { height: 14px; opacity: 1; }
     }
 
@@ -215,7 +241,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: textShimmer 5s linear infinite;
+      animation: textShimmer 4.5s linear infinite;
     }
     @keyframes textShimmer {
       to { background-position: 250% center; }
@@ -224,7 +250,7 @@
     /* Cinematic Video-Cut Entrance */
     .cine-enter {
       opacity: 0;
-      transform: translateY(28px) scale(0.96);
+      transform: translateY(30px) scale(0.95);
       filter: blur(6px);
       animation: cineReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -242,19 +268,29 @@
       }
     }
 
-    /* Scroll Choreography Reveal */
-    .reveal {
+    /* Bidirectional 3D Scroll-Down & Scroll-Up Choreography */
+    .scroll-3d {
       opacity: 0;
-      transform: translateY(34px) scale(0.97);
-      filter: blur(4px);
+      transform-origin: center center;
       transition:
-        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: blur(4px);
+      will-change: transform, opacity;
     }
-    .reveal.visible {
+    /* When scrolling down into view from bottom */
+    .scroll-3d.from-bottom {
+      transform: perspective(1000px) translateY(48px) rotateX(10deg) scale(0.94);
+    }
+    /* When scrolling up into view from top */
+    .scroll-3d.from-top {
+      transform: perspective(1000px) translateY(-48px) rotateX(-10deg) scale(0.94);
+    }
+    /* Active 3D settled state */
+    .scroll-3d.in-view {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: perspective(1000px) translateY(0px) rotateX(0deg) scale(1);
       filter: blur(0);
     }
 
@@ -264,11 +300,11 @@
     @keyframes cardZoomIn {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.94);
+        transform: perspective(900px) translateY(24px) rotateX(8deg) scale(0.93);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
       }
     }
 
@@ -293,7 +329,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal, .cine-enter {
+      .scroll-3d, .cine-enter {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
@@ -308,7 +344,19 @@
 </head>
 <body class="font-sans antialiased selection:bg-brand-500 selection:text-white">
 
+  <!-- GLOBAL 3D WARP & ROTATING AI POLYHEDRON CANVAS -->
+  <canvas id="global-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP NEON PROGRESS BEAM -->
   <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- FLOATING 3D SCROLL TELEMETRY HUD (DOWN / UP INDICATOR) -->
+  <div id="scroll-hud" class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full text-[11px] font-mono bg-slate-900/85 text-slate-200 border border-brand-500/35 backdrop-blur-md shadow-lg transition-all duration-300">
+    <span id="hud-dot" class="w-2 h-2 rounded-full bg-accent-400"></span>
+    <span id="hud-dir">3D READY</span>
+    <span class="text-slate-500">|</span>
+    <span id="hud-pct" class="text-accent-400 font-semibold">0%</span>
+  </div>
 
   <header class="sticky top-0 z-50 glass-nav">
     <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
@@ -378,13 +426,13 @@
     </div>
   </header>
 
-  <main>
-    <!-- HERO WITH LIVE INTERACTIVE 3D NEURAL PARTICLE CANVAS + AURORA STAGE -->
-    <section id="home" class="aurora-stage relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/60 dark:border-slate-800/60">
+  <main class="relative z-10">
+    <!-- HERO SECTION WITH 3D GRID FLOOR + AURORA + 3D CRYSTAL CORE -->
+    <section id="home" class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/60 dark:border-slate-800/60">
       <div class="aurora-ribbon" aria-hidden="true"></div>
-      <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+      <div class="cyber-floor" aria-hidden="true"></div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div id="hero-parallax" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 transition-transform duration-150 ease-out">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div class="cine-enter cine-d1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-brand-500/15 text-brand-600 dark:text-brand-300 border border-brand-500/30 backdrop-blur-md">
@@ -471,7 +519,7 @@
                       <span class="eq-bar" style="animation-delay: 0.25s;"></span>
                       <span class="eq-bar" style="animation-delay: 0.5s;"></span>
                     </span>
-                    <span>LIVE</span>
+                    <span>3D ENGINE</span>
                   </div>
                 </div>
 
@@ -503,7 +551,7 @@
                     <div class="text-[11px] text-slate-400">Specialization</div>
                   </div>
                   <div>
-                    <div class="text-base sm:text-lg font-extrabold text-indigo-400">60 FPS</div>
+                    <div class="text-base sm:text-lg font-extrabold text-indigo-400">3D FX</div>
                     <div class="text-[11px] text-slate-400">Interactive UI</div>
                   </div>
                 </div>
@@ -516,7 +564,7 @@
 
     <section id="skills" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Technical Arsenal</span>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Skills &amp; Technologies</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -525,7 +573,7 @@
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 0.05s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 scroll-3d" style="transition-delay: 0.05s;">
             <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-code"></i>
             </div>
@@ -540,7 +588,7 @@
             </div>
           </div>
 
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 0.14s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 scroll-3d" style="transition-delay: 0.14s;">
             <div class="w-12 h-12 rounded-xl bg-accent-500/15 text-accent-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-brain"></i>
             </div>
@@ -555,7 +603,7 @@
             </div>
           </div>
 
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 reveal" style="transition-delay: 0.23s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 sm:p-7 scroll-3d" style="transition-delay: 0.23s;">
             <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-cloud"></i>
             </div>
@@ -574,9 +622,9 @@
       </div>
     </section>
 
-    <section id="projects" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 border-y border-slate-200/60 dark:border-slate-800/60">
+    <section id="projects" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 scroll-3d">
           <div>
             <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Engineering Portfolio</span>
             <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Featured Projects</h2>
@@ -604,7 +652,7 @@
 
     <section id="achievements" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Milestones &amp; Credentials</span>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Certifications &amp; Achievements</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -613,7 +661,7 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 reveal" style="transition-delay: 0.05s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 scroll-3d" style="transition-delay: 0.05s;">
             <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-graduation-cap"></i>
             </div>
@@ -628,7 +676,7 @@
             </div>
           </div>
 
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 reveal" style="transition-delay: 0.12s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 scroll-3d" style="transition-delay: 0.12s;">
             <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl shrink-0">
               <i class="fa-brands fa-hackerrank"></i>
             </div>
@@ -643,7 +691,7 @@
             </div>
           </div>
 
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 reveal" style="transition-delay: 0.19s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 scroll-3d" style="transition-delay: 0.19s;">
             <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-award"></i>
             </div>
@@ -658,7 +706,7 @@
             </div>
           </div>
 
-          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 reveal" style="transition-delay: 0.26s;">
+          <div class="surface-card spotlight-card tilt-card rounded-2xl p-6 flex items-start gap-4 scroll-3d" style="transition-delay: 0.26s;">
             <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl shrink-0">
               <i class="fa-solid fa-microchip"></i>
             </div>
@@ -676,9 +724,9 @@
       </div>
     </section>
 
-    <section id="contact" class="py-20 sm:py-24 bg-slate-100/60 dark:bg-slate-900/35 border-t border-slate-200/60 dark:border-slate-800/60">
+    <section id="contact" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-t border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Get In Touch</span>
           <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Professional Networking &amp; Contact</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -687,7 +735,7 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 space-y-3.5 reveal">
+          <div class="lg:col-span-5 space-y-3.5 scroll-3d">
             <div class="surface-card spotlight-card rounded-2xl p-4 sm:p-5">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5 min-w-0">
@@ -776,7 +824,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.12s;">
+          <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 scroll-3d" style="transition-delay: 0.12s;">
             <h3 class="text-lg font-bold mb-1">Send a Direct Message</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Have a project idea, internship role, or question? Drop a note below.</p>
 
@@ -828,7 +876,7 @@
     </section>
   </main>
 
-  <footer class="py-8 border-t border-slate-200/70 dark:border-slate-800/70 text-center sm:text-left">
+  <footer class="relative z-10 py-8 border-t border-slate-200/70 dark:border-slate-800/70 text-center sm:text-left">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-xs text-slate-500 dark:text-slate-400">
         &copy; 2026 <span class="font-semibold text-slate-700 dark:text-slate-200">Vineet Kumar</span>. Built with HTML5, CSS3 &amp; Vanilla JS &bull; Deployed on GitHub Pages.
@@ -876,98 +924,231 @@
     (function () {
       'use strict';
 
-      /* 1. LIVE 3D NEURAL PARTICLE CANVAS (VIDEO-STYLE INTERACTIVE BACKGROUND) */
-      const canvas = document.getElementById('neural-canvas');
+      /* 1. TRUE 3D PERSPECTIVE STARFIELD + ROTATING 3D ICOSAHEDRON ENGINE */
+      const canvas = document.getElementById('global-3d-canvas');
       const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let particles = [];
-      const mouse = { x: null, y: null, radius: 145 };
+      let W = 0;
+      let H = 0;
+      let stars = [];
+      let scrollWarp = 0;
+      let scrollDir = 1; // 1 = down, -1 = up
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-      function resizeCanvas() {
-        const hero = document.getElementById('home');
-        width = canvas.width = hero.offsetWidth;
-        height = canvas.height = hero.offsetHeight;
-        const count = Math.min(75, Math.max(32, Math.floor((width * height) / 16000)));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.75,
-          vy: (Math.random() - 0.5) * 0.75,
-          r: Math.random() * 2 + 1.2,
-          hue: Math.random() > 0.5 ? '#6366f1' : '#2dd4bf'
+      // 3D Icosahedron Vertices & Edges
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+      ];
+      const icoEdges = [];
+      for (let i = 0; i < rawVerts.length; i++) {
+        for (let j = i + 1; j < rawVerts.length; j++) {
+          const d = Math.hypot(
+            rawVerts[i][0] - rawVerts[j][0],
+            rawVerts[i][1] - rawVerts[j][1],
+            rawVerts[i][2] - rawVerts[j][2]
+          );
+          if (d < 2.1) icoEdges.push([i, j]);
+        }
+      }
+
+      function init3DScene() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        const count = Math.min(130, Math.max(55, Math.floor((W * H) / 14000)));
+        stars = Array.from({ length: count }, () => ({
+          x: (Math.random() - 0.5) * W * 1.8,
+          y: (Math.random() - 0.5) * H * 1.8,
+          z: Math.random() * 1200 + 100,
+          color: Math.random() > 0.45 ? '#6366f1' : '#2dd4bf'
         }));
       }
 
-      window.addEventListener('resize', resizeCanvas);
-      const heroEl = document.getElementById('home');
-      heroEl.addEventListener('mousemove', (e) => {
-        const rect = heroEl.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      });
-      heroEl.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-      });
+      window.addEventListener('resize', init3DScene);
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = (e.clientX / W - 0.5) * 2;
+        pointer.ty = (e.clientY / H - 0.5) * 2;
+      }, { passive: true });
 
-      function animateNeuralNetwork() {
-        ctx.clearRect(0, 0, width, height);
+      let angleX = 0;
+      let angleY = 0;
+
+      function render3DLoop() {
+        ctx.clearRect(0, 0, W, H);
         const isDark = document.documentElement.classList.contains('dark');
+        pointer.x += (pointer.tx - pointer.x) * 0.06;
+        pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
+        // 3D Starfield Warp (Reacts to Scroll Down / Scroll Up velocity!)
+        const speed = (1.6 + scrollWarp * 16) * scrollDir;
+        scrollWarp *= 0.9;
 
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
+        const cx = W * 0.5 + pointer.x * 45;
+        const cy = H * 0.5 + pointer.y * 35;
+        const fov = 420;
 
-          if (mouse.x !== null && mouse.y !== null) {
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < mouse.radius && dist > 0) {
-              const force = (mouse.radius - dist) / mouse.radius;
-              p.x += (dx / dist) * force * 2.2;
-              p.y += (dy / dist) * force * 2.2;
-            }
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.z -= speed;
+          if (s.z <= 20) {
+            s.z = 1300;
+            s.x = (Math.random() - 0.5) * W * 1.8;
+            s.y = (Math.random() - 0.5) * H * 1.8;
+          } else if (s.z > 1320) {
+            s.z = 30;
           }
 
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.hue;
-          ctx.globalAlpha = isDark ? 0.78 : 0.55;
-          ctx.fill();
+          const scale = fov / s.z;
+          const sx = cx + s.x * scale;
+          const sy = cy + s.y * scale;
+          const radius = Math.max(0.7, scale * 2.4);
 
-          for (let j = i + 1; j < particles.length; j++) {
-            const q = particles[j];
-            const dist = Math.hypot(p.x - q.x, p.y - q.y);
-            if (dist < 130) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = isDark ? 'rgba(129, 140, 248,' + (1 - dist / 130) * 0.28 + ')' : 'rgba(79, 70, 229,' + (1 - dist / 130) * 0.18 + ')';
-              ctx.lineWidth = 1;
+          if (sx >= -20 && sx <= W + 20 && sy >= -20 && sy <= H + 20) {
+            ctx.beginPath();
+            if (Math.abs(scrollWarp) > 0.08) {
+              // Motion-blur warp streak during fast scroll!
+              const prevScale = fov / (s.z + speed * 2.4);
+              ctx.moveTo(cx + s.x * prevScale, cy + s.y * prevScale);
+              ctx.lineTo(sx, sy);
+              ctx.strokeStyle = s.color;
+              ctx.globalAlpha = Math.min(0.75, scale * 0.55);
+              ctx.lineWidth = radius;
               ctx.stroke();
+            } else {
+              ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+              ctx.fillStyle = s.color;
+              ctx.globalAlpha = isDark ? Math.min(0.85, scale * 0.65) : Math.min(0.45, scale * 0.4);
+              ctx.fill();
             }
           }
         }
+
+        // Rotating 3D Icosahedron Wireframe Core (Positioned behind Hero right)
+        const scrollFade = Math.max(0, 1 - window.scrollY / (H * 1.15));
+        if (scrollFade > 0.02) {
+          angleX += 0.005 + pointer.y * 0.012 + scrollWarp * 0.03 * scrollDir;
+          angleY += 0.008 + pointer.x * 0.015;
+
+          const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+          const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+          const coreX = W > 960 ? W * 0.74 : W * 0.5;
+          const coreY = W > 960 ? H * 0.48 : H * 0.36;
+          const coreScale = Math.min(W, H) * 0.16;
+
+          const projected = rawVerts.map(([vx, vy, vz]) => {
+            // Rotate Y
+            let x1 = vx * cosY - vz * sinY;
+            let z1 = vz * cosY + vx * sinY;
+            // Rotate X
+            let y2 = vy * cosX - z1 * sinX;
+            let z2 = z1 * cosX + vy * sinX;
+            const persp = 4.2 / (4.2 + z2);
+            return [coreX + x1 * coreScale * persp, coreY + y2 * coreScale * persp, persp];
+          });
+
+          ctx.lineWidth = 1.25;
+          for (let e = 0; e < icoEdges.length; e++) {
+            const [a, b] = icoEdges[e];
+            const p1 = projected[a];
+            const p2 = projected[b];
+            ctx.beginPath();
+            ctx.moveTo(p1[0], p1[1]);
+            ctx.lineTo(p2[0], p2[1]);
+            ctx.strokeStyle = isDark ? '#818cf8' : '#4f46e5';
+            ctx.globalAlpha = scrollFade * (isDark ? 0.24 : 0.14);
+            ctx.stroke();
+          }
+
+          for (let v = 0; v < projected.length; v++) {
+            const [px, py, persp] = projected[v];
+            ctx.beginPath();
+            ctx.arc(px, py, 3 * persp, 0, Math.PI * 2);
+            ctx.fillStyle = '#2dd4bf';
+            ctx.globalAlpha = scrollFade * (isDark ? 0.65 : 0.4);
+            ctx.fill();
+          }
+        }
+
         ctx.globalAlpha = 1;
-        requestAnimationFrame(animateNeuralNetwork);
+        requestAnimationFrame(render3DLoop);
       }
 
-      resizeCanvas();
-      animateNeuralNetwork();
+      init3DScene();
+      render3DLoop();
 
-      /* 2. SCROLL PROGRESS BEAM */
+      /* 2. BIDIRECTIONAL SCROLL-DOWN & SCROLL-UP 3D ENGINE + HUD */
       const scrollProgress = document.getElementById('scroll-progress');
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
+      const hudDir = document.getElementById('hud-dir');
+      const hudPct = document.getElementById('hud-pct');
+      const hudDot = document.getElementById('hud-dot');
+      const heroParallax = document.getElementById('hero-parallax');
+
+      let lastScrollY = window.scrollY;
+      let currentDirection = 'down';
+      let hudTimeout = null;
+
+      function handleBidirectionalScroll() {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY;
+
+        if (Math.abs(delta) > 1) {
+          currentDirection = delta > 0 ? 'down' : 'up';
+          scrollDir = delta > 0 ? 1 : -1;
+          scrollWarp = Math.min(1.5, Math.abs(delta) / 28);
+
+          hudDir.textContent = delta > 0 ? 'SCROLL DOWN ↓' : 'SCROLL UP ↑';
+          hudDot.className = delta > 0
+            ? 'w-2 h-2 rounded-full bg-accent-400 animate-ping'
+            : 'w-2 h-2 rounded-full bg-brand-400 animate-ping';
+
+          clearTimeout(hudTimeout);
+          hudTimeout = setTimeout(() => {
+            hudDir.textContent = '3D ACTIVE';
+            hudDot.className = 'w-2 h-2 rounded-full bg-accent-400';
+          }, 600);
+        }
+
+        lastScrollY = currentY;
+
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (currentY / docHeight) * 100)) : 0;
         scrollProgress.style.width = pct + '%';
-      }, { passive: true });
+        hudPct.textContent = Math.round(pct) + '%';
+
+        // Subtle 3D Depth Parallax on Hero Content
+        if (heroParallax && currentY < window.innerHeight) {
+          const factor = currentY / window.innerHeight;
+          heroParallax.style.transform = `perspective(1200px) translateY(${factor * 28}px) rotateX(${factor * 4}deg) scale(${1 - factor * 0.04})`;
+        }
+
+        // Bidirectional 3D Viewport Choreography (Scroll Down & Scroll Up!)
+        const vh = window.innerHeight;
+        document.querySelectorAll('.scroll-3d').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          const isVisible = rect.top < vh * 0.9 && rect.bottom > vh * 0.08;
+
+          if (isVisible) {
+            el.classList.remove('from-bottom', 'from-top');
+            el.classList.add('in-view');
+          } else {
+            el.classList.remove('in-view');
+            if (rect.top >= vh * 0.9) {
+              // Below viewport -> enters from bottom when scrolling down
+              el.classList.add('from-bottom');
+              el.classList.remove('from-top');
+            } else if (rect.bottom <= vh * 0.08) {
+              // Above viewport -> enters from top when scrolling up
+              el.classList.add('from-top');
+              el.classList.remove('from-bottom');
+            }
+          }
+        });
+      }
+
+      window.addEventListener('scroll', handleBidirectionalScroll, { passive: true });
+      window.addEventListener('load', handleBidirectionalScroll);
+      setTimeout(handleBidirectionalScroll, 80);
 
       /* 3. THEME TOGGLE */
       const htmlEl = document.documentElement;
@@ -1079,7 +1260,7 @@
             const rect = card.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-5px)`;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-6px)`;
           });
           card.addEventListener('mouseleave', () => {
             card.style.transform = '';
@@ -1202,7 +1383,7 @@
           : projectsData.filter(p => p.category === filter);
 
         projectsGrid.innerHTML = filtered.map((project, idx) => `
-          <article class="surface-card spotlight-card tilt-card project-pop rounded-2xl p-6 flex flex-col justify-between group" style="animation-delay: ${idx * 0.08}s;">
+          <article class="surface-card spotlight-card tilt-card scroll-3d project-pop rounded-2xl p-6 flex flex-col justify-between group" style="animation-delay: ${idx * 0.08}s;">
             <div>
               <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${project.accent} text-white flex items-center justify-center text-lg shadow-md group-hover:scale-110 group-hover:rotate-6 transition-transform">
@@ -1263,6 +1444,7 @@
         `).join('');
 
         attachInteractiveCards(projectsGrid);
+        handleBidirectionalScroll();
 
         document.querySelectorAll('.open-project-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1568,23 +1750,6 @@
         formFeedback.classList.remove('hidden');
         contactForm.reset();
       });
-
-      /* 12. CINEMATIC SCROLL REVEAL */
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealEls.forEach(el => el.classList.add('visible'));
-      }
     })();
   </script>
 </body>
