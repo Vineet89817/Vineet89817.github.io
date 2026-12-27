@@ -51,22 +51,22 @@
       --hex-accent: #2dd4bf;
 
       --bg-primary: #f8fafc;
-      --bg-secondary: rgba(255, 255, 255, 0.86);
+      --bg-secondary: rgba(255, 255, 255, 0.88);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --border-color: rgba(148, 163, 184, 0.25);
-      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(255, 255, 255, 0.8);
       --card-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.1);
       --glow-color: rgba(99, 102, 241, 0.24);
     }
 
     html.dark {
       --bg-primary: #030610;
-      --bg-secondary: rgba(13, 20, 38, 0.76);
+      --bg-secondary: rgba(13, 20, 38, 0.82);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --border-color: rgba(148, 163, 184, 0.16);
-      --glass-bg: rgba(5, 9, 20, 0.76);
+      --glass-bg: rgba(5, 9, 20, 0.8);
       --card-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.75);
       --glow-color: rgba(99, 102, 241, 0.36);
     }
@@ -76,7 +76,6 @@
       color: var(--text-primary);
       transition: background-color 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
-      perspective: 1400px;
     }
 
     #global-3d-canvas {
@@ -144,6 +143,7 @@
       animation: auroraMotion 12s ease-in-out infinite alternate;
       z-index: 0;
       pointer-events: none;
+      transition: opacity 0.35s ease;
     }
     @keyframes auroraMotion {
       0% { transform: translate(-5%, -3%) rotate(0deg) scale(1); }
@@ -163,6 +163,7 @@
       animation: gridDrift 18s linear infinite;
       pointer-events: none;
       z-index: 0;
+      transition: opacity 0.35s ease;
     }
     @keyframes gridDrift {
       0% { transform: perspective(600px) rotateX(28deg) translateY(0px); }
@@ -176,7 +177,6 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       box-shadow: var(--card-shadow);
-      transform-style: preserve-3d;
       transition: transform 0.22s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
       will-change: transform;
     }
@@ -289,7 +289,6 @@
       filter: blur(0);
     }
 
-    /* When user disables 3D Motion in Settings */
     html.no-motion .scroll-3d,
     html.no-motion .cine-enter {
       opacity: 1 !important;
@@ -304,17 +303,31 @@
     }
 
     .project-pop {
-      animation: cardZoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cardZoomIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     @keyframes cardZoomIn {
       from {
         opacity: 0;
-        transform: perspective(900px) translateY(24px) rotateX(8deg) scale(0.93);
+        transform: translateY(18px) scale(0.96);
       }
       to {
         opacity: 1;
-        transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+        transform: translateY(0) scale(1);
       }
+    }
+
+    /* Dedicated Clean Settings Drawer (No 3D transform-style conflict) */
+    .settings-panel {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-left: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.35);
+    }
+    html.dark .settings-panel {
+      background-color: #0b1120;
+      color: #f8fafc;
+      border-left: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.75);
     }
 
     .cursor-blink {
@@ -343,6 +356,13 @@
   <canvas id="global-3d-canvas" aria-hidden="true"></canvas>
   <div id="scroll-progress" aria-hidden="true"></div>
 
+  <!-- FLOATING TOAST NOTIFICATION -->
+  <div id="settings-toast" class="fixed bottom-4 right-4 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-accent-400 border border-accent-400/40 shadow-xl flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="settings-toast-text">Settings saved</span>
+  </div>
+
+  <!-- SCROLL TELEMETRY HUD -->
   <div id="scroll-hud" class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full text-[11px] font-mono bg-slate-900/85 text-slate-200 border border-brand-500/35 backdrop-blur-md shadow-lg transition-all duration-300">
     <span id="hud-dot" class="w-2 h-2 rounded-full bg-accent-400"></span>
     <span id="hud-dir">3D READY</span>
@@ -375,15 +395,16 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- SETTINGS BUTTON -->
-        <button id="open-settings-btn" type="button" aria-label="Open Portfolio Settings" title="Portfolio Settings"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-500 group transition-all">
-          <i class="fa-solid fa-gear text-sm group-hover:rotate-90 transition-transform duration-300"></i>
+        <!-- SETTINGS BUTTON (WITH LABEL ON SM+) -->
+        <button id="open-settings-btn" type="button" aria-label="Open Portfolio Settings"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-500 group transition-all text-xs font-semibold">
+          <i class="fa-solid fa-gear text-sm group-hover:rotate-90 transition-transform duration-300 text-brand-500"></i>
+          <span class="hidden lg:inline">Settings</span>
         </button>
 
         <!-- DARK / LIGHT TOGGLE -->
         <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" title="Switch Theme"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:scale-105 active:scale-95 transition-all">
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:scale-105 active:scale-95 transition-all">
           <i id="theme-icon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
         </button>
 
@@ -413,8 +434,8 @@
       <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">AI Assistant &amp; NLP Lab</a>
       <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Certifications &amp; Achievements</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Networking &amp; Contact</a>
-      <button id="mobile-settings-btn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-brand-500 hover:bg-brand-500/10">
-        <i class="fa-solid fa-gear mr-2"></i>Portfolio Settings
+      <button id="mobile-settings-btn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-500 bg-brand-500/10 hover:bg-brand-500/20">
+        <i class="fa-solid fa-gear mr-2"></i>Open Portfolio Settings
       </button>
       <div class="pt-2 grid grid-cols-2 gap-2.5 px-3">
         <a href="https://github.com/Vineet89817" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-center text-xs font-semibold">
@@ -436,8 +457,8 @@
   <main class="relative z-10">
     <!-- HERO SECTION -->
     <section id="home" class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/60 dark:border-slate-800/60">
-      <div class="aurora-ribbon" aria-hidden="true"></div>
-      <div class="cyber-floor" aria-hidden="true"></div>
+      <div id="hero-aurora" class="aurora-ribbon" aria-hidden="true"></div>
+      <div id="hero-grid-floor" class="cyber-floor" aria-hidden="true"></div>
 
       <div id="hero-parallax" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 transition-transform duration-150 ease-out">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -1038,17 +1059,19 @@
     </div>
   </footer>
 
-  <!-- SETTINGS DRAWER / MODAL -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div class="surface-card w-full max-w-md h-full sm:h-auto sm:max-h-[90vh] sm:mr-4 sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between project-pop">
-      <div class="px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+  <!-- WORKING SETTINGS DRAWER (FIXED & EXPANDED) -->
+  <div id="settings-drawer" class="fixed inset-0 z-[65] hidden justify-end bg-slate-950/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div id="settings-backdrop" class="flex-1 h-full"></div>
+    <div class="settings-panel w-full max-w-md h-full flex flex-col justify-between overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-500 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center">
             <i class="fa-solid fa-sliders"></i>
           </div>
           <div>
-            <h3 id="settings-title" class="text-base font-bold leading-none">Portfolio Settings</h3>
-            <span class="text-[11px] font-mono text-slate-400">Customize UI, 3D FX &amp; AI</span>
+            <h3 id="settings-title" class="text-base font-bold leading-none">Portfolio Control Center</h3>
+            <span class="text-[11px] font-mono text-slate-400">Live UI, 3D Engine &amp; AI Settings</span>
           </div>
         </div>
         <button id="close-settings-btn" type="button" aria-label="Close Settings" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -1056,7 +1079,8 @@
         </button>
       </div>
 
-      <div class="p-6 space-y-6 overflow-y-auto text-sm">
+      <!-- Drawer Body -->
+      <div class="p-6 space-y-6 overflow-y-auto text-sm flex-1">
         <!-- 1. Theme Mode -->
         <div class="space-y-2.5">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">1. Appearance Mode</label>
@@ -1074,69 +1098,98 @@
 
         <!-- 2. Accent Color Palette -->
         <div class="space-y-2.5">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">2. Accent Color Theme</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">2. Accent Color Palette</label>
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-accent="indigo" class="accent-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-indigo-500 transition-all">
+            <button type="button" data-accent="indigo" class="accent-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-indigo-500 transition-all">
               <span class="w-4 h-4 rounded-full bg-gradient-to-r from-indigo-500 to-teal-400 shrink-0"></span>
               <span>Indigo &amp; Teal</span>
             </button>
-            <button type="button" data-accent="emerald" class="accent-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-emerald-500 transition-all">
+            <button type="button" data-accent="emerald" class="accent-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-emerald-500 transition-all">
               <span class="w-4 h-4 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 shrink-0"></span>
               <span>Emerald Matrix</span>
             </button>
-            <button type="button" data-accent="rose" class="accent-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-rose-500 transition-all">
+            <button type="button" data-accent="rose" class="accent-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-rose-500 transition-all">
               <span class="w-4 h-4 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 shrink-0"></span>
               <span>Cyber Rose</span>
             </button>
-            <button type="button" data-accent="blue" class="accent-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-sky-500 transition-all">
+            <button type="button" data-accent="blue" class="accent-btn px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-2.5 hover:border-sky-500 transition-all">
               <span class="w-4 h-4 rounded-full bg-gradient-to-r from-sky-500 to-indigo-400 shrink-0"></span>
               <span>Electric Sky</span>
             </button>
           </div>
         </div>
 
-        <!-- 3. 3D Visuals & Animations -->
+        <!-- 3. 3D Visuals & Particle Density -->
         <div class="space-y-3">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">3. 3D Engine &amp; Motion</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">3. 3D Engine &amp; Background FX</label>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold">3D Starfield &amp; Polyhedron</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Live 3D background canvas</div>
             </div>
-            <input id="opt-3d-canvas" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded" />
+            <input id="opt-3d-canvas" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+          <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>3D Star Density</span>
+              <span id="particle-count-label" class="font-mono text-brand-500">100 Stars</span>
+            </div>
+            <input id="opt-particle-count" type="range" min="30" max="180" step="10" value="100" class="w-full accent-indigo-500 cursor-pointer" />
+          </div>
+
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold">Aurora &amp; 3D Cyber Grid</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Hero ambient lighting &amp; floor</div>
+            </div>
+            <input id="opt-aurora-grid" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold">3D Scroll &amp; Card Tilt FX</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Scroll up/down 3D depth &amp; hover tilt</div>
             </div>
-            <input id="opt-3d-motion" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded" />
+            <input id="opt-3d-motion" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold">Scroll Telemetry HUD</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Bottom-left scroll direction badge</div>
             </div>
-            <input id="opt-scroll-hud" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded" />
+            <input id="opt-scroll-hud" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
         </div>
 
-        <!-- 4. AI Copilot & Text Size -->
+        <!-- 4. AI Copilot & Audio -->
         <div class="space-y-3">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. AI Copilot &amp; Readability</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. AI Copilot &amp; Sound</label>
 
-          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold">AI Voice Replies (TTS)</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak VK-Neural responses aloud</div>
             </div>
-            <input id="opt-ai-voice" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded" />
+            <input id="opt-ai-voice" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
 
-          <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold">UI Sci-Fi Click Feedback</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Subtle audio pulse on toggle/clicks</div>
+            </div>
+            <input id="opt-sound-fx" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- 5. Typography & Quick Actions -->
+        <div class="space-y-3">
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">5. Typography &amp; Quick Share</label>
+
+          <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-2">
             <div class="text-xs font-semibold">Display Font Scale</div>
             <div class="grid grid-cols-3 gap-2">
               <button type="button" data-font-scale="95%" class="font-scale-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Compact</button>
@@ -1144,15 +1197,22 @@
               <button type="button" data-font-scale="107%" class="font-scale-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Large</button>
             </div>
           </div>
+
+          <button id="copy-portfolio-url-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-brand-500/15 text-brand-500 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-link"></i>
+            <span>Copy Portfolio Link (vineet89817.github.io)</span>
+          </button>
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+      <!-- Drawer Footer -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/95 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
         <button id="reset-settings-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition-colors">
           <i class="fa-solid fa-rotate-left mr-1"></i>Reset Defaults
         </button>
         <button id="done-settings-btn" type="button" class="px-5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-500 transition-colors">
-          Done
+          Apply &amp; Close
         </button>
       </div>
     </div>
@@ -1186,20 +1246,57 @@
         theme: 'dark',
         accent: 'indigo',
         show3DCanvas: true,
+        particleCount: 100,
+        showAuroraGrid: true,
         enable3DMotion: true,
         showScrollHud: true,
         aiVoice: false,
+        soundFx: true,
         fontScale: '100%'
       };
 
       let prefs = { ...defaultPrefs };
       try {
-        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v1'));
+        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v2'));
         if (stored) prefs = { ...defaultPrefs, ...stored };
       } catch (e) {}
 
-      function savePrefs() {
-        localStorage.setItem('vk-portfolio-prefs-v1', JSON.stringify(prefs));
+      /* Subtle Web Audio API Click Feedback */
+      let audioCtx = null;
+      function playClickTone(freq = 540) {
+        if (!prefs.soundFx) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.06);
+        } catch (e) {}
+      }
+
+      /* Toast Feedback Helper */
+      const toastEl = document.getElementById('settings-toast');
+      const toastTextEl = document.getElementById('settings-toast-text');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastTextEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 1800);
+      }
+
+      function savePrefs(toastMsg = 'Preferences saved') {
+        localStorage.setItem('vk-portfolio-prefs-v2', JSON.stringify(prefs));
+        playClickTone(620);
+        if (toastMsg) showToast(toastMsg);
       }
 
       const accentPalettes = {
@@ -1257,7 +1354,7 @@
         W = canvas.width = window.innerWidth;
         H = canvas.height = window.innerHeight;
         const pal = accentPalettes[prefs.accent] || accentPalettes.indigo;
-        const count = Math.min(130, Math.max(55, Math.floor((W * H) / 14000)));
+        const count = Number(prefs.particleCount) || 100;
         stars = Array.from({ length: count }, () => ({
           x: (Math.random() - 0.5) * W * 1.8,
           y: (Math.random() - 0.5) * H * 1.8,
@@ -1459,14 +1556,21 @@
       window.addEventListener('load', handleBidirectionalScroll);
       setTimeout(handleBidirectionalScroll, 80);
 
-      /* 3. APPLY ALL PREFERENCES & SETTINGS DRAWER LOGIC */
+      /* 3. APPLY ALL PREFERENCES & WORKING SETTINGS DRAWER */
       const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
+      const heroAurora = document.getElementById('hero-aurora');
+      const heroGridFloor = document.getElementById('hero-grid-floor');
+
       const opt3DCanvas = document.getElementById('opt-3d-canvas');
+      const optParticleCount = document.getElementById('opt-particle-count');
+      const particleCountLabel = document.getElementById('particle-count-label');
+      const optAuroraGrid = document.getElementById('opt-aurora-grid');
       const opt3DMotion = document.getElementById('opt-3d-motion');
       const optScrollHud = document.getElementById('opt-scroll-hud');
       const optAiVoice = document.getElementById('opt-ai-voice');
+      const optSoundFx = document.getElementById('opt-sound-fx');
       const voiceIcon = document.getElementById('ai-voice-icon');
       const voiceLabel = document.getElementById('ai-voice-label');
 
@@ -1490,9 +1594,16 @@
         htmlEl.style.setProperty('--hex-brand', pal.hexB);
         htmlEl.style.setProperty('--hex-accent', pal.hexA);
 
-        // 3D Canvas
+        // 3D Canvas & Particle Count
         canvas.style.opacity = prefs.show3DCanvas ? '1' : '0';
         opt3DCanvas.checked = prefs.show3DCanvas;
+        optParticleCount.value = prefs.particleCount;
+        particleCountLabel.textContent = `${prefs.particleCount} Stars`;
+
+        // Aurora & Cyber Grid
+        heroAurora.style.opacity = prefs.showAuroraGrid ? '1' : '0';
+        heroGridFloor.style.opacity = prefs.showAuroraGrid ? '1' : '0';
+        optAuroraGrid.checked = prefs.showAuroraGrid;
 
         // 3D Motion
         if (prefs.enable3DMotion) {
@@ -1512,8 +1623,9 @@
         }
         optScrollHud.checked = prefs.showScrollHud;
 
-        // AI Voice
+        // AI Voice & Sound FX
         optAiVoice.checked = prefs.aiVoice;
+        optSoundFx.checked = prefs.soundFx;
         if (prefs.aiVoice) {
           voiceIcon.className = 'fa-solid fa-volume-high mr-1 text-accent-400';
           voiceLabel.textContent = 'Voice On';
@@ -1525,7 +1637,7 @@
         // Font Scale
         htmlEl.style.fontSize = prefs.fontScale || '100%';
 
-        // Update Settings Modal Active Highlights
+        // Update Settings Drawer Button Highlights
         document.querySelectorAll('.set-theme-btn').forEach(btn => {
           const active = btn.dataset.setTheme === prefs.theme;
           btn.classList.toggle('border-brand-500', active);
@@ -1552,38 +1664,41 @@
 
       themeToggleBtn.addEventListener('click', () => {
         prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
-        savePrefs();
+        savePrefs(prefs.theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
         applyAllPrefs();
       });
 
-      /* Settings Modal Open/Close & Controls */
-      const settingsModal = document.getElementById('settings-modal');
-      function openSettingsModal() {
-        settingsModal.classList.remove('hidden');
-        settingsModal.classList.add('flex');
+      /* Settings Drawer Open / Close & Event Listeners */
+      const settingsDrawer = document.getElementById('settings-drawer');
+      const settingsBackdrop = document.getElementById('settings-backdrop');
+
+      function openSettingsDrawer() {
+        playClickTone(480);
+        settingsDrawer.classList.remove('hidden');
+        settingsDrawer.classList.add('flex');
         document.body.style.overflow = 'hidden';
       }
-      function closeSettingsModal() {
-        settingsModal.classList.add('hidden');
-        settingsModal.classList.remove('flex');
+
+      function closeSettingsDrawer() {
+        playClickTone(400);
+        settingsDrawer.classList.add('hidden');
+        settingsDrawer.classList.remove('flex');
         document.body.style.overflow = '';
       }
 
-      document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsDrawer);
       document.getElementById('mobile-settings-btn').addEventListener('click', () => {
         toggleMobileMenu(true);
-        openSettingsModal();
+        openSettingsDrawer();
       });
-      document.getElementById('close-settings-btn').addEventListener('click', closeSettingsModal);
-      document.getElementById('done-settings-btn').addEventListener('click', closeSettingsModal);
-      settingsModal.addEventListener('click', (e) => {
-        if (e.target === settingsModal) closeSettingsModal();
-      });
+      document.getElementById('close-settings-btn').addEventListener('click', closeSettingsDrawer);
+      document.getElementById('done-settings-btn').addEventListener('click', closeSettingsDrawer);
+      settingsBackdrop.addEventListener('click', closeSettingsDrawer);
 
       document.querySelectorAll('.set-theme-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           prefs.theme = btn.dataset.setTheme;
-          savePrefs();
+          savePrefs(`Theme: ${prefs.theme.toUpperCase()}`);
           applyAllPrefs();
         });
       });
@@ -1591,47 +1706,83 @@
       document.querySelectorAll('.accent-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           prefs.accent = btn.dataset.accent;
-          savePrefs();
+          savePrefs(`Accent: ${prefs.accent.toUpperCase()}`);
           applyAllPrefs();
         });
       });
 
       opt3DCanvas.addEventListener('change', () => {
         prefs.show3DCanvas = opt3DCanvas.checked;
-        savePrefs();
+        savePrefs(prefs.show3DCanvas ? '3D Canvas ON' : '3D Canvas OFF');
+        applyAllPrefs();
+      });
+
+      optParticleCount.addEventListener('input', () => {
+        prefs.particleCount = Number(optParticleCount.value);
+        particleCountLabel.textContent = `${prefs.particleCount} Stars`;
+        init3DScene();
+      });
+      optParticleCount.addEventListener('change', () => {
+        savePrefs(`Star Density: ${prefs.particleCount}`);
+      });
+
+      optAuroraGrid.addEventListener('change', () => {
+        prefs.showAuroraGrid = optAuroraGrid.checked;
+        savePrefs(prefs.showAuroraGrid ? 'Aurora & Grid ON' : 'Aurora & Grid OFF');
         applyAllPrefs();
       });
 
       opt3DMotion.addEventListener('change', () => {
         prefs.enable3DMotion = opt3DMotion.checked;
-        savePrefs();
+        savePrefs(prefs.enable3DMotion ? '3D Motion ON' : '3D Motion OFF');
         applyAllPrefs();
       });
 
       optScrollHud.addEventListener('change', () => {
         prefs.showScrollHud = optScrollHud.checked;
-        savePrefs();
+        savePrefs(prefs.showScrollHud ? 'Scroll HUD ON' : 'Scroll HUD OFF');
         applyAllPrefs();
       });
 
       optAiVoice.addEventListener('change', () => {
         prefs.aiVoice = optAiVoice.checked;
         if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs();
+        savePrefs(prefs.aiVoice ? 'AI Voice ON' : 'AI Voice OFF');
         applyAllPrefs();
+      });
+
+      optSoundFx.addEventListener('change', () => {
+        prefs.soundFx = optSoundFx.checked;
+        localStorage.setItem('vk-portfolio-prefs-v2', JSON.stringify(prefs));
+        if (prefs.soundFx) playClickTone(660);
+        showToast(prefs.soundFx ? 'Click Sound ON' : 'Click Sound OFF');
       });
 
       document.querySelectorAll('.font-scale-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           prefs.fontScale = btn.dataset.fontScale;
-          savePrefs();
+          savePrefs(`Font Scale: ${prefs.fontScale}`);
           applyAllPrefs();
         });
       });
 
+      document.getElementById('copy-portfolio-url-btn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = 'https://vineet89817.github.io/';
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        playClickTone(720);
+        showToast('Portfolio URL copied!');
+      });
+
       document.getElementById('reset-settings-btn').addEventListener('click', () => {
         prefs = { ...defaultPrefs };
-        savePrefs();
+        init3DScene();
+        savePrefs('All settings reset to default');
         applyAllPrefs();
       });
 
@@ -1947,7 +2098,7 @@
       voiceToggleBtn.addEventListener('click', () => {
         prefs.aiVoice = !prefs.aiVoice;
         if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs();
+        savePrefs(prefs.aiVoice ? 'AI Voice ON' : 'AI Voice OFF');
         applyAllPrefs();
       });
 
@@ -2399,7 +2550,7 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!modal.classList.contains('hidden')) hideModal();
-          if (!settingsModal.classList.contains('hidden')) closeSettingsModal();
+          if (!settingsDrawer.classList.contains('hidden')) closeSettingsDrawer();
         }
       });
 
