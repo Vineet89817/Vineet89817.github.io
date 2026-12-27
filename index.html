@@ -205,7 +205,7 @@
       opacity: 1;
     }
 
-    /* Animated Shimmer Border on Code Card */
+    /* Animated Shimmer Border on Code & AI Cards */
     .cyber-frame {
       position: relative;
       border-radius: 1rem;
@@ -279,15 +279,12 @@
       filter: blur(4px);
       will-change: transform, opacity;
     }
-    /* When scrolling down into view from bottom */
     .scroll-3d.from-bottom {
       transform: perspective(1000px) translateY(48px) rotateX(10deg) scale(0.94);
     }
-    /* When scrolling up into view from top */
     .scroll-3d.from-top {
       transform: perspective(1000px) translateY(-48px) rotateX(-10deg) scale(0.94);
     }
-    /* Active 3D settled state */
     .scroll-3d.in-view {
       opacity: 1;
       transform: perspective(1000px) translateY(0px) rotateX(0deg) scale(1);
@@ -370,10 +367,14 @@
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#home" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
         <a href="#skills" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
         <a href="#projects" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+        <a href="#ai-lab" class="nav-link hover:text-accent-500 transition-colors inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-xs text-accent-400"></i>
+          <span>AI Lab</span>
+        </a>
         <a href="#achievements" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Achievements</a>
         <a href="#contact" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
       </div>
@@ -407,6 +408,7 @@
       <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Home</a>
       <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Featured Projects</a>
+      <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">AI Assistant &amp; NLP Lab</a>
       <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Certifications &amp; Achievements</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Networking &amp; Contact</a>
       <div class="pt-2 grid grid-cols-2 gap-2.5 px-3">
@@ -427,7 +429,7 @@
   </header>
 
   <main class="relative z-10">
-    <!-- HERO SECTION WITH 3D GRID FLOOR + AURORA + 3D CRYSTAL CORE -->
+    <!-- HERO SECTION -->
     <section id="home" class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/60 dark:border-slate-800/60">
       <div class="aurora-ribbon" aria-hidden="true"></div>
       <div class="cyber-floor" aria-hidden="true"></div>
@@ -465,10 +467,10 @@
                 <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform"></i>
               </a>
 
-              <a href="https://vineet89817.github.io/ai-interview-assistant/" target="_blank" rel="noopener noreferrer"
+              <a href="#ai-lab"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-950 bg-accent-400 hover:bg-accent-500 hover:-translate-y-1 shadow-xl shadow-accent-500/25 transition-all">
-                <i class="fa-solid fa-microphone-lines text-xs"></i>
-                <span>AI Interview Assistant</span>
+                <i class="fa-solid fa-robot text-xs"></i>
+                <span>Ask AI Assistant</span>
               </a>
 
               <button id="open-resume-btn" type="button"
@@ -562,6 +564,7 @@
       </div>
     </section>
 
+    <!-- TECHNICAL SKILLS -->
     <section id="skills" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
@@ -622,6 +625,7 @@
       </div>
     </section>
 
+    <!-- FEATURED PROJECTS (ALL 6 PROJECTS INTACT) -->
     <section id="projects" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 scroll-3d">
@@ -650,7 +654,123 @@
       </div>
     </section>
 
-    <section id="achievements" class="py-20 sm:py-24">
+    <!-- NEW AI SECTION: INTERACTIVE AI PORTFOLIO ASSISTANT & LIVE NLP ANALYZER -->
+    <section id="ai-lab" class="py-20 sm:py-24 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-accent-500">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Interactive AI Playground</span>
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Vineet's AI Assistant &amp; NLP Lab</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Chat with my interactive AI portfolio copilot to explore my skills &amp; projects, or test real-time JD/text keyword &amp; sentiment inference on the right.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Left: AI Portfolio Copilot Chat -->
+          <div class="lg:col-span-7 scroll-3d">
+            <div class="cyber-frame h-full">
+              <div class="rounded-[14px] bg-slate-950/95 h-full flex flex-col justify-between overflow-hidden">
+                <!-- Header -->
+                <div class="px-5 py-3.5 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-sm shadow-md">
+                      <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white leading-tight">VK-Neural Copilot v2.6</div>
+                      <div class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Online &bull; Trained on Vineet's Resume</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button id="ai-reset-chat" type="button" class="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1 rounded-lg border border-slate-800 hover:border-slate-700 transition-colors">
+                    <i class="fa-solid fa-rotate-right mr-1"></i>Reset
+                  </button>
+                </div>
+
+                <!-- Chat Messages Feed -->
+                <div id="ai-chat-feed" class="p-5 space-y-3.5 h-72 overflow-y-auto text-xs sm:text-sm">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="fa-solid fa-microchip text-xs"></i>
+                    </div>
+                    <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[88%]">
+                      Namaste! Main <strong>Vineet Kumar</strong> ka AI Portfolio Assistant hoon. Aap mujhse Vineet ke <strong>AI/ML projects, tech stack, GATE 2027 prep,</strong> ya <strong>hiring availability</strong> ke baare mein kuch bhi pooch sakte hain!
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Prompt Chips + Input -->
+                <div class="p-4 bg-slate-900/90 border-t border-slate-800 space-y-3">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-ai-prompt="Tell me about Vineet's top AI/ML projects" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/25 hover:bg-brand-500 hover:text-white transition-colors">
+                      Top AI Projects
+                    </button>
+                    <button type="button" data-ai-prompt="What is Vineet's tech stack?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-accent-500/15 text-accent-300 border border-accent-500/25 hover:bg-accent-500 hover:text-slate-950 transition-colors">
+                      Tech Stack
+                    </button>
+                    <button type="button" data-ai-prompt="Is Vineet available for SDE or AI/ML internships?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/25 hover:bg-purple-500 hover:text-white transition-colors">
+                      Hiring / Roles
+                    </button>
+                    <button type="button" data-ai-prompt="Tell me about GATE 2027 & academics" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/25 hover:bg-amber-500 hover:text-slate-950 transition-colors">
+                      GATE 2027 &amp; Edu
+                    </button>
+                  </div>
+
+                  <form id="ai-chat-form" class="flex items-center gap-2">
+                    <input id="ai-chat-input" type="text" placeholder="Ask about Python, OpenCV, projects, or contact..."
+                      class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-950 text-white border border-slate-800 focus:outline-none focus:border-accent-400 transition-colors" />
+                    <button type="submit"
+                      class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-brand-600 to-accent-500 text-white hover:opacity-95 transition-opacity shrink-0">
+                      <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live JD / Skill Match & Sentiment Engine -->
+          <div class="lg:col-span-5 surface-card spotlight-card rounded-2xl p-6 flex flex-col justify-between scroll-3d" style="transition-delay: 0.14s;">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-brain"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold">AI Role-Fit &amp; NLP Analyzer</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Real-Time Skill Vector Matcher</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-500/15 text-brand-400">LIVE</span>
+              </div>
+
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Paste any Job Description (JD) or project requirement below to compute Vineet's skill-overlap score and matched keywords instantly.
+              </p>
+
+              <textarea id="jd-input" rows="4" placeholder="Paste job description or tech requirements..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-accent-500 resize-none">Looking for a B.Tech CSE AI/ML Engineer skilled in Python, OpenCV, Deep Learning, NLP, SQL, and React to build scalable real-time computer vision and web applications.</textarea>
+
+              <button id="jd-analyze-btn" type="button"
+                class="w-full py-2.5 rounded-xl text-xs font-semibold bg-accent-500 hover:bg-accent-400 text-slate-950 transition-colors shadow-md shadow-accent-500/20">
+                <i class="fa-solid fa-bolt mr-1.5"></i>Run AI Skill-Match Inference
+              </button>
+            </div>
+
+            <div id="jd-output" class="mt-4 p-4 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Milestones &amp; Credentials</span>
@@ -724,7 +844,8 @@
       </div>
     </section>
 
-    <section id="contact" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-t border-slate-200/60 dark:border-slate-800/60">
+    <!-- CONTACT -->
+    <section id="contact" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Get In Touch</span>
@@ -931,10 +1052,9 @@
       let H = 0;
       let stars = [];
       let scrollWarp = 0;
-      let scrollDir = 1; // 1 = down, -1 = up
+      let scrollDir = 1;
       const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-      // 3D Icosahedron Vertices & Edges
       const phi = (1 + Math.sqrt(5)) / 2;
       const rawVerts = [
         [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
@@ -980,7 +1100,6 @@
         pointer.x += (pointer.tx - pointer.x) * 0.06;
         pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-        // 3D Starfield Warp (Reacts to Scroll Down / Scroll Up velocity!)
         const speed = (1.6 + scrollWarp * 16) * scrollDir;
         scrollWarp *= 0.9;
 
@@ -1007,7 +1126,6 @@
           if (sx >= -20 && sx <= W + 20 && sy >= -20 && sy <= H + 20) {
             ctx.beginPath();
             if (Math.abs(scrollWarp) > 0.08) {
-              // Motion-blur warp streak during fast scroll!
               const prevScale = fov / (s.z + speed * 2.4);
               ctx.moveTo(cx + s.x * prevScale, cy + s.y * prevScale);
               ctx.lineTo(sx, sy);
@@ -1024,7 +1142,6 @@
           }
         }
 
-        // Rotating 3D Icosahedron Wireframe Core (Positioned behind Hero right)
         const scrollFade = Math.max(0, 1 - window.scrollY / (H * 1.15));
         if (scrollFade > 0.02) {
           angleX += 0.005 + pointer.y * 0.012 + scrollWarp * 0.03 * scrollDir;
@@ -1037,10 +1154,8 @@
           const coreScale = Math.min(W, H) * 0.16;
 
           const projected = rawVerts.map(([vx, vy, vz]) => {
-            // Rotate Y
             let x1 = vx * cosY - vz * sinY;
             let z1 = vz * cosY + vx * sinY;
-            // Rotate X
             let y2 = vy * cosX - z1 * sinX;
             let z2 = z1 * cosX + vy * sinX;
             const persp = 4.2 / (4.2 + z2);
@@ -1085,7 +1200,6 @@
       const heroParallax = document.getElementById('hero-parallax');
 
       let lastScrollY = window.scrollY;
-      let currentDirection = 'down';
       let hudTimeout = null;
 
       function handleBidirectionalScroll() {
@@ -1093,7 +1207,6 @@
         const delta = currentY - lastScrollY;
 
         if (Math.abs(delta) > 1) {
-          currentDirection = delta > 0 ? 'down' : 'up';
           scrollDir = delta > 0 ? 1 : -1;
           scrollWarp = Math.min(1.5, Math.abs(delta) / 28);
 
@@ -1116,13 +1229,11 @@
         scrollProgress.style.width = pct + '%';
         hudPct.textContent = Math.round(pct) + '%';
 
-        // Subtle 3D Depth Parallax on Hero Content
         if (heroParallax && currentY < window.innerHeight) {
           const factor = currentY / window.innerHeight;
           heroParallax.style.transform = `perspective(1200px) translateY(${factor * 28}px) rotateX(${factor * 4}deg) scale(${1 - factor * 0.04})`;
         }
 
-        // Bidirectional 3D Viewport Choreography (Scroll Down & Scroll Up!)
         const vh = window.innerHeight;
         document.querySelectorAll('.scroll-3d').forEach(el => {
           const rect = el.getBoundingClientRect();
@@ -1134,11 +1245,9 @@
           } else {
             el.classList.remove('in-view');
             if (rect.top >= vh * 0.9) {
-              // Below viewport -> enters from bottom when scrolling down
               el.classList.add('from-bottom');
               el.classList.remove('from-top');
             } else if (rect.bottom <= vh * 0.08) {
-              // Above viewport -> enters from top when scrolling up
               el.classList.add('from-top');
               el.classList.remove('from-bottom');
             }
@@ -1473,7 +1582,143 @@
       renderProjects('all');
       attachInteractiveCards();
 
-      /* 9. MODAL LOGIC */
+      /* 9. INTERACTIVE AI PORTFOLIO COPILOT CHAT & JD ANALYZER */
+      const chatFeed = document.getElementById('ai-chat-feed');
+      const chatForm = document.getElementById('ai-chat-form');
+      const chatInput = document.getElementById('ai-chat-input');
+      const resetChatBtn = document.getElementById('ai-reset-chat');
+
+      function getAIResponse(query) {
+        const q = query.toLowerCase();
+        if (q.includes('project') || q.includes('work') || q.includes('build')) {
+          return 'Vineet has built 6 core projects including: 1) <strong>AI-Powered Virtual Interview Assistant</strong> (WebRTC + Speech AI + MediaPipe), 2) <strong>Fake News Detection</strong> (TF-IDF + NLP), 3) <strong>Online Exam Proctoring System</strong> (OpenCV + Face Mesh), 4) <strong>Face Detection with Haar Cascades</strong>, and 5) <strong>SIH Travel Management System</strong>.';
+        }
+        if (q.includes('skill') || q.includes('stack') || q.includes('python') || q.includes('tech')) {
+          return 'Vineet specializes in <strong>Python, C/C++, Java, JavaScript (ES6+), and SQL</strong>. In AI/ML &amp; Vision, he works with <strong>Deep Learning, OpenCV, MediaPipe, Scikit-Learn, and NLP</strong>, alongside <strong>HTML5, CSS3, React, WebRTC, Linux, and Git/GitHub Pages</strong>.';
+        }
+        if (q.includes('hire') || q.includes('intern') || q.includes('job') || q.includes('role') || q.includes('available')) {
+          return 'Yes! Vineet is actively open to <strong>Software Development (SDE)</strong> and <strong>AI/ML Engineer</strong> internships or full-time roles. You can message him directly on WhatsApp (+91 89570 36852) or email <strong>vvineet762@gmail.com</strong>.';
+        }
+        if (q.includes('gate') || q.includes('education') || q.includes('college') || q.includes('study') || q.includes('btech')) {
+          return 'Vineet is a <strong>Final-Year B.Tech CSE (AI &amp; ML)</strong> undergraduate from Kanpur, India, and a <strong>GATE 2027 (CS &amp; DA)</strong> aspirant with verified HackerRank problem-solving credentials and Amazon SDE / HCLTech campus assessment experience.';
+        }
+        if (q.includes('contact') || q.includes('email') || q.includes('whatsapp') || q.includes('linkedin') || q.includes('github')) {
+          return 'You can connect with Vineet via Email (<strong>vvineet762@gmail.com</strong>), WhatsApp (<strong>+91 89570 36852</strong>), GitHub (<strong>@Vineet89817</strong>), Instagram (<strong>@i08.54_</strong>), or LinkedIn!';
+        }
+        return 'Great question! Vineet is a final-year B.Tech CSE (AI/ML) developer skilled in Python, Computer Vision (OpenCV/MediaPipe), NLP, and full-stack web systems. Try asking about his <strong>top AI projects</strong>, <strong>tech stack</strong>, or <strong>hiring availability</strong>!';
+      }
+
+      function appendChatBubble(sender, htmlText) {
+        const wrapper = document.createElement('div');
+        if (sender === 'user') {
+          wrapper.className = 'flex justify-end';
+          wrapper.innerHTML = `
+            <div class="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-brand-600 text-white max-w-[85%] leading-relaxed shadow-sm">
+              ${htmlText}
+            </div>
+          `;
+        } else {
+          wrapper.className = 'flex items-start gap-2.5';
+          wrapper.innerHTML = `
+            <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-microchip text-xs"></i>
+            </div>
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[88%]">
+              ${htmlText}
+            </div>
+          `;
+        }
+        chatFeed.appendChild(wrapper);
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      function handleAskAI(promptText) {
+        const clean = promptText.trim();
+        if (!clean) return;
+        const safeUserText = clean.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendChatBubble('user', safeUserText);
+
+        const typingId = 'ai-typing-' + Date.now();
+        const typingEl = document.createElement('div');
+        typingEl.id = typingId;
+        typingEl.className = 'flex items-center gap-2 text-xs font-mono text-accent-400 pl-9';
+        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Synthesizing response...</span>';
+        chatFeed.appendChild(typingEl);
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+
+        setTimeout(() => {
+          const loader = document.getElementById(typingId);
+          if (loader) loader.remove();
+          appendChatBubble('ai', getAIResponse(clean));
+        }, 420);
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatInput.value;
+        chatInput.value = '';
+        handleAskAI(val);
+      });
+
+      document.querySelectorAll('.ai-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleAskAI(chip.dataset.aiPrompt));
+      });
+
+      resetChatBtn.addEventListener('click', () => {
+        chatFeed.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-microchip text-xs"></i>
+            </div>
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[88%]">
+              Chat reset! Ask me anything about Vineet's <strong>AI/ML projects, skills, GATE 2027 preparation,</strong> or <strong>contact details</strong>.
+            </div>
+          </div>
+        `;
+      });
+
+      /* JD / Skill-Match Inference Engine */
+      const jdInput = document.getElementById('jd-input');
+      const jdAnalyzeBtn = document.getElementById('jd-analyze-btn');
+      const jdOutput = document.getElementById('jd-output');
+
+      const vineetSkillBank = [
+        'python', 'c++', 'java', 'javascript', 'sql', 'deep learning', 'opencv',
+        'mediapipe', 'scikit-learn', 'nlp', 'html5', 'css3', 'react', 'webrtc',
+        'linux', 'git', 'github', 'ai', 'ml', 'computer vision', 'machine learning', 'cloud'
+      ];
+
+      function runJDInference() {
+        const text = jdInput.value.toLowerCase();
+        const matched = vineetSkillBank.filter(skill => text.includes(skill));
+        const uniqueMatched = [...new Set(matched)];
+        const score = text.trim().length === 0
+          ? 0
+          : Math.min(98, Math.max(45, 42 + uniqueMatched.length * 8));
+
+        jdOutput.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">Role Compatibility Score</span>
+            <span class="font-bold text-accent-400 text-sm">${score}% Match</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-brand-500 to-accent-400 transition-all duration-500" style="width: ${score}%"></div>
+          </div>
+          <div class="pt-1">
+            <div class="text-[11px] font-mono text-slate-400 mb-1.5">Matched Core Competencies (${uniqueMatched.length}):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${uniqueMatched.length
+                ? uniqueMatched.map(s => `<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-accent-500/15 text-accent-400 uppercase">${s}</span>`).join('')
+                : '<span class="text-xs text-slate-400">Enter keywords like Python, OpenCV, NLP, React, or SQL.</span>'}
+            </div>
+          </div>
+        `;
+      }
+
+      jdAnalyzeBtn.addEventListener('click', runJDInference);
+      runJDInference();
+
+      /* 10. MODAL LOGIC */
       const modal = document.getElementById('detail-modal');
       const modalBadge = document.getElementById('modal-badge');
       const modalTitle = document.getElementById('modal-title');
@@ -1700,7 +1945,7 @@
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) hideModal();
       });
 
-      /* 10. COPY EMAIL */
+      /* 11. COPY EMAIL */
       const copyEmailBtn = document.getElementById('copy-email-btn');
       const emailText = document.getElementById('email-text').textContent.trim();
       const copyFeedback = document.getElementById('copy-feedback');
@@ -1727,7 +1972,7 @@
         document.body.removeChild(tempInput);
       });
 
-      /* 11. CONTACT FORM */
+      /* 12. CONTACT FORM */
       const contactForm = document.getElementById('contact-form');
       const formFeedback = document.getElementById('form-feedback');
 
