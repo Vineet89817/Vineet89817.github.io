@@ -235,6 +235,51 @@
       100% { background-position: 0% 50%; }
     }
 
+    /* Futuristic Holographic AI Core Orb */
+    .holo-orb {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, var(--hex-accent) 35%, var(--hex-brand) 75%, #090d16 100%);
+      box-shadow: 0 0 22px rgb(var(--accent-400) / 0.65), inset 0 0 12px rgba(255, 255, 255, 0.5);
+      animation: orbBreathe 3.2s ease-in-out infinite;
+    }
+    .holo-orb::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgb(var(--accent-400) / 0.6);
+      animation: spinSlow 9s linear infinite;
+    }
+    .holo-orb.speaking {
+      animation: orbSpeak 0.45s ease-in-out infinite alternate;
+      box-shadow: 0 0 32px rgb(var(--accent-400) / 0.95), 0 0 50px rgb(var(--brand-500) / 0.7);
+    }
+    @keyframes orbBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes orbSpeak {
+      0% { transform: scale(0.96); }
+      100% { transform: scale(1.16); }
+    }
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Futuristic Scanline Overlay inside AI Lab */
+    .holo-scanlines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
     .eq-bar {
       display: inline-block;
       width: 3px;
@@ -450,7 +495,7 @@
       <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Home</a>
       <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Featured Projects</a>
-      <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">AI Assistant &amp; NLP Lab</a>
+      <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">Futuristic AI Lab</a>
       <a href="#game-zone" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-400">Interactive Arcade Games</a>
       <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Certifications &amp; Achievements</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Networking &amp; Contact</a>
@@ -516,7 +561,7 @@
               <a href="#ai-lab"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-950 bg-accent-400 hover:bg-accent-500 hover:-translate-y-1 shadow-xl shadow-accent-500/25 transition-all">
                 <i class="fa-solid fa-robot text-xs"></i>
-                <span>Ask AI Assistant</span>
+                <span>Launch AI Lab</span>
               </a>
 
               <a href="#game-zone"
@@ -702,82 +747,107 @@
       </div>
     </section>
 
-    <!-- AI ASSISTANT & NLP LAB -->
+    <!-- FUTURISTIC AI LAB (HOLOGRAPHIC ORB + REAL INDIAN VOICE + JD INFERENCE) -->
     <section id="ai-lab" class="py-20 sm:py-24 relative overflow-hidden">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
-          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-accent-500">
-            <i class="fa-solid fa-sparkles"></i>
-            <span>Interactive Voice &amp; NLP AI Playground</span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-widest bg-accent-500/10 text-accent-400 border border-accent-500/25">
+            <i class="fa-solid fa-atom fa-spin"></i>
+            <span>Quantum Neural Command Deck &bull; Indian Voice AI</span>
           </span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Vineet's AI Assistant &amp; NLP Lab</h2>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Futuristic AI Lab &amp; Indian Voice Copilot</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Ask by typing or speaking via mic to explore Vineet's projects, resume, and GATE 2027 prep—or run real-time JD Role-Fit inference on the right.
+            Speak or type to interact with Vineet's neural copilot powered by authentic <strong>Indian English / Hindi (`en-IN` / `hi-IN`)</strong> speech synthesis, live acoustic waveform, and real-time JD vector matching.
           </p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Left: Futuristic Holographic AI Copilot -->
           <div class="lg:col-span-7 scroll-3d">
             <div class="cyber-frame h-full">
-              <div class="rounded-[14px] bg-slate-950/95 h-full flex flex-col justify-between overflow-hidden">
-                <div class="px-5 py-3.5 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white text-sm shadow-md">
-                      <i class="fa-solid fa-robot"></i>
-                    </div>
+              <div class="rounded-[14px] bg-[#040814] holo-scanlines h-full flex flex-col justify-between overflow-hidden">
+                <!-- Futuristic Top Telemetry Bar -->
+                <div class="px-5 py-4 bg-slate-950/90 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5">
+                    <div id="ai-holo-orb" class="holo-orb shrink-0"></div>
                     <div>
-                      <div class="text-sm font-bold text-white leading-tight">VK-Neural Copilot v3.0</div>
-                      <div class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-extrabold tracking-wide text-white">VK-NEURAL CORE</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-400 border border-accent-500/30">v4.0 IN</span>
+                      </div>
+                      <div class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 mt-0.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>Voice + Smart Intent Engine</span>
+                        <span id="ai-voice-status-text">Indian Voice Engine Ready</span>
                       </div>
                     </div>
                   </div>
-                  <div class="flex items-center gap-2">
-                    <button id="ai-voice-toggle" type="button" title="Toggle Voice Reply"
-                      class="text-xs font-mono text-slate-300 hover:text-accent-400 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:border-accent-400/50 transition-colors">
-                      <i id="ai-voice-icon" class="fa-solid fa-volume-xmark mr-1"></i><span id="ai-voice-label">Voice Off</span>
+
+                  <!-- Voice Controls & Indian Voice Selector -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select id="indian-voice-select" aria-label="Select Indian Voice"
+                      class="max-w-[145px] truncate px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-accent-400">
+                      <option value="auto">Auto Indian Voice</option>
+                    </select>
+
+                    <button id="ai-voice-toggle" type="button" title="Toggle Indian Voice Reply"
+                      class="text-xs font-mono text-slate-200 hover:text-accent-400 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-accent-400/60 transition-colors">
+                      <i id="ai-voice-icon" class="fa-solid fa-volume-high mr-1 text-accent-400"></i><span id="ai-voice-label">Voice On</span>
                     </button>
-                    <button id="ai-reset-chat" type="button" class="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 transition-colors">
+
+                    <button id="ai-reset-chat" type="button" title="Reset Neural Memory"
+                      class="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 transition-colors">
                       <i class="fa-solid fa-rotate-right"></i>
                     </button>
                   </div>
                 </div>
 
-                <div id="ai-chat-feed" class="p-5 space-y-3.5 h-80 overflow-y-auto text-xs sm:text-sm">
+                <!-- Live Acoustic Waveform Strip -->
+                <div class="px-5 py-2 bg-slate-900/70 border-b border-slate-800/80 flex items-center justify-between gap-3">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Acoustic Synth</span>
+                  <canvas id="ai-wave-canvas" width="260" height="22" class="flex-1 max-w-[260px] h-[22px]"></canvas>
+                  <button id="ai-play-intro-btn" type="button"
+                    class="text-[11px] font-mono font-semibold text-accent-400 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-play text-[10px]"></i>
+                    <span>Hear Indian Intro</span>
+                  </button>
+                </div>
+
+                <!-- Chat Feed -->
+                <div id="ai-chat-feed" class="p-5 space-y-3.5 h-72 overflow-y-auto text-xs sm:text-sm">
                   <div class="flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
                       <i class="fa-solid fa-microchip text-xs"></i>
                     </div>
-                    <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-                      Namaste! Main <strong>Vineet Kumar</strong> ka upgraded <strong>VK-Neural Copilot v3.0</strong> hoon. Aap mic button daba kar bolkar ya type karke <strong>AI projects, resume, GATE 2027,</strong> ya <strong>hiring availability</strong> ke baare mein pooch sakte hain!
+                    <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
+                      Namaste! Main <strong>Vineet Kumar</strong> ka futuristic <strong>VK-Neural Core v4.0</strong> hoon. Aap mic daba kar bolkar ya type karke <strong>AI projects, tech stack, GATE 2027,</strong> ya <strong>hiring</strong> ke baare mein pooch sakte hain—main real Indian voice mein jawab dunga!
                     </div>
                   </div>
                 </div>
 
-                <div class="p-4 bg-slate-900/90 border-t border-slate-800 space-y-3">
+                <!-- Futuristic Command Chips & Input -->
+                <div class="p-4 bg-slate-950/95 border-t border-slate-800/90 space-y-3">
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-ai-prompt="Tell me about Vineet's AI Interview Assistant and Computer Vision projects" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/25 hover:bg-brand-500 hover:text-white transition-colors">
+                    <button type="button" data-ai-prompt="Tell me about Vineet's AI Interview Assistant and Computer Vision projects" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-colors">
                       AI &amp; Vision Projects
                     </button>
-                    <button type="button" data-ai-prompt="What is Vineet's complete technical stack?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-accent-500/15 text-accent-300 border border-accent-500/25 hover:bg-accent-500 hover:text-slate-950 transition-colors">
+                    <button type="button" data-ai-prompt="What is Vineet's complete technical stack?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-accent-500/15 text-accent-300 border border-accent-500/30 hover:bg-accent-500 hover:text-slate-950 transition-colors">
                       Full Tech Stack
                     </button>
-                    <button type="button" data-ai-prompt="Why should we hire Vineet for SDE or AI/ML roles?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/25 hover:bg-purple-500 hover:text-white transition-colors">
+                    <button type="button" data-ai-prompt="Why should we hire Vineet for SDE or AI/ML roles?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500 hover:text-white transition-colors">
                       Why Hire Vineet?
                     </button>
-                    <button type="button" data-ai-prompt="Tell me about GATE 2027 and academic achievements" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/25 hover:bg-amber-500 hover:text-slate-950 transition-colors">
+                    <button type="button" data-ai-prompt="Tell me about GATE 2027 and academic achievements" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 transition-colors">
                       GATE 2027 &amp; Edu
                     </button>
                   </div>
 
                   <form id="ai-chat-form" class="flex items-center gap-2">
-                    <button id="ai-mic-btn" type="button" title="Ask by Voice"
-                      class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-950 text-slate-300 border border-slate-800 hover:border-accent-400 hover:text-accent-400 transition-colors shrink-0">
+                    <button id="ai-mic-btn" type="button" title="Speak in Indian English / Hindi"
+                      class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 text-accent-400 border border-slate-700 hover:border-accent-400 transition-colors shrink-0">
                       <i id="ai-mic-icon" class="fa-solid fa-microphone"></i>
                     </button>
-                    <input id="ai-chat-input" type="text" placeholder="Ask about Python, OpenCV, projects, or hiring..."
-                      class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-950 text-white border border-slate-800 focus:outline-none focus:border-accent-400 transition-colors" />
+                    <input id="ai-chat-input" type="text" placeholder="Type or tap mic to speak with VK-Neural..."
+                      class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900/90 text-white border border-slate-800 focus:outline-none focus:border-accent-400 transition-colors" />
                     <button type="submit"
                       class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-brand-600 to-accent-500 text-white hover:opacity-95 transition-opacity shrink-0">
                       <i class="fa-solid fa-paper-plane"></i>
@@ -788,27 +858,28 @@
             </div>
           </div>
 
+          <!-- Right: Futuristic AI Role-Fit & Skill Vector Matrix -->
           <div class="lg:col-span-5 surface-card spotlight-card rounded-2xl p-6 flex flex-col justify-between scroll-3d" style="transition-delay: 0.14s;">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-10 h-10 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center text-lg">
+                  <div class="w-10 h-10 rounded-xl bg-accent-500/15 text-accent-400 border border-accent-500/30 flex items-center justify-center text-lg">
                     <i class="fa-solid fa-brain"></i>
                   </div>
                   <div>
-                    <h3 class="text-base font-bold">AI Role-Fit &amp; NLP Analyzer</h3>
-                    <p class="text-[11px] font-mono text-slate-400">Real-Time Skill Vector Matcher</p>
+                    <h3 class="text-base font-bold">Neural Role-Fit Matrix</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Cosine Skill Vector Engine</p>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-500/15 text-brand-400">v3.0</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-accent-500/15 text-accent-400 border border-accent-500/30">LIVE INFERENCE</span>
               </div>
 
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" id="jd-preset-aiml" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-400 hover:bg-brand-500 hover:text-white transition-colors">
-                  Sample: AI/ML Engineer
+                  Preset: AI/ML Engineer
                 </button>
                 <button type="button" id="jd-preset-sde" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-accent-500/15 text-accent-400 hover:bg-accent-500 hover:text-slate-950 transition-colors">
-                  Sample: Full-Stack SDE
+                  Preset: Full-Stack SDE
                 </button>
               </div>
 
@@ -816,8 +887,8 @@
                 class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-accent-500 resize-none">Looking for a B.Tech CSE AI/ML Engineer skilled in Python, OpenCV, Deep Learning, NLP, SQL, and React to build scalable real-time computer vision and web applications.</textarea>
 
               <button id="jd-analyze-btn" type="button"
-                class="w-full py-2.5 rounded-xl text-xs font-semibold bg-accent-500 hover:bg-accent-400 text-slate-950 transition-colors shadow-md shadow-accent-500/20">
-                <i class="fa-solid fa-bolt mr-1.5"></i>Run AI Skill-Match Inference
+                class="w-full py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-600 to-accent-500 hover:opacity-95 text-white transition-opacity shadow-md shadow-brand-500/20">
+                <i class="fa-solid fa-bolt mr-1.5"></i>Compute Neural Match Score
               </button>
             </div>
 
@@ -827,7 +898,7 @@
       </div>
     </section>
 
-    <!-- NEW INTERACTIVE ARCADE GAME ZONE -->
+    <!-- INTERACTIVE ARCADE GAME ZONE -->
     <section id="game-zone" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
@@ -842,7 +913,6 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-7 items-stretch">
-          <!-- Game 1: Cyber Snake -->
           <div class="lg:col-span-6 scroll-3d">
             <div class="cyber-frame h-full">
               <div class="rounded-[14px] bg-slate-950 p-5 sm:p-6 h-full flex flex-col justify-between">
@@ -876,7 +946,6 @@
                   </div>
                 </div>
 
-                <!-- Mobile / Click D-Pad Controls -->
                 <div class="mt-4 grid grid-cols-3 gap-2 max-w-[190px] mx-auto select-none">
                   <div></div>
                   <button type="button" data-dir="UP" class="snake-pad py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-brand-500 active:bg-brand-600 text-xs">
@@ -897,7 +966,6 @@
             </div>
           </div>
 
-          <!-- Game 2: Neural Reflex Aim Trainer -->
           <div class="lg:col-span-6 scroll-3d" style="transition-delay: 0.14s;">
             <div class="surface-card spotlight-card rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between">
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -917,16 +985,13 @@
               </div>
 
               <div id="reflex-arena" class="relative w-full h-[340px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 select-none cursor-crosshair">
-                <!-- Animated Grid Lines inside Arena -->
                 <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px); background-size: 34px 34px;"></div>
 
-                <!-- Target Orb -->
                 <button id="reflex-target" type="button" aria-label="Hit Target"
                   class="hidden absolute w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-accent-400 to-brand-500 text-slate-950 font-bold text-xs shadow-lg shadow-accent-400/50 flex items-center justify-center active:scale-90 transition-transform">
                   <i class="fa-solid fa-crosshairs"></i>
                 </button>
 
-                <!-- Start / End Overlay -->
                 <div id="reflex-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
                   <div class="w-12 h-12 rounded-2xl bg-accent-500/20 text-accent-400 flex items-center justify-center text-xl mb-3">
                     <i class="fa-solid fa-bolt"></i>
@@ -1337,22 +1402,22 @@
 
         <!-- AI Copilot & Sound -->
         <div class="space-y-3">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. AI Copilot &amp; Sound</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. AI Copilot &amp; Indian Voice</label>
 
           <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-2">
             <div class="text-xs font-semibold">AI Assistant Reply Style</div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-ai-lang="hinglish" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Hinglish (IN)</button>
-              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">English (Pro)</button>
+              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Indian English</button>
             </div>
           </div>
 
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
-              <div class="text-xs font-semibold">AI Voice Replies (TTS)</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak VK-Neural responses aloud</div>
+              <div class="text-xs font-semibold">Real Indian Voice Replies</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak VK-Neural responses in Indian accent</div>
             </div>
-            <input id="opt-ai-voice" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+            <input id="opt-ai-voice" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
 
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
@@ -1433,7 +1498,7 @@
     (function () {
       'use strict';
 
-      /* GLOBAL SETTINGS STATE */
+      /* GLOBAL SETTINGS STATE (AI VOICE ENABLED BY DEFAULT FOR INDIAN VOICE) */
       const defaultPrefs = {
         recruiterMode: false,
         theme: 'dark',
@@ -1446,14 +1511,15 @@
         showCursorAura: true,
         showScrollHud: true,
         aiLang: 'hinglish',
-        aiVoice: false,
+        aiVoice: true,
+        selectedVoiceURI: 'auto',
         soundFx: true,
         fontScale: '100%'
       };
 
       let prefs = { ...defaultPrefs };
       try {
-        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v3'));
+        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v4'));
         if (stored) prefs = { ...defaultPrefs, ...stored };
       } catch (e) {}
 
@@ -1488,7 +1554,7 @@
       }
 
       function savePrefs(toastMsg = 'Preferences saved') {
-        localStorage.setItem('vk-portfolio-prefs-v3', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v4', JSON.stringify(prefs));
         playClickTone(620);
         if (toastMsg) showToast(toastMsg);
       }
@@ -1994,13 +2060,13 @@
       optAiVoice.addEventListener('change', () => {
         prefs.aiVoice = optAiVoice.checked;
         if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs(prefs.aiVoice ? 'AI Voice ON' : 'AI Voice OFF');
+        savePrefs(prefs.aiVoice ? 'Indian Voice ON' : 'Voice OFF');
         applyAllPrefs();
       });
 
       optSoundFx.addEventListener('change', () => {
         prefs.soundFx = optSoundFx.checked;
-        localStorage.setItem('vk-portfolio-prefs-v3', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v4', JSON.stringify(prefs));
         if (prefs.soundFx) playClickTone(660);
         showToast(prefs.soundFx ? 'Click Sound ON' : 'Click Sound OFF');
       });
@@ -2362,7 +2428,7 @@
       renderProjects('all');
       attachInteractiveCards();
 
-      /* 9. ENHANCED VOICE-ENABLED AI PORTFOLIO COPILOT v3.0 & JD ANALYZER */
+      /* 9. FUTURISTIC AI LAB: REAL INDIAN VOICE ENGINE + WAVEFORM + COPILOT */
       const chatFeed = document.getElementById('ai-chat-feed');
       const chatForm = document.getElementById('ai-chat-form');
       const chatInput = document.getElementById('ai-chat-input');
@@ -2370,22 +2436,145 @@
       const voiceToggleBtn = document.getElementById('ai-voice-toggle');
       const micBtn = document.getElementById('ai-mic-btn');
       const micIcon = document.getElementById('ai-mic-icon');
+      const indianVoiceSelect = document.getElementById('indian-voice-select');
+      const holoOrb = document.getElementById('ai-holo-orb');
+      const voiceStatusText = document.getElementById('ai-voice-status-text');
+      const waveCanvas = document.getElementById('ai-wave-canvas');
+      const wCtx = waveCanvas.getContext('2d');
+
+      let isAISpeaking = false;
+      let wavePhase = 0;
+      let availableIndianVoices = [];
+
+      /* Populate Real Indian Voices (en-IN & hi-IN) */
+      function loadIndianVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const allVoices = window.speechSynthesis.getVoices();
+        if (!allVoices.length) return;
+
+        // Prioritize Indian English (en-IN) and Hindi (hi-IN) voices
+        const indianMatches = allVoices.filter(v =>
+          v.lang.toLowerCase().includes('in') ||
+          /india|hindi|rishi|lekha|neerja|heera|prabhat|swara|madhur|veena/i.test(v.name)
+        );
+
+        availableIndianVoices = indianMatches.length ? indianMatches : allVoices;
+        indianVoiceSelect.innerHTML = '<option value="auto">Auto Indian (en-IN)</option>' +
+          availableIndianVoices.map(v =>
+            `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, '')} (${v.lang})</option>`
+          ).join('');
+
+        if (prefs.selectedVoiceURI && availableIndianVoices.some(v => v.voiceURI === prefs.selectedVoiceURI)) {
+          indianVoiceSelect.value = prefs.selectedVoiceURI;
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        loadIndianVoices();
+        window.speechSynthesis.onvoiceschanged = loadIndianVoices;
+      }
+
+      indianVoiceSelect.addEventListener('change', () => {
+        prefs.selectedVoiceURI = indianVoiceSelect.value;
+        savePrefs('Indian voice updated');
+        speakText('Namaste! Main Vineet Kumar ka Indian AI assistant hoon.');
+      });
+
+      /* Live Acoustic Waveform Animation */
+      function renderAcousticWave() {
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        wCtx.clearRect(0, 0, w, h);
+        const pal = accentPalettes[prefs.accent] || accentPalettes.indigo;
+
+        wavePhase += isAISpeaking ? 0.22 : 0.04;
+        const amp = isAISpeaking ? 8.5 : 2.2;
+
+        wCtx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const envelope = Math.sin((x / w) * Math.PI);
+          const y = h / 2 + Math.sin(x * 0.06 + wavePhase) * amp * envelope;
+          if (x === 0) wCtx.moveTo(x, y);
+          else wCtx.lineTo(x, y);
+        }
+        wCtx.strokeStyle = isAISpeaking ? pal.hexA : pal.hexB;
+        wCtx.lineWidth = isAISpeaking ? 2.2 : 1.4;
+        wCtx.stroke();
+
+        requestAnimationFrame(renderAcousticWave);
+      }
+      renderAcousticWave();
 
       voiceToggleBtn.addEventListener('click', () => {
         prefs.aiVoice = !prefs.aiVoice;
-        if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs(prefs.aiVoice ? 'AI Voice ON' : 'AI Voice OFF');
+        if (!prefs.aiVoice && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          isAISpeaking = false;
+          holoOrb.classList.remove('speaking');
+        }
+        savePrefs(prefs.aiVoice ? 'Indian Voice ON' : 'Voice OFF');
         applyAllPrefs();
       });
+
+      function getBestIndianVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const allVoices = window.speechSynthesis.getVoices();
+        if (prefs.selectedVoiceURI && prefs.selectedVoiceURI !== 'auto') {
+          const exact = allVoices.find(v => v.voiceURI === prefs.selectedVoiceURI);
+          if (exact) return exact;
+        }
+        // Prefer natural Indian English voices first, then Hindi India
+        return (
+          allVoices.find(v => v.lang.toLowerCase() === 'en-in' && /natural|neural|google|rishi|neerja|heera|veena/i.test(v.name)) ||
+          allVoices.find(v => v.lang.toLowerCase() === 'en-in') ||
+          allVoices.find(v => v.lang.toLowerCase() === 'hi-in') ||
+          allVoices.find(v => /india|hindi/i.test(v.name)) ||
+          null
+        );
+      }
 
       function speakText(plainText) {
         if (!prefs.aiVoice || !('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
+
         const utter = new SpeechSynthesisUtterance(plainText);
-        utter.lang = 'en-IN';
-        utter.rate = 1.02;
+        const chosenVoice = getBestIndianVoice();
+        if (chosenVoice) {
+          utter.voice = chosenVoice;
+          utter.lang = chosenVoice.lang;
+        } else {
+          utter.lang = 'en-IN';
+        }
+        // Natural Indian cadence & warmth
+        utter.rate = 0.98;
+        utter.pitch = 1.02;
+
+        utter.onstart = () => {
+          isAISpeaking = true;
+          holoOrb.classList.add('speaking');
+          voiceStatusText.textContent = 'Speaking in Indian Voice...';
+        };
+        utter.onend = utter.onerror = () => {
+          isAISpeaking = false;
+          holoOrb.classList.remove('speaking');
+          voiceStatusText.textContent = 'Indian Voice Engine Ready';
+        };
+
         window.speechSynthesis.speak(utter);
       }
+
+      /* 1-Click Indian Elevator Intro Button */
+      document.getElementById('ai-play-intro-btn').addEventListener('click', () => {
+        prefs.aiVoice = true;
+        savePrefs('Playing Indian Voice Intro');
+        applyAllPrefs();
+        const introSpeech = 'Namaste! I am Vineet Kumar from Kanpur, Uttar Pradesh, currently in my final year of B-Tech in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning. I have built real-time computer vision and NLP applications including an Online Exam Proctoring System, an AI Virtual Interview Assistant, and a Fake News Detection engine. I am a quick learner and open to Software Engineering and AI ML opportunities.';
+        appendChatBubble('ai', {
+          html: '<strong><i class="fa-solid fa-volume-high text-accent-400 mr-1"></i> Spoken Indian Intro:</strong> "Namaste! I am Vineet Kumar from Kanpur, Uttar Pradesh, pursuing final-year B.Tech CSE (AI &amp; ML). I build real-time Computer Vision, NLP, and Full-Stack web systems..."',
+          action: { label: 'Connect with Vineet', href: '#contact' }
+        });
+        speakText(introSpeech);
+      });
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SpeechRecognition) {
@@ -2397,9 +2586,9 @@
           try {
             recognition.start();
             micIcon.className = 'fa-solid fa-microphone-lines text-rose-400 animate-pulse';
-            chatInput.placeholder = 'Listening... Speak now';
+            chatInput.placeholder = 'Listening (en-IN)... Speak now';
           } catch (err) {
-            chatInput.placeholder = 'Ask about Python, OpenCV, projects, or hiring...';
+            chatInput.placeholder = 'Type or tap mic to speak with VK-Neural...';
           }
         });
 
@@ -2411,7 +2600,7 @@
 
         recognition.onend = () => {
           micIcon.className = 'fa-solid fa-microphone';
-          chatInput.placeholder = 'Ask about Python, OpenCV, projects, or hiring...';
+          chatInput.placeholder = 'Type or tap mic to speak with VK-Neural...';
         };
       } else {
         micBtn.style.display = 'none';
@@ -2426,7 +2615,9 @@
             html: isEn
               ? 'Vineet has engineered 6 production-ready projects:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh integrity monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier with live demo.<br>&bull; <strong>Face Detection (Haar Cascade)</strong> &amp; <strong>SIH Travel Management System</strong>.'
               : 'Vineet ne 6 solid projects banaye hain:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier (live demo ke saath).<br>&bull; <strong>Face Detection (Haar Cascade)</strong> aur <strong>SIH Travel Management System</strong>.',
-            speech: 'Vineet has built six core projects including an AI Virtual Interview Assistant, Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.',
+            speech: isEn
+              ? 'Vineet has built six core projects including an AI Virtual Interview Assistant, an Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.'
+              : 'Namaste! Vineet ne chhah core projects banaye hain, jinmein AI Virtual Interview Assistant, OpenCV par based Online Exam Proctoring System, Fake News Detection, aur SIH Travel Management System shamil hain.',
             action: { label: 'Explore All 6 Projects', href: '#projects' }
           };
         }
@@ -2435,7 +2626,9 @@
             html: isEn
               ? 'Vineet\'s core technical stack spans:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.'
               : 'Vineet ka core tech stack hai:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.',
-            speech: 'Vineet is skilled in Python, C++, Java, JavaScript, and SQL, along with Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP, React, WebRTC, and Linux.',
+            speech: isEn
+              ? 'Vineet is skilled in Python, C plus plus, Java, JavaScript, and SQL, along with Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP, React, WebRTC, and Linux.'
+              : 'Vineet Python, C plus plus, Java, JavaScript, aur SQL mein mahir hain, saath hi Deep Learning, OpenCV, MediaPipe, NLP, React, aur Linux par kaam karte hain.',
             action: { label: 'View Technical Skills', href: '#skills' }
           };
         }
@@ -2444,7 +2637,9 @@
             html: isEn
               ? '<strong>Why Hire Vineet?</strong> He combines strong algorithmic foundations (HackerRank verified, GATE 2027 aspirant) with hands-on deployment of real-time Computer Vision and Full-Stack systems. Immediately available for <strong>SDE &amp; AI/ML Engineer</strong> roles.'
               : '<strong>Why Hire Vineet?</strong> Unke paas strong DSA &amp; algorithmic problem-solving (HackerRank verified, GATE 2027 aspirant) ke saath real-time Computer Vision aur Full-Stack web apps deploy karne ka practical experience hai. Wo <strong>SDE aur AI/ML Engineer</strong> roles ke liye ready hain!',
-            speech: 'Vineet combines strong algorithmic problem solving with real-world deployment of Computer Vision and Full-Stack AI systems, and is open to SDE and AI ML roles.',
+            speech: isEn
+              ? 'Vineet combines strong algorithmic problem solving with real-world deployment of Computer Vision and Full-Stack AI systems, and is immediately available for Software Development and AI ML roles.'
+              : 'Vineet ke paas strong algorithmic problem solving ke saath real-time Computer Vision aur Full-Stack AI systems deploy karne ka practical experience hai, aur wo SDE aur AI ML roles ke liye ready hain.',
             action: { label: 'Send Direct Email', href: '#contact' }
           };
         }
@@ -2453,7 +2648,9 @@
             html: isEn
               ? 'Vineet is a final-year <strong>B.Tech CSE (AI &amp; ML)</strong> undergraduate from <strong>Kanpur, India</strong>. He is preparing for <strong>GATE 2027 (CS &amp; DA)</strong> and has cleared technical rounds for Amazon SDE &amp; HCLTech campus assessments.'
               : 'Vineet <strong>Kanpur, Uttar Pradesh</strong> se final-year <strong>B.Tech CSE (AI &amp; ML)</strong> kar rahe hain, saath hi <strong>GATE 2027 (CS &amp; DA)</strong> ki tayyari kar rahe hain aur Amazon SDE &amp; HCLTech campus assessments mein shortlisted rahe hain.',
-            speech: 'Vineet is a final-year B.Tech Computer Science student specializing in AI and ML from Kanpur, and is preparing for GATE 2027.',
+            speech: isEn
+              ? 'Vineet is pursuing his final-year B-Tech in Computer Science with AI and ML specialization from Kanpur, Uttar Pradesh, and is preparing for GATE 2027.'
+              : 'Vineet Kanpur, Uttar Pradesh se final-year B-Tech Computer Science AI aur ML specialization kar rahe hain, aur GATE 2027 ki tayyari kar rahe hain.',
             action: { label: 'View Achievements', href: '#achievements' }
           };
         }
@@ -2462,7 +2659,9 @@
             html: isEn
               ? 'You can reach Vineet directly at <strong>vvineet762@gmail.com</strong>, on WhatsApp at <strong>+91 89570 36852</strong>, or via GitHub (<strong>@Vineet89817</strong>), LinkedIn, and Instagram (<strong>@i08.54_</strong>).'
               : 'Aap Vineet se seedha Email (<strong>vvineet762@gmail.com</strong>), WhatsApp (<strong>+91 89570 36852</strong>), GitHub (<strong>@Vineet89817</strong>), LinkedIn, ya Instagram (<strong>@i08.54_</strong>) par jud sakte hain!',
-            speech: 'You can contact Vineet at vvineet762 at gmail dot com or via WhatsApp and LinkedIn in the Contact section below.',
+            speech: isEn
+              ? 'You can contact Vineet directly via email at vvineet762 at gmail dot com, or message him on WhatsApp and LinkedIn.'
+              : 'Aap Vineet ko vvineet762 at gmail dot com par email kar sakte hain ya WhatsApp aur LinkedIn par message bhej sakte hain.',
             action: { label: 'Go to Contact Form', href: '#contact' }
           };
         }
@@ -2470,7 +2669,9 @@
           html: isEn
             ? 'I can help you explore Vineet\'s <strong>AI &amp; Vision projects</strong>, <strong>full tech stack</strong>, <strong>GATE 2027 &amp; academic credentials</strong>, or connect you directly via email/WhatsApp!'
             : 'Main aapko Vineet ke <strong>AI &amp; Vision projects</strong>, <strong>full tech stack</strong>, <strong>GATE 2027 prep</strong>, ya <strong>direct contact</strong> mein madad kar sakta hoon!',
-          speech: 'I can tell you about Vineet\'s AI and Vision projects, technical stack, GATE 2027 preparation, or how to contact him.',
+          speech: isEn
+            ? 'Namaste! I can tell you about Vineet\'s AI and Vision projects, technical stack, GATE 2027 preparation, or how to contact him.'
+            : 'Namaste! Main aapko Vineet ke AI aur Vision projects, tech stack, GATE 2027 preparation, ya contact details ke baare mein bata sakta hoon.',
           action: { label: 'Jump to Projects', href: '#projects' }
         };
       }
@@ -2495,10 +2696,10 @@
                </div>`
             : '';
           wrapper.innerHTML = `
-            <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
               <i class="fa-solid fa-microchip text-xs"></i>
             </div>
-            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
               <div>${payload.html}</div>
               ${actionBtnHtml}
             </div>
@@ -2518,7 +2719,7 @@
         const typingEl = document.createElement('div');
         typingEl.id = typingId;
         typingEl.className = 'flex items-center gap-2 text-xs font-mono text-accent-400 pl-9';
-        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>VK-Neural thinking...</span>';
+        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>VK-Neural processing...</span>';
         chatFeed.appendChild(typingEl);
         chatFeed.scrollTop = chatFeed.scrollHeight;
 
@@ -2528,7 +2729,7 @@
           const reply = getAIResponse(clean);
           appendChatBubble('ai', reply);
           speakText(reply.speech);
-        }, 380);
+        }, 360);
       }
 
       chatForm.addEventListener('submit', (e) => {
@@ -2544,19 +2745,21 @@
 
       resetChatBtn.addEventListener('click', () => {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        isAISpeaking = false;
+        holoOrb.classList.remove('speaking');
         chatFeed.innerHTML = `
           <div class="flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
               <i class="fa-solid fa-microchip text-xs"></i>
             </div>
-            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-              Chat reset! Ask me anything about Vineet's <strong>AI/ML projects, skills, GATE 2027 preparation,</strong> or <strong>contact details</strong>.
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
+              Neural memory cleared! Ask me anything about Vineet's <strong>AI/ML projects, tech stack, GATE 2027 preparation,</strong> or <strong>contact details</strong>.
             </div>
           </div>
         `;
       });
 
-      /* Enhanced JD / Skill-Match Inference Engine */
+      /* Neural Role-Fit Matrix */
       const jdInput = document.getElementById('jd-input');
       const jdAnalyzeBtn = document.getElementById('jd-analyze-btn');
       const jdOutput = document.getElementById('jd-output');
@@ -2583,7 +2786,7 @@
 
         jdOutput.innerHTML = `
           <div class="flex items-center justify-between text-xs font-mono">
-            <span class="text-slate-400">Role Compatibility</span>
+            <span class="text-slate-400">Cosine Compatibility</span>
             <span class="font-bold text-accent-400 text-sm">${score}% Match</span>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -2591,7 +2794,7 @@
           </div>
           <div class="text-[11px] font-mono text-brand-400">Verdict: ${verdict}</div>
           <div class="pt-0.5">
-            <div class="text-[11px] font-mono text-slate-400 mb-1.5">Matched Competencies (${uniqueMatched.length}):</div>
+            <div class="text-[11px] font-mono text-slate-400 mb-1.5">Matched Vectors (${uniqueMatched.length}):</div>
             <div class="flex flex-wrap gap-1.5">
               ${uniqueMatched.length
                 ? uniqueMatched.map(s => `<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-accent-500/15 text-accent-400 uppercase">${s}</span>`).join('')
@@ -2615,7 +2818,6 @@
       runJDInference();
 
       /* 10. INTERACTIVE ARCADE GAMES (CYBER SNAKE + NEURAL REFLEX AIM) */
-      // GAME 1: CYBER SNAKE
       const snakeCanvas = document.getElementById('snake-canvas');
       const sCtx = snakeCanvas.getContext('2d');
       const snakeScoreEl = document.getElementById('snake-score');
@@ -2626,7 +2828,7 @@
       const snakeStartBtn = document.getElementById('snake-start-btn');
 
       const gridSize = 17;
-      const tileCount = 20; // 17 * 20 = 340px
+      const tileCount = 20;
       let snake = [];
       let snakeDir = { x: 1, y: 0 };
       let nextDir = { x: 1, y: 0 };
@@ -2651,7 +2853,6 @@
         sCtx.fillStyle = '#050914';
         sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
 
-        // Grid dots
         sCtx.fillStyle = 'rgba(148, 163, 184, 0.12)';
         for (let gx = 0; gx < tileCount; gx++) {
           for (let gy = 0; gy < tileCount; gy++) {
@@ -2659,7 +2860,6 @@
           }
         }
 
-        // Draw Data Orb
         sCtx.beginPath();
         sCtx.arc(orb.x * gridSize + gridSize / 2, orb.y * gridSize + gridSize / 2, 6, 0, Math.PI * 2);
         sCtx.fillStyle = pal.hexA;
@@ -2668,7 +2868,6 @@
         sCtx.fill();
         sCtx.shadowBlur = 0;
 
-        // Draw Snake
         snake.forEach((seg, index) => {
           sCtx.fillStyle = index === 0 ? '#ffffff' : pal.hexB;
           sCtx.beginPath();
@@ -2758,11 +2957,9 @@
         }
       });
 
-      // Draw initial static preview
       snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
       drawSnakeGame();
 
-      // GAME 2: NEURAL REFLEX AIM
       const reflexArena = document.getElementById('reflex-arena');
       const reflexTarget = document.getElementById('reflex-target');
       const reflexOverlay = document.getElementById('reflex-overlay');
