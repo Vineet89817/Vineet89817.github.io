@@ -235,7 +235,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Iconic Meta AI Glowing Blue-Cyan-Violet Ring */
     .meta-ai-ring {
       position: relative;
       width: 44px;
@@ -622,7 +621,7 @@
         <span class="text-rose-300">self</span>.location = <span class="text-emerald-400">"Kanpur, UP, India"</span>
         <span class="text-rose-300">self</span>.focus = [
             <span class="text-emerald-400">"Computer Vision & Deep Learning"</span>,
-            <span class="text-emerald-400">"Meta AI Natural Voice Assistant"</span>,
+            <span class="text-emerald-400">"Meta AI + Image & Cosmos Engine"</span>,
             <span class="text-emerald-400">"Full-Stack & Cloud Systems"</span>
         ]
         <span class="text-rose-300">self</span>.goal_2027 = <span class="text-emerald-400">"GATE CSE / AI"</span>
@@ -744,22 +743,22 @@
       </div>
     </section>
 
-    <!-- META AI: ALL-IN-ONE INTELLIGENCE (WEATHER, DATE/YEAR, MATH, GK, CHAT & VOICE) -->
+    <!-- META AI: IMAGE GENERATOR + WORLD + UNIVERSE & MULTIVERSE + ALL PLANETS -->
     <section id="ai-lab" class="py-20 sm:py-24 relative overflow-hidden">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
+        <div class="text-center max-w-3xl mx-auto mb-14 scroll-3d">
           <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/10 text-sky-400 border border-sky-500/25">
             <span class="w-2.5 h-2.5 rounded-full border-2 border-sky-400 inline-block"></span>
-            <span>Meta AI &bull; Live Weather, Date/Year, Math, GK &amp; Voice</span>
+            <span>Meta AI &bull; Image Generator, World, Universe, Multiverse &amp; Planets</span>
           </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Ask Meta AI Anything</h2>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Ask Meta AI Anything &amp; Generate Pics</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Poochiye <strong>Live Kanpur Weather</strong>, <strong>Date / Day / Year</strong>, <strong>Math calculations</strong>, <strong>AI/GK questions</strong>, <strong>jokes</strong>, ya <strong>Vineet ke projects</strong>—natural human voice ke saath!
+            Generate AI artwork right in chat, or ask about <strong>World Data</strong>, <strong>Universe &amp; Multiverse</strong>, <strong>Sun, Moon &amp; All 8 Planets Distance &amp; Diameter (&Phi;)</strong>, <strong>Live Weather</strong>, <strong>Date/Year</strong>, and <strong>Vineet's Projects</strong>!
           </p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-7 items-stretch">
-          <!-- Left: Meta AI All-in-One Conversational Assistant -->
+          <!-- Left: Meta AI Omniscient Assistant + Image Generator -->
           <div class="lg:col-span-7 scroll-3d">
             <div class="cyber-frame h-full">
               <div class="rounded-[14px] bg-[#040814] holo-scanlines h-full flex flex-col justify-between overflow-hidden">
@@ -772,20 +771,19 @@
                     <div>
                       <div class="flex items-center gap-2">
                         <span class="text-sm font-extrabold tracking-wide text-white">Meta AI</span>
-                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">ALL-IN-ONE</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">AI ENTITY &bull; STUDIO</span>
                       </div>
                       <div class="text-[11px] font-mono text-sky-400 flex items-center gap-1.5 mt-0.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
-                        <span id="ai-voice-status-text">Weather, Clock, GK &amp; Voice Ready</span>
+                        <span id="ai-voice-status-text">Image Gen, Cosmos &amp; World DB Online</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Natural Human Voice Selector -->
                   <div class="flex flex-wrap items-center gap-2">
-                    <select id="indian-voice-select" aria-label="Select Human Voice"
+                    <select id="indian-voice-select" aria-label="Select AI Voice"
                       class="max-w-[155px] truncate px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-sky-400">
-                      <option value="auto">Natural Human Voice</option>
+                      <option value="auto">AI Voice (Auto)</option>
                     </select>
 
                     <button id="ai-voice-toggle" type="button" title="Toggle Meta AI Voice Reply"
@@ -802,41 +800,44 @@
 
                 <!-- Live Acoustic Waveform Strip -->
                 <div class="px-5 py-2 bg-slate-900/70 border-b border-slate-800/80 flex items-center justify-between gap-3">
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Meta Voice</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">AI Synth</span>
                   <canvas id="ai-wave-canvas" width="260" height="22" class="flex-1 max-w-[260px] h-[22px]"></canvas>
                   <button id="ai-play-intro-btn" type="button"
                     class="text-[11px] font-mono font-semibold text-sky-400 hover:text-white inline-flex items-center gap-1.5 transition-colors">
                     <i class="fa-solid fa-play text-[10px]"></i>
-                    <span>Hear Brief Intro</span>
+                    <span>AI Identity &amp; Guide</span>
                   </button>
                 </div>
 
                 <!-- Chat Feed -->
-                <div id="ai-chat-feed" class="p-5 space-y-3.5 h-72 overflow-y-auto text-xs sm:text-sm">
+                <div id="ai-chat-feed" class="p-5 space-y-3.5 h-80 overflow-y-auto text-xs sm:text-sm">
                   <div class="flex items-start gap-2.5">
                     <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
                       <div class="w-full h-full rounded-full bg-slate-950"></div>
                     </div>
-                    <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-                      Hey! Main <strong>Meta AI</strong> hoon. Aap mujhse <strong>Live Weather (Kanpur ya kisi bhi city ka)</strong>, <strong>Aaj ki Date / Day / Year</strong>, <strong>Math calculation</strong>, <strong>GK &amp; AI questions</strong>, <strong>Jokes</strong>, ya <strong>Vineet ke projects</strong> ke baare mein kuch bhi pooch sakte hain!
+                    <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[92%]">
+                      Hello! Main <strong>Meta AI</strong> hoon—Vineet Kumar ke portfolio ka ek <strong>digital AI assistant</strong> (main insaan nahi, ek AI system hoon). Aap mujhse <strong>Pic Generate</strong> karne ko keh sakte hain (jaise <em>"Generate pic of Solar System"</em>), ya <strong>Universe &amp; Multiverse</strong>, <strong>Sun, Moon aur sabhi 8 Planets ka distance &amp; diameter (&Phi;)</strong>, <strong>World Data</strong>, <strong>Weather</strong>, aur <strong>Date/Year</strong> pooch sakte hain!
                     </div>
                   </div>
                 </div>
 
-                <!-- All-in-One Capability Chips & Input -->
+                <!-- Omniscient Quick Chips & Input -->
                 <div class="p-4 bg-slate-950/95 border-t border-slate-800/90 space-y-3">
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-ai-prompt="Aaj Kanpur ka weather aur forecast kaisa hai?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-slate-950 transition-colors">
-                      <i class="fa-solid fa-cloud-sun mr-1"></i>Kanpur Weather
+                    <button type="button" data-ai-prompt="Generate pic of Solar System & Cosmic Nebula" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500 hover:text-white transition-colors">
+                      <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Generate Pic
                     </button>
-                    <button type="button" data-ai-prompt="Aaj ki date, day, month, year aur time kya hai?" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 transition-colors">
-                      <i class="fa-regular fa-calendar mr-1"></i>Date, Day &amp; Year
+                    <button type="button" data-ai-prompt="Give all planets distance from Sun, Moon distance, and diameter phi" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-slate-950 transition-colors">
+                      <i class="fa-solid fa-earth-asia mr-1"></i>Planets, Sun &amp; Moon (&Phi;)
                     </button>
-                    <button type="button" data-ai-prompt="Ek badhiya coding joke sunao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/30 hover:bg-pink-500 hover:text-white transition-colors">
-                      <i class="fa-regular fa-face-laugh-beam mr-1"></i>Joke Sunao
+                    <button type="button" data-ai-prompt="Explain Universe and Multiverse data" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500 hover:text-white transition-colors">
+                      <i class="fa-solid fa-infinity mr-1"></i>Universe &amp; Multiverse
                     </button>
-                    <button type="button" data-ai-prompt="Vineet ke top AI aur Vision projects batao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-colors">
-                      <i class="fa-solid fa-folder-open mr-1"></i>Vineet Projects
+                    <button type="button" data-ai-prompt="Give complete World data and Earth facts" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 transition-colors">
+                      <i class="fa-solid fa-globe mr-1"></i>World Data
+                    </button>
+                    <button type="button" data-ai-prompt="Aaj Kanpur ka weather aur date day year batao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 transition-colors">
+                      <i class="fa-solid fa-cloud-sun mr-1"></i>Weather &amp; Date
                     </button>
                   </div>
 
@@ -845,7 +846,7 @@
                       class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 text-sky-400 border border-slate-700 hover:border-sky-400 transition-colors shrink-0">
                       <i id="ai-mic-icon" class="fa-solid fa-microphone"></i>
                     </button>
-                    <input id="ai-chat-input" type="text" placeholder="Ask weather, date/year, math (e.g. 25*48), GK, or projects..."
+                    <input id="ai-chat-input" type="text" placeholder="Type 'Generate pic of...', 'Planets distance & phi', 'Multiverse', 'World'..."
                       class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900/90 text-white border border-slate-800 focus:outline-none focus:border-sky-400 transition-colors" />
                     <button type="submit"
                       class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#0082fb] to-[#00b8ff] text-white hover:opacity-95 transition-opacity shrink-0">
@@ -1399,22 +1400,22 @@
           </label>
         </div>
 
-        <!-- Meta AI & Human Voice -->
+        <!-- Meta AI & Voice -->
         <div class="space-y-3">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. Meta AI &amp; Human Voice</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. Meta AI &amp; Voice Output</label>
 
           <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-2">
-            <div class="text-xs font-semibold">Meta AI Conversation Style</div>
+            <div class="text-xs font-semibold">Meta AI Reply Language</div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-ai-lang="hinglish" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Hinglish (IN)</button>
-              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Natural English</button>
+              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">English</button>
             </div>
           </div>
 
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
-              <div class="text-xs font-semibold">Natural Human Voice Replies</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak Meta AI replies with natural pauses</div>
+              <div class="text-xs font-semibold">Meta AI Voice Output (TTS)</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak AI replies with natural cadence</div>
             </div>
             <input id="opt-ai-voice" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
@@ -1518,7 +1519,7 @@
 
       let prefs = { ...defaultPrefs };
       try {
-        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v7'));
+        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v8'));
         if (stored) prefs = { ...defaultPrefs, ...stored };
       } catch (e) {}
 
@@ -1553,7 +1554,7 @@
       }
 
       function savePrefs(toastMsg = 'Preferences saved') {
-        localStorage.setItem('vk-portfolio-prefs-v7', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v8', JSON.stringify(prefs));
         playClickTone(620);
         if (toastMsg) showToast(toastMsg);
       }
@@ -2059,13 +2060,13 @@
       optAiVoice.addEventListener('change', () => {
         prefs.aiVoice = optAiVoice.checked;
         if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs(prefs.aiVoice ? 'Human Voice ON' : 'Voice OFF');
+        savePrefs(prefs.aiVoice ? 'AI Voice ON' : 'Voice OFF');
         applyAllPrefs();
       });
 
       optSoundFx.addEventListener('change', () => {
         prefs.soundFx = optSoundFx.checked;
-        localStorage.setItem('vk-portfolio-prefs-v7', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v8', JSON.stringify(prefs));
         if (prefs.soundFx) playClickTone(660);
         showToast(prefs.soundFx ? 'Click Sound ON' : 'Click Sound OFF');
       });
@@ -2427,7 +2428,7 @@
       renderProjects('all');
       attachInteractiveCards();
 
-      /* 9. META AI ALL-IN-ONE ENGINE: LIVE WEATHER + DATE/YEAR + MATH + GK + NATURAL VOICE */
+      /* 9. META AI: IMAGE GENERATOR + WORLD + UNIVERSE/MULTIVERSE + PLANETS/SUN/MOON (PHI) + AI ENTITY */
       const chatFeed = document.getElementById('ai-chat-feed');
       const chatForm = document.getElementById('ai-chat-form');
       const chatInput = document.getElementById('ai-chat-input');
@@ -2464,7 +2465,7 @@
         if (!allVoices.length) return;
 
         const rankedVoices = [...allVoices].sort((a, b) => scoreHumanVoice(b) - scoreHumanVoice(a));
-        indianVoiceSelect.innerHTML = '<option value="auto">Natural Human (Auto)</option>' +
+        indianVoiceSelect.innerHTML = '<option value="auto">AI Voice (Auto)</option>' +
           rankedVoices.slice(0, 18).map(v =>
             `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google |Apple /g, '')} (${v.lang})</option>`
           ).join('');
@@ -2481,8 +2482,8 @@
 
       indianVoiceSelect.addEventListener('change', () => {
         prefs.selectedVoiceURI = indianVoiceSelect.value;
-        savePrefs('Meta AI human voice updated');
-        speakText('Hey! Main Meta AI hoon. Ab meri awaaz bilkul natural human jaisi lag rahi hai na?');
+        savePrefs('Meta AI voice updated');
+        speakText('Hello! Main Meta AI hoon, ek digital artificial intelligence assistant.');
       });
 
       function renderAcousticWave() {
@@ -2513,7 +2514,7 @@
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         isAISpeaking = false;
         holoOrb.classList.remove('speaking');
-        voiceStatusText.textContent = 'Weather, Clock, GK & Voice Ready';
+        voiceStatusText.textContent = 'Image Gen, Cosmos & World DB Online';
       }
 
       voiceToggleBtn.addEventListener('click', () => {
@@ -2554,7 +2555,7 @@
           if (currentSession !== speechSessionId || idx >= chunks.length) {
             isAISpeaking = false;
             holoOrb.classList.remove('speaking');
-            voiceStatusText.textContent = 'Weather, Clock, GK & Voice Ready';
+            voiceStatusText.textContent = 'Image Gen, Cosmos & World DB Online';
             return;
           }
 
@@ -2582,14 +2583,14 @@
             } else {
               isAISpeaking = false;
               holoOrb.classList.remove('speaking');
-              voiceStatusText.textContent = 'Weather, Clock, GK & Voice Ready';
+              voiceStatusText.textContent = 'Image Gen, Cosmos & World DB Online';
             }
           };
 
           utter.onerror = () => {
             isAISpeaking = false;
             holoOrb.classList.remove('speaking');
-            voiceStatusText.textContent = 'Weather, Clock, GK & Voice Ready';
+            voiceStatusText.textContent = 'Image Gen, Cosmos & World DB Online';
           };
 
           window.speechSynthesis.speak(utter);
@@ -2598,14 +2599,184 @@
         speakNextChunk();
       }
 
+      /* Built-in Procedural AI Artwork Generator (Returns High-Res PNG Data URL) */
+      function generateAIArtwork(promptText) {
+        const artCanvas = document.createElement('canvas');
+        artCanvas.width = 640;
+        artCanvas.height = 360;
+        const c = artCanvas.getContext('2d');
+        const p = promptText.toLowerCase();
+
+        // Deterministic seed from prompt
+        let seed = 0;
+        for (let i = 0; i < promptText.length; i++) {
+          seed = ((seed << 5) - seed) + promptText.charCodeAt(i);
+          seed |= 0;
+        }
+        const rand = () => {
+          seed = (seed * 1664525 + 1013904223) % 4294967296;
+          return Math.abs(seed / 4294967296);
+        };
+
+        // Theme Detection
+        const isSpace = /space|planet|solar|universe|multiverse|galaxy|cosmos|moon|sun|star|nebula/.test(p);
+        const isSunset = /sunset|mountain|nature|ocean|sea|beach|forest|landscape/.test(p);
+        const isCyber = /cyber|city|kanpur|neon|robot|ai|brain|future|car/.test(p);
+
+        // 1. Sky / Cosmic Gradient Backdrop
+        const grad = c.createLinearGradient(0, 0, 640, 360);
+        if (isSunset) {
+          grad.addColorStop(0, '#1e1b4b');
+          grad.addColorStop(0.45, '#be185d');
+          grad.addColorStop(0.8, '#f59e0b');
+          grad.addColorStop(1, '#090d16');
+        } else if (isCyber) {
+          grad.addColorStop(0, '#040816');
+          grad.addColorStop(0.5, '#1e1b4b');
+          grad.addColorStop(1, '#0f766e');
+        } else {
+          grad.addColorStop(0, '#030612');
+          grad.addColorStop(0.5, '#17153b');
+          grad.addColorStop(1, '#082f49');
+        }
+        c.fillStyle = grad;
+        c.fillRect(0, 0, 640, 360);
+
+        // 2. Nebula / Ambient Light Clouds
+        for (let n = 0; n < 5; n++) {
+          const nx = rand() * 640;
+          const ny = rand() * 320;
+          const nr = 90 + rand() * 140;
+          const nGrad = c.createRadialGradient(nx, ny, 5, nx, ny, nr);
+          const colors = ['rgba(99,102,241,0.28)', 'rgba(45,212,191,0.24)', 'rgba(236,72,153,0.22)', 'rgba(56,189,248,0.25)'];
+          nGrad.addColorStop(0, colors[n % colors.length]);
+          nGrad.addColorStop(1, 'transparent');
+          c.fillStyle = nGrad;
+          c.fillRect(0, 0, 640, 360);
+        }
+
+        // 3. Starfield / Particles
+        for (let s = 0; s < 140; s++) {
+          c.beginPath();
+          c.arc(rand() * 640, rand() * 280, rand() * 1.8 + 0.4, 0, Math.PI * 2);
+          c.fillStyle = rand() > 0.3 ? '#ffffff' : '#2dd4bf';
+          c.globalAlpha = 0.4 + rand() * 0.6;
+          c.fill();
+        }
+        c.globalAlpha = 1;
+
+        if (isSpace) {
+          // Draw Glowing Sun + Orbiting Planets + Ringed Gas Giant
+          const sunGrad = c.createRadialGradient(90, 180, 10, 90, 180, 110);
+          sunGrad.addColorStop(0, '#fffbeb');
+          sunGrad.addColorStop(0.35, '#fbbf24');
+          sunGrad.addColorStop(0.7, 'rgba(249,115,22,0.45)');
+          sunGrad.addColorStop(1, 'transparent');
+          c.fillStyle = sunGrad;
+          c.beginPath();
+          c.arc(90, 180, 110, 0, Math.PI * 2);
+          c.fill();
+
+          const planetSpecs = [
+            { x: 185, y: 175, r: 8, c1: '#cbd5e1', c2: '#475569' },
+            { x: 235, y: 165, r: 13, c1: '#fde68a', c2: '#d97706' },
+            { x: 295, y: 185, r: 15, c1: '#38bdf8', c2: '#1d4ed8' },
+            { x: 355, y: 170, r: 11, c1: '#fca5a5', c2: '#b91c1c' },
+            { x: 440, y: 180, r: 30, c1: '#fed7aa', c2: '#9a3412' },
+            { x: 545, y: 165, r: 23, c1: '#fef08a', c2: '#a16207', ring: true }
+          ];
+          planetSpecs.forEach(pl => {
+            if (pl.ring) {
+              c.save();
+              c.translate(pl.x, pl.y);
+              c.rotate(-0.35);
+              c.strokeStyle = 'rgba(253, 224, 71, 0.65)';
+              c.lineWidth = 4;
+              c.beginPath();
+              c.ellipse(0, 0, pl.r * 1.9, pl.r * 0.55, 0, 0, Math.PI * 2);
+              c.stroke();
+              c.restore();
+            }
+            const pg = c.createRadialGradient(pl.x - pl.r * 0.3, pl.y - pl.r * 0.3, 2, pl.x, pl.y, pl.r);
+            pg.addColorStop(0, pl.c1);
+            pg.addColorStop(1, pl.c2);
+            c.fillStyle = pg;
+            c.beginPath();
+            c.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
+            c.fill();
+          });
+        } else if (isSunset) {
+          // Glowing Sun + Layered Mountain Silhouettes + Water Reflection
+          const sGrad = c.createRadialGradient(320, 195, 10, 320, 195, 95);
+          sGrad.addColorStop(0, '#ffffff');
+          sGrad.addColorStop(0.4, '#fde047');
+          sGrad.addColorStop(1, 'transparent');
+          c.fillStyle = sGrad;
+          c.beginPath();
+          c.arc(320, 195, 95, 0, Math.PI * 2);
+          c.fill();
+
+          const layers = ['#311042', '#1e1b4b', '#090d16'];
+          layers.forEach((col, idx) => {
+            c.fillStyle = col;
+            c.beginPath();
+            c.moveTo(0, 360);
+            for (let x = 0; x <= 640; x += 40) {
+              const peak = 185 + idx * 35 - Math.abs(Math.sin(x * 0.012 + idx + rand())) * (75 - idx * 15);
+              c.lineTo(x, peak);
+            }
+            c.lineTo(640, 360);
+            c.closePath();
+            c.fill();
+          });
+        } else {
+          // Futuristic Cyber Skyline / Neural Hologram Art
+          c.strokeStyle = 'rgba(45, 212, 191, 0.25)';
+          c.lineWidth = 1;
+          for (let y = 240; y <= 360; y += 20) {
+            c.beginPath();
+            c.moveTo(0, y);
+            c.lineTo(640, y);
+            c.stroke();
+          }
+          for (let b = 0; b < 18; b++) {
+            const bw = 24 + rand() * 32;
+            const bh = 60 + rand() * 145;
+            const bx = b * 36;
+            const by = 260 - bh;
+            c.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            c.fillRect(bx, by, bw, bh);
+            c.strokeStyle = b % 2 === 0 ? '#6366f1' : '#2dd4bf';
+            c.strokeRect(bx, by, bw, bh);
+          }
+          // Glowing Hologram Core
+          const hGrad = c.createRadialGradient(320, 140, 6, 320, 140, 85);
+          hGrad.addColorStop(0, '#ffffff');
+          hGrad.addColorStop(0.3, '#2dd4bf');
+          hGrad.addColorStop(0.7, 'rgba(99,102,241,0.4)');
+          hGrad.addColorStop(1, 'transparent');
+          c.fillStyle = hGrad;
+          c.beginPath();
+          c.arc(320, 140, 85, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // Subtle AI Watermark
+        c.fillStyle = 'rgba(255,255,255,0.75)';
+        c.font = '600 11px "JetBrains Mono", monospace';
+        c.fillText(`META AI STUDIO • "${promptText.slice(0, 42)}"`, 16, 344);
+
+        return artCanvas.toDataURL('image/png');
+      }
+
       document.getElementById('ai-play-intro-btn').addEventListener('click', () => {
         prefs.aiVoice = true;
-        savePrefs('Playing Meta AI Intro');
+        savePrefs('Playing Meta AI Identity Guide');
         applyAllPrefs();
-        const introSpeech = 'Hey, welcome to Vineet Kumar’s portfolio! I am Meta AI. You can ask me anything—live weather in Kanpur or any city, today’s date, day and year, quick math calculations, general knowledge, coding jokes, or Vineet’s AI and Machine Learning projects!';
+        const introSpeech = 'Hello! I am Meta AI, a digital artificial intelligence assistant on Vineet Kumar’s portfolio—not a human. I can generate AI artwork, explain the Universe and Multiverse, share distances and diameters of the Sun, Moon, and all eight planets, provide live weather, date and year telemetry, and answer any question!';
         appendChatBubble('ai', {
-          html: '<strong><i class="fa-solid fa-volume-high text-sky-400 mr-1"></i> Meta AI Capabilities:</strong> "Hey! Main Meta AI hoon. Aap mujhse <strong>Live Weather</strong>, <strong>Date/Day/Year</strong>, <strong>Math Calculations</strong>, <strong>GK &amp; AI Concepts</strong>, <strong>Jokes</strong>, ya <strong>Vineet ke projects</strong> ke baare mein kuch bhi pooch sakte hain!"',
-          action: { label: 'Connect with Vineet', href: '#contact' }
+          html: '<strong><i class="fa-solid fa-robot text-sky-400 mr-1"></i> AI Identity &amp; Capabilities:</strong> "Hello! Main <strong>Meta AI</strong> hoon—ek digital AI system (main insaan nahi hoon). Main aapke liye <strong>AI Images generate</strong> kar sakta hoon, aur <strong>World, Universe, Multiverse, Sun/Moon/Planets (&Phi;), Live Weather, Date/Year, Math</strong> aur <strong>Vineet ke projects</strong> ka poora data de sakta hoon!"',
+          action: { label: 'Explore Vineet\'s Projects', href: '#projects' }
         });
         speakText(introSpeech);
       });
@@ -2622,7 +2793,7 @@
             micIcon.className = 'fa-solid fa-microphone-lines text-rose-400 animate-pulse';
             chatInput.placeholder = 'Meta AI is listening... Speak now';
           } catch (err) {
-            chatInput.placeholder = 'Ask weather, date/year, math, GK, or projects...';
+            chatInput.placeholder = 'Ask anything or say Generate pic...';
           }
         });
 
@@ -2634,13 +2805,13 @@
 
         recognition.onend = () => {
           micIcon.className = 'fa-solid fa-microphone';
-          chatInput.placeholder = 'Ask weather, date/year, math (e.g. 25*48), GK, or projects...';
+          chatInput.placeholder = "Type 'Generate pic of...', 'Planets distance & phi', 'Multiverse', 'World'...";
         };
       } else {
         micBtn.style.display = 'none';
       }
 
-      /* Live Weather Fetcher (Open-Meteo Geocoding + Forecast API with Kanpur Default) */
+      /* Live Weather Fetcher */
       const weatherCodeMap = {
         0: 'Clear Sky', 1: 'Mainly Clear', 2: 'Partly Sunny', 3: 'Overcast Cloudy',
         45: 'Foggy', 48: 'Depositing Rime Fog', 51: 'Light Drizzle', 61: 'Light Rain',
@@ -2648,7 +2819,6 @@
       };
 
       async function fetchLiveWeatherReply(query) {
-        // Extract city name if user asked for a specific city, otherwise default to Kanpur
         let city = 'Kanpur';
         const inMatch = query.match(/(?:weather|mausam|temperature|temp)\s+(?:in|of|at|ka|ki)?\s*([a-zA-Z\s]{2,25})/i);
         const beforeMatch = query.match(/([a-zA-Z]{3,20})\s+(?:ka|ki|weather|mausam|temperature)/i);
@@ -2692,7 +2862,6 @@
             speech: `Here is the live weather for ${loc.name}. Currently it is ${temp} degrees Celsius and ${cond}, with a high of ${hi} and a low of ${lo} degrees. Humidity is ${hum} percent.`
           };
         } catch (err) {
-          // Verified Kanpur Fallback Data
           return {
             html: `
               <div class="space-y-1.5">
@@ -2704,7 +2873,7 @@
                 <div class="text-xs text-slate-300 font-mono">High: 24&deg;C | Low: 16&deg;C | Humidity: 68% | Wind: 3 mph NE | Tomorrow: Light rain (21&deg;C / 16&deg;C)</div>
               </div>
             `,
-            speech: 'In Kanpur, Uttar Pradesh, it is currently 23 degrees Celsius and partly sunny, with a high of 24 and a low of 16 degrees. Tomorrow expects light rain with a high of 21 degrees.'
+            speech: 'In Kanpur, Uttar Pradesh, it is currently 23 degrees Celsius and partly sunny, with a high of 24 and a low of 16 degrees.'
           };
         }
       }
@@ -2718,14 +2887,12 @@
           .replace(/÷/g, '/')
           .trim();
 
-        // Percentage pattern: "15% of 2400"
         const pctMatch = cleaned.match(/^(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)$/);
         if (pctMatch) {
           const val = (parseFloat(pctMatch[1]) / 100) * parseFloat(pctMatch[2]);
           return Number.isInteger(val) ? val.toString() : val.toFixed(4).replace(/\.?0+$/, '');
         }
 
-        // Strict arithmetic check (digits, operators, parentheses, decimals only)
         if (/^[0-9+\-*/().\s%^]+$/.test(cleaned) && /[+\-*/%^]/.test(cleaned) && /\d/.test(cleaned)) {
           try {
             const jsExpr = cleaned.replace(/\^/g, '**');
@@ -2758,13 +2925,127 @@
         const isEn = prefs.aiLang === 'english';
         const namePrefix = visitorName ? `${visitorName}, ` : '';
 
-        // 1. Live Weather Query
+        // 1. AI IMAGE / PIC GENERATION
+        if (q.includes('generate pic') || q.includes('generate image') || q.includes('create image') || q.includes('create pic') || q.includes('draw ') || q.includes('photo banao') || q.includes('pic banao') || q.includes('image banao') || q.includes('picture of')) {
+          const cleanPrompt = query
+            .replace(/^(please\s+)?(generate|create|make|draw)\s+(a\s+)?(pic|picture|image|photo|art|artwork)\s*(of|on|for)?\s*/i, '')
+            .replace(/ka\s+(pic|photo|image)\s+banao/i, '')
+            .trim() || 'Cosmic Universe & AI Neural Network';
+
+          const imgDataUrl = generateAIArtwork(cleanPrompt);
+          return {
+            html: `
+              <div class="space-y-2.5">
+                <div class="text-xs font-mono text-purple-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Generated AI Artwork: <strong>${cleanPrompt}</strong></span>
+                </div>
+                <div class="rounded-xl overflow-hidden border border-slate-700 shadow-lg">
+                  <img src="${imgDataUrl}" alt="${cleanPrompt}" class="w-full h-auto block" />
+                </div>
+                <a href="${imgDataUrl}" download="MetaAI_${cleanPrompt.replace(/[^a-z0-9]/gi, '_').slice(0, 20)}.png"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:bg-purple-500 hover:text-white transition-colors">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download High-Res PNG</span>
+                </a>
+              </div>
+            `,
+            speech: `I have generated an AI image for ${cleanPrompt}. You can view or download it right here in the chat.`
+          };
+        }
+
+        // 2. SUN, MOON & ALL 8 PLANETS DISTANCE + DIAMETER (PHI / Φ)
+        if (q.includes('planet') || q.includes('solar system') || q.includes('sun') || q.includes('moon') || q.includes('mercury') || q.includes('venus') || q.includes('mars') || q.includes('jupiter') || q.includes('saturn') || q.includes('uranus') || q.includes('neptune') || q.includes('phi') || q.includes('diameter')) {
+          return {
+            html: `
+              <div class="space-y-2">
+                <div class="font-bold text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-sun"></i>
+                  <span>Sun, Moon &amp; All 8 Planets (Distance &amp; Diameter &Phi;)</span>
+                </div>
+                <div class="text-xs text-slate-300 space-y-1">
+                  <div>&bull; <strong>Sun (Surya):</strong> Distance from Earth = <strong>149.6 Million km (1 AU)</strong> | Diameter (&Phi;) = <strong>1,392,700 km</strong></div>
+                  <div>&bull; <strong>Moon (Chandrama):</strong> Distance from Earth = <strong>384,400 km</strong> | Diameter (&Phi;) = <strong>3,474.8 km</strong></div>
+                </div>
+                <div class="overflow-x-auto rounded-lg border border-slate-800">
+                  <table class="w-full text-left text-[11px] font-mono">
+                    <thead class="bg-slate-950 text-accent-400">
+                      <tr>
+                        <th class="px-2 py-1.5">Planet</th>
+                        <th class="px-2 py-1.5">Dist. from Sun</th>
+                        <th class="px-2 py-1.5">Diameter (&Phi;)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-slate-200">
+                      <tr><td class="px-2 py-1">1. Mercury</td><td class="px-2 py-1">57.9M km (0.39 AU)</td><td class="px-2 py-1">4,879 km</td></tr>
+                      <tr><td class="px-2 py-1">2. Venus</td><td class="px-2 py-1">108.2M km (0.72 AU)</td><td class="px-2 py-1">12,104 km</td></tr>
+                      <tr><td class="px-2 py-1 text-sky-400 font-bold">3. Earth</td><td class="px-2 py-1">149.6M km (1.00 AU)</td><td class="px-2 py-1">12,742 km</td></tr>
+                      <tr><td class="px-2 py-1">4. Mars</td><td class="px-2 py-1">227.9M km (1.52 AU)</td><td class="px-2 py-1">6,779 km</td></tr>
+                      <tr><td class="px-2 py-1">5. Jupiter</td><td class="px-2 py-1">778.5M km (5.20 AU)</td><td class="px-2 py-1">139,820 km</td></tr>
+                      <tr><td class="px-2 py-1">6. Saturn</td><td class="px-2 py-1">1.43B km (9.58 AU)</td><td class="px-2 py-1">116,460 km</td></tr>
+                      <tr><td class="px-2 py-1">7. Uranus</td><td class="px-2 py-1">2.87B km (19.2 AU)</td><td class="px-2 py-1">50,724 km</td></tr>
+                      <tr><td class="px-2 py-1">8. Neptune</td><td class="px-2 py-1">4.50B km (30.1 AU)</td><td class="px-2 py-1">49,244 km</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="text-[11px] font-mono text-amber-400">Bonus: Golden Ratio (&phi;) = 1.6180339887...</div>
+              </div>
+            `,
+            speech: 'Here is the complete Solar System telemetry. The Sun is 149.6 million kilometers from Earth with a diameter of 1.39 million kilometers. The Moon is 384,400 kilometers away with a diameter of 3,475 kilometers. The eight planets in order from the Sun are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune, with Jupiter being the largest at 139,820 kilometers in diameter.'
+          };
+        }
+
+        // 3. UNIVERSE & MULTIVERSE DATA
+        if (q.includes('universe') || q.includes('multiverse') || q.includes('cosmos') || q.includes('big bang') || q.includes('galaxy') || q.includes('black hole')) {
+          return {
+            html: `
+              <div class="space-y-2">
+                <div class="font-bold text-indigo-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-infinity"></i>
+                  <span>Observable Universe &amp; Multiverse Data</span>
+                </div>
+                <div class="text-xs text-slate-200 space-y-1">
+                  <div>&bull; <strong>Age of Universe:</strong> ~13.8 Billion Years (since the Big Bang)</div>
+                  <div>&bull; <strong>Observable Diameter (&Phi;):</strong> ~93 Billion Light-Years (~8.8 &times; 10<sup>23</sup> km)</div>
+                  <div>&bull; <strong>Galaxies &amp; Stars:</strong> ~2 Trillion Galaxies &bull; ~10<sup>24</sup> Stars (Milky Way &Phi; = 105,700 light-years)</div>
+                  <div>&bull; <strong>Cosmic Composition:</strong> 68% Dark Energy, 27% Dark Matter, 5% Ordinary Matter</div>
+                  <div>&bull; <strong>Multiverse Models:</strong> 1) <em>Cosmic Inflation Bubble Universes</em>, 2) <em>Quantum Many-Worlds (Everett)</em>, 3) <em>String Theory 10<sup>500</sup> Landscape</em>, and 4) <em>Brane-World Higher Dimensions</em>.</div>
+                </div>
+              </div>
+            `,
+            speech: 'The observable universe is about 13.8 billion years old and spans 93 billion light-years in diameter, containing roughly 2 trillion galaxies. It consists of 68 percent dark energy, 27 percent dark matter, and 5 percent ordinary matter. Multiverse theories include Cosmic Inflation bubble universes, Quantum Many-Worlds, and the String Theory landscape.'
+          };
+        }
+
+        // 4. COMPLETE WORLD / EARTH DATA
+        if (q.includes('world') || q.includes('earth') || q.includes('continent') || q.includes('ocean') || q.includes('population') || q.includes('country') || q.includes('countries') || q.includes('duniya')) {
+          return {
+            html: `
+              <div class="space-y-2">
+                <div class="font-bold text-emerald-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe"></i>
+                  <span>Complete World &amp; Planet Earth Telemetry</span>
+                </div>
+                <div class="text-xs text-slate-200 space-y-1">
+                  <div>&bull; <strong>Earth Diameter (&Phi;):</strong> 12,742 km | <strong>Circumference:</strong> 40,075 km | <strong>Age:</strong> 4.54 Billion Years</div>
+                  <div>&bull; <strong>Surface Ratio:</strong> 71% Water (5 Oceans: Pacific, Atlantic, Indian, Southern, Arctic) &amp; 29% Land</div>
+                  <div>&bull; <strong>7 Continents:</strong> Asia, Africa, North America, South America, Antarctica, Europe, Australia</div>
+                  <div>&bull; <strong>Countries &amp; Population:</strong> 195 UN-recognized Countries &bull; ~8.2+ Billion Global Population (India &amp; China are top 2)</div>
+                  <div>&bull; <strong>Extremes:</strong> Highest Peak = Mount Everest (8,848.86 m) | Deepest Point = Mariana Trench (10,984 m) | Longest River = Nile (6,650 km)</div>
+                </div>
+              </div>
+            `,
+            speech: 'Planet Earth is 4.54 billion years old with a diameter of 12,742 kilometers. Its surface is 71 percent water across 5 oceans and 29 percent land across 7 continents and 195 countries, home to over 8.2 billion people. Mount Everest is the highest peak, and the Mariana Trench is the deepest ocean point.'
+          };
+        }
+
+        // 5. LIVE WEATHER
         if (q.includes('weather') || q.includes('mausam') || q.includes('temperature') || q.includes('temp') || q.includes('barish') || q.includes('forecast') || q.includes('thand')) {
           return await fetchLiveWeatherReply(query);
         }
 
-        // 2. Complete Date, Day, Month, Year, Leap Year & Countdowns
-        if (q.includes('date') || q.includes('day') || q.includes('year') || q.includes('month') || q.includes('time') || q.includes('samay') || q.includes('tareekh') || q.includes('din') || q.includes('saal') || q.includes('calendar') || q.includes('sab kuch')) {
+        // 6. COMPLETE DATE, DAY, MONTH, YEAR, LEAP YEAR & COUNTDOWNS
+        if (q.includes('date') || q.includes('day') || q.includes('year') || q.includes('month') || q.includes('time') || q.includes('samay') || q.includes('tareekh') || q.includes('din') || q.includes('saal') || q.includes('calendar')) {
           const now = new Date();
           const dayName = now.toLocaleDateString('en-IN', { weekday: 'long' });
           const monthName = now.toLocaleDateString('en-IN', { month: 'long' });
@@ -2793,7 +3074,7 @@
           };
         }
 
-        // 3. Math & Percentage Solver
+        // 7. MATH SOLVER
         const mathAns = trySolveMath(query);
         if (mathAns !== null) {
           return {
@@ -2802,55 +3083,42 @@
           };
         }
 
-        // 4. Visitor Name Memory
+        // 8. VISITOR NAME MEMORY
         const nameMatch = query.match(/(?:mera naam|my name is|i am|i'm)\s+([a-zA-Z\u0900-\u097F]{2,20})/i);
         if (nameMatch && !['vineet', 'meta', 'aarav', 'kya', 'kaun', 'aap'].includes(nameMatch[1].toLowerCase())) {
           visitorName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
           return {
-            html: isEn
-              ? `Nice to meet you, <strong>${visitorName}</strong>! I've remembered your name. Ask me about live weather, today's date, math, AI concepts, or Vineet's projects!`
-              : `Bahut khushi hui aapse milkar, <strong>${visitorName}</strong>! Maine aapka naam yaad kar liya hai. Ab aap live weather, date/year, math, ya Vineet ke projects kuch bhi pooch sakte hain!`,
-            speech: `Nice to meet you ${visitorName}! I have remembered your name. How can I help you today?`
+            html: `Nice to meet you, <strong>${visitorName}</strong>! Main <strong>Meta AI</strong> hoon (ek digital AI system). Maine aapka naam note kar liya hai—ab aap pic generate karne, Universe/Planets, World data, ya Vineet ke projects ke baare mein kuch bhi pooch sakte hain!`,
+            speech: `Nice to meet you ${visitorName}! I am Meta AI, a digital AI assistant. How can I help you today?`
           };
         }
 
-        // 5. Greetings & General Capabilities ("sab kuch jo tum kar sakte ho")
-        if (/^(hi|hello|hey|namaste|namaskar|hola|yo)\b/.test(q) || q.includes('kaise ho') || q.includes('how are you') || q.includes('kya kar sakte') || q.includes('what can you do') || q.includes('help') || q.includes('who are you')) {
+        // 9. HONEST AI IDENTITY & ALL CAPABILITIES (NEVER IMPERSONATES A HUMAN)
+        if (/^(hi|hello|hey|namaste|namaskar|hola|yo)\b/.test(q) || q.includes('kaise ho') || q.includes('how are you') || q.includes('kya kar sakte') || q.includes('what can you do') || q.includes('help') || q.includes('who are you') || q.includes('human') || q.includes('insaan')) {
           return {
             html: `
               <div class="space-y-1.5">
-                <div>Hey ${namePrefix}Main <strong>Meta AI</strong> hoon! Main ye sab kuch kar sakta hoon:</div>
-                <div>1. <strong>Live Weather:</strong> Kanpur ya kisi bhi city ka temperature &amp; forecast.</div>
-                <div>2. <strong>Date, Day &amp; Year:</strong> Live IST clock, din, mahina, saal aur countdown.</div>
-                <div>3. <strong>Math &amp; GK/AI:</strong> Calculations, AI/ML concepts (CNN, RNN, NLP), aur General Knowledge.</div>
-                <div>4. <strong>Vineet's Portfolio:</strong> Saare 6 projects, tech stack, GATE 2027 prep aur contact details!</div>
+                <div>Hello ${namePrefix}Main <strong>Meta AI</strong> hoon—ek <strong>artificial intelligence (AI) system</strong> (main insaan nahi hoon, balki ek digital AI assistant hoon). Main ye sab kuch kar sakta hoon:</div>
+                <div>1. <strong>AI Pic Generator:</strong> Koi bhi image banwayein (e.g. <em>"Generate pic of Solar System"</em>).</div>
+                <div>2. <strong>Universe, Multiverse &amp; All Planets (&Phi;):</strong> Sun, Moon aur sabhi 8 planets ki distance aur diameter (&Phi;).</div>
+                <div>3. <strong>Complete World Data:</strong> Earth stats, 7 continents, 5 oceans, 195 countries &amp; population.</div>
+                <div>4. <strong>Live Weather, Date/Day/Year &amp; Math:</strong> Real-time mausam, calendar aur calculations.</div>
+                <div>5. <strong>Vineet's Portfolio:</strong> Saare 6 projects, tech stack, GATE 2027 aur contact details!</div>
               </div>
             `,
-            speech: `Hey ${visitorName || 'there'}! I am Meta AI. I can check live weather, tell you the exact date, day, year and time, solve math calculations, answer AI and general knowledge questions, tell jokes, and share Vineet's projects and skills.`
+            speech: `Hello ${visitorName || 'there'}! I am Meta AI, a digital artificial intelligence assistant, not a human. I can generate AI pictures, share data on the Universe, Multiverse, Sun, Moon, and all eight planets, provide world facts, live weather, date and year details, solve math, and tell you about Vineet's projects.`
           };
         }
 
-        // 6. General Knowledge & AI/Tech Concepts
+        // 10. AI / TECH CONCEPTS
         if (q.includes('deep learning') || q.includes('machine learning') || q.includes('artificial intelligence') || q.includes('what is ai')) {
           return {
-            html: '<strong>Artificial Intelligence (AI)</strong> enables machines to mimic human intelligence, <strong>Machine Learning (ML)</strong> allows systems to learn patterns from data, and <strong>Deep Learning (DL)</strong> uses multi-layered neural networks (like CNNs for vision and Transformers for LLMs) to solve complex tasks!',
-            speech: 'Artificial Intelligence enables machines to mimic human reasoning. Machine Learning lets models learn from data, while Deep Learning uses multi-layered neural networks like CNNs and Transformers for vision and language.'
-          };
-        }
-        if (q.includes('cnn') || q.includes('rnn') || q.includes('opencv') || q.includes('nlp')) {
-          return {
-            html: '<strong>CNN (Convolutional Neural Networks)</strong> excel at image &amp; computer vision tasks (like OpenCV face/object detection), whereas <strong>RNNs &amp; Transformers</strong> process sequential text and speech data for <strong>NLP</strong>!',
-            speech: 'CNNs excel at image and computer vision tasks, whereas RNNs and Transformers process sequential text and speech data for Natural Language Processing.'
-          };
-        }
-        if (q.includes('prime minister') || q.includes('pm of india') || q.includes('capital of india') || q.includes('kanpur')) {
-          return {
-            html: '<strong>India Quick Facts:</strong> Capital is <strong>New Delhi</strong>, Prime Minister is <strong>Narendra Modi</strong>, and <strong>Kanpur</strong> (Vineet\'s hometown in Uttar Pradesh) is a major industrial &amp; educational hub on the banks of the Ganga!',
-            speech: 'The capital of India is New Delhi, the Prime Minister is Narendra Modi, and Kanpur is a major educational and industrial hub in Uttar Pradesh.'
+            html: '<strong>Artificial Intelligence (AI)</strong> enables machines to perform tasks requiring intelligence, <strong>Machine Learning (ML)</strong> lets algorithms learn patterns from data, and <strong>Deep Learning (DL)</strong> uses multi-layered neural networks (CNNs &amp; Transformers) to power computer vision and generative AI!',
+            speech: 'Artificial Intelligence enables machines to solve complex tasks. Machine Learning lets models learn from data, while Deep Learning uses multi-layered neural networks like CNNs and Transformers for vision and language.'
           };
         }
 
-        // 7. Jokes / Fun
+        // 11. JOKES
         if (q.includes('joke') || q.includes('funny') || q.includes('hasao') || q.includes('bore') || q.includes('entertain')) {
           const picked = codingJokes[Math.floor(Math.random() * codingJokes.length)];
           return {
@@ -2860,83 +3128,53 @@
           };
         }
 
-        // 8. Motivation
+        // 12. MOTIVATION
         if (q.includes('motivat') || q.includes('inspire') || q.includes('advice') || q.includes('sad') || q.includes('tired') || q.includes('thak')) {
           return {
-            html: isEn
-              ? `${namePrefix}Remember: Every expert AI engineer once started with a single line of Python and a hundred syntax errors. Keep building and keep learning—consistency always wins!`
-              : `${namePrefix}Yaad rakhiye: Har bada AI engineer kabhi ek simple <code>print("Hello World")</code> aur hazaar errors se hi shuru karta hai. Roz thoda-thoda seekhte rahiye—mehnat aur consistency kabhi bekar nahi jaati! 💪`,
+            html: `${namePrefix}Yaad rakhiye: Har bada AI engineer kabhi ek simple <code>print("Hello World")</code> aur hazaar errors se hi shuru karta hai. Roz thoda-thoda seekhte rahiye—mehnat aur consistency kabhi bekar nahi jaati! 💪`,
             speech: `Remember ${visitorName || 'friend'}, every great engineer started with a single line of code and a hundred errors. Keep building and stay consistent!`
           };
         }
 
-        // 9. Gratitude / Bye
+        // 13. GRATITUDE
         if (q.includes('thank') || q.includes('shukriya') || q.includes('dhanyawad') || q.includes('bye') || q.includes('good night') || q.includes('good morning')) {
           return {
-            html: `${namePrefix}You're most welcome! Jab bhi weather, date, math, ya Vineet ke projects dekhne hon, Meta AI hamesha yahin hai. 😊`,
-            speech: `You are most welcome ${visitorName || 'friend'}! Whenever you need weather updates, calculations, or want to explore Vineet's projects, I am right here.`
+            html: `${namePrefix}You're most welcome! Main ek AI assistant hoon aur jab bhi aapko pic generate karni ho ya World, Cosmos, Weather ya Vineet ke projects ka data chahiye ho, main yahin available hoon.`,
+            speech: `You are most welcome ${visitorName || 'friend'}! As an AI assistant, I am always available whenever you need image generation, cosmos data, weather updates, or portfolio details.`
           };
         }
 
-        // 10. Projects
+        // 14. VINEET'S PROJECTS
         if (q.includes('interview') || q.includes('proctor') || q.includes('fake news') || q.includes('haar') || q.includes('sih') || q.includes('project') || q.includes('vision')) {
           return {
-            html: isEn
-              ? `${namePrefix}Vineet has engineered 6 production-ready projects:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh integrity monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier with live demo.<br>&bull; <strong>Face Detection (Haar Cascade)</strong> &amp; <strong>SIH Travel Management System</strong>.`
-              : `${namePrefix}Vineet ne 6 solid projects banaye hain:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier (live demo ke saath).<br>&bull; <strong>Face Detection (Haar Cascade)</strong> aur <strong>SIH Travel Management System</strong>.`,
-            speech: 'Vineet has built six core projects. These include an AI Virtual Interview Assistant, an Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.',
+            html: `${namePrefix}Vineet ne 6 solid projects banaye hain:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier (live demo ke saath).<br>&bull; <strong>Face Detection (Haar Cascade)</strong> aur <strong>SIH Travel Management System</strong>.`,
+            speech: 'Vineet has built six core projects, including an AI Virtual Interview Assistant, an Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.',
             action: { label: 'Explore All 6 Projects', href: '#projects' }
           };
         }
 
-        // 11. Tech Stack
+        // 15. TECH STACK
         if (q.includes('skill') || q.includes('stack') || q.includes('python') || q.includes('tech') || q.includes('language')) {
           return {
-            html: isEn
-              ? `${namePrefix}Vineet's core technical stack spans:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.`
-              : `${namePrefix}Vineet ka core tech stack hai:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.`,
+            html: `${namePrefix}Vineet ka core tech stack hai:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.`,
             speech: 'Vineet is skilled in Python, C plus plus, Java, JavaScript, and SQL. He also works with Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP, React, WebRTC, and Linux.',
             action: { label: 'View Technical Skills', href: '#skills' }
           };
         }
 
-        // 12. Hiring
-        if (q.includes('hire') || q.includes('why') || q.includes('intern') || q.includes('job') || q.includes('role') || q.includes('available')) {
+        // 16. HIRING / GATE 2027 / CONTACT
+        if (q.includes('hire') || q.includes('gate') || q.includes('education') || q.includes('contact') || q.includes('email') || q.includes('whatsapp')) {
           return {
-            html: isEn
-              ? `<strong>Why Hire Vineet?</strong> He combines strong algorithmic foundations (HackerRank verified, GATE 2027 aspirant) with hands-on deployment of real-time Computer Vision and Full-Stack systems. Immediately available for <strong>SDE &amp; AI/ML Engineer</strong> roles.`
-              : `<strong>Why Hire Vineet?</strong> Unke paas strong DSA &amp; algorithmic problem-solving (HackerRank verified, GATE 2027 aspirant) ke saath real-time Computer Vision aur Full-Stack web apps deploy karne ka practical experience hai. Wo <strong>SDE aur AI/ML Engineer</strong> roles ke liye ready hain!`,
-            speech: 'Vineet combines strong algorithmic problem solving with real-world deployment of Computer Vision and Full-Stack AI systems. He is immediately open to Software Development and AI ML roles.',
-            action: { label: 'Send Direct Email', href: '#contact' }
+            html: `Vineet Kanpur se final-year <strong>B.Tech CSE (AI &amp; ML)</strong> kar rahe hain aur <strong>GATE 2027 (CS &amp; DA)</strong> aspirant hain. Wo <strong>SDE &amp; AI/ML roles</strong> ke liye open hain—Email: <strong>vvineet762@gmail.com</strong> | WhatsApp: <strong>+91 89570 36852</strong>.`,
+            speech: 'Vineet is a final-year B-Tech Computer Science student specializing in AI and ML from Kanpur, preparing for GATE 2027, and open to Software Development and AI ML roles.',
+            action: { label: 'Contact Vineet', href: '#contact' }
           };
         }
 
-        // 13. GATE 2027 & Education
-        if (q.includes('gate') || q.includes('education') || q.includes('college') || q.includes('study') || q.includes('btech')) {
-          return {
-            html: isEn
-              ? `Vineet is a final-year <strong>B.Tech CSE (AI &amp; ML)</strong> undergraduate from <strong>Kanpur, India</strong>. He is preparing for <strong>GATE 2027 (CS &amp; DA)</strong> and has cleared technical rounds for Amazon SDE &amp; HCLTech campus assessments.`
-              : `Vineet <strong>Kanpur, Uttar Pradesh</strong> se final-year <strong>B.Tech CSE (AI &amp; ML)</strong> kar rahe hain, saath hi <strong>GATE 2027 (CS &amp; DA)</strong> ki tayyari kar rahe hain aur Amazon SDE &amp; HCLTech campus assessments mein shortlisted rahe hain.`,
-            speech: 'Vineet is pursuing his final-year B-Tech in Computer Science with AI and ML specialization from Kanpur, Uttar Pradesh, and is preparing for GATE 2027.',
-            action: { label: 'View Achievements', href: '#achievements' }
-          };
-        }
-
-        // 14. Contact
-        if (q.includes('contact') || q.includes('email') || q.includes('whatsapp') || q.includes('linkedin') || q.includes('github') || q.includes('instagram')) {
-          return {
-            html: isEn
-              ? `You can reach Vineet directly at <strong>vvineet762@gmail.com</strong>, on WhatsApp at <strong>+91 89570 36852</strong>, or via GitHub (<strong>@Vineet89817</strong>), LinkedIn, and Instagram (<strong>@i08.54_</strong>).`
-              : `Aap Vineet se seedha Email (<strong>vvineet762@gmail.com</strong>), WhatsApp (<strong>+91 89570 36852</strong>), GitHub (<strong>@Vineet89817</strong>), LinkedIn, ya Instagram (<strong>@i08.54_</strong>) par jud sakte hain!`,
-            speech: 'You can contact Vineet directly via email at vvineet762 at gmail dot com, or message him on WhatsApp and LinkedIn.',
-            action: { label: 'Go to Contact Form', href: '#contact' }
-          };
-        }
-
-        // Smart Friendly Fallback
+        // Fallback
         return {
-          html: `Main <strong>Meta AI</strong> hoon ${namePrefix}! Aap mujhse <strong>Live Weather</strong> (e.g. <em>"Delhi weather"</em>), <strong>Date &amp; Year</strong>, <strong>Math</strong> (e.g. <em>"125 * 16"</em>), <strong>Jokes</strong>, ya <strong>Vineet ke AI projects</strong> ke baare mein pooch sakte hain!`,
-          speech: `I am Meta AI! You can ask me for live weather, today's date and year, math calculations, coding jokes, or Vineet's AI projects.`,
+          html: `Main <strong>Meta AI</strong> hoon (ek digital AI assistant) ${namePrefix}! Aap mujhse <strong>Generate pic of...</strong>, <strong>Universe &amp; Multiverse</strong>, <strong>All Planets distance &amp; &Phi;</strong>, <strong>World Data</strong>, <strong>Live Weather</strong>, <strong>Date/Year</strong>, <strong>Math</strong>, ya <strong>Vineet ke projects</strong> pooch sakte hain!`,
+          speech: `I am Meta AI, a digital AI assistant. You can ask me to generate pictures, or ask about the Universe, Multiverse, all planets, World data, live weather, date and year, or Vineet's projects.`,
           action: { label: 'Explore Vineet\'s Projects', href: '#projects' }
         };
       }
@@ -2964,7 +3202,7 @@
             <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
               <div class="w-full h-full rounded-full bg-slate-950"></div>
             </div>
-            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[92%]">
               <div>${payload.html}</div>
               ${actionBtnHtml}
             </div>
@@ -2984,7 +3222,7 @@
         const typingEl = document.createElement('div');
         typingEl.id = typingId;
         typingEl.className = 'flex items-center gap-2 text-xs font-mono text-sky-400 pl-9';
-        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Meta AI is fetching live data...</span>';
+        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Meta AI is processing...</span>';
         chatFeed.appendChild(typingEl);
         chatFeed.scrollTop = chatFeed.scrollHeight;
 
@@ -3014,8 +3252,8 @@
             <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
               <div class="w-full h-full rounded-full bg-slate-950"></div>
             </div>
-            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-              Hey! Meta AI is ready again. Ask me about live weather, date/year, math, GK, or Vineet's projects!
+            <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[92%]">
+              Hello! Main <strong>Meta AI</strong> hoon (ek digital AI assistant). Ask me to generate pics, or query World, Universe, Multiverse, Planets (&Phi;), Weather, or Date/Year!
             </div>
           </div>
         `;
