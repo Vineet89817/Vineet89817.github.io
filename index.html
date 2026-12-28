@@ -235,38 +235,36 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Futuristic Holographic AI Core Orb */
-    .holo-orb {
+    /* Iconic Meta AI Glowing Blue-Cyan-Violet Ring */
+    .meta-ai-ring {
       position: relative;
       width: 44px;
       height: 44px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 30% 30%, #ffffff, var(--hex-accent) 35%, var(--hex-brand) 75%, #090d16 100%);
-      box-shadow: 0 0 22px rgb(var(--accent-400) / 0.65), inset 0 0 12px rgba(255, 255, 255, 0.5);
-      animation: orbBreathe 3.2s ease-in-out infinite;
+      padding: 4px;
+      background: conic-gradient(from 0deg, #0082fb, #00d4ff, #8b5cf6, #ec4899, #0082fb);
+      box-shadow: 0 0 22px rgba(0, 130, 251, 0.55);
+      animation: metaSpin 5s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .holo-orb::after {
-      content: '';
-      position: absolute;
-      inset: -5px;
+    .meta-ai-ring-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 9999px;
-      border: 1.5px dashed rgb(var(--accent-400) / 0.6);
-      animation: spinSlow 9s linear infinite;
+      background: #060b19;
     }
-    .holo-orb.speaking {
-      animation: orbSpeak 0.45s ease-in-out infinite alternate;
-      box-shadow: 0 0 32px rgb(var(--accent-400) / 0.95), 0 0 50px rgb(var(--brand-500) / 0.7);
+    .meta-ai-ring.speaking {
+      animation: metaSpin 1.4s linear infinite, metaPulse 0.45s ease-in-out infinite alternate;
+      box-shadow: 0 0 34px rgba(0, 212, 255, 0.9), 0 0 50px rgba(0, 130, 251, 0.65);
     }
-    @keyframes orbBreathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-    @keyframes orbSpeak {
-      0% { transform: scale(0.96); }
-      100% { transform: scale(1.16); }
-    }
-    @keyframes spinSlow {
+    @keyframes metaSpin {
       to { transform: rotate(360deg); }
+    }
+    @keyframes metaPulse {
+      0% { scale: 0.96; }
+      100% { scale: 1.14; }
     }
 
     .holo-scanlines {
@@ -447,9 +445,9 @@
         <a href="#home" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
         <a href="#skills" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
         <a href="#projects" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
-        <a href="#ai-lab" class="nav-link hover:text-accent-500 transition-colors inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-wand-magic-sparkles text-xs text-accent-400"></i>
-          <span>Aarav AI</span>
+        <a href="#ai-lab" class="nav-link hover:text-sky-400 transition-colors inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full border-2 border-sky-400 inline-block"></span>
+          <span>Meta AI</span>
         </a>
         <a href="#game-zone" class="nav-link hover:text-brand-500 transition-colors inline-flex items-center gap-1.5">
           <i class="fa-solid fa-gamepad text-xs text-brand-400"></i>
@@ -494,7 +492,7 @@
       <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Home</a>
       <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Featured Projects</a>
-      <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">Talk to Aarav AI</a>
+      <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-sky-500/10 hover:text-sky-400">Talk to Meta AI</a>
       <a href="#game-zone" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-400">Interactive Arcade Games</a>
       <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Certifications &amp; Achievements</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Networking &amp; Contact</a>
@@ -558,9 +556,9 @@
               </a>
 
               <a href="#ai-lab"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-950 bg-accent-400 hover:bg-accent-500 hover:-translate-y-1 shadow-xl shadow-accent-500/25 transition-all">
-                <i class="fa-solid fa-robot text-xs"></i>
-                <span>Talk to Aarav AI</span>
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#0082fb] to-[#00b8ff] hover:opacity-95 hover:-translate-y-1 shadow-xl shadow-sky-500/25 transition-all">
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-white inline-block"></span>
+                <span>Ask Meta AI</span>
               </a>
 
               <a href="#game-zone"
@@ -624,7 +622,7 @@
         <span class="text-rose-300">self</span>.location = <span class="text-emerald-400">"Kanpur, UP, India"</span>
         <span class="text-rose-300">self</span>.focus = [
             <span class="text-emerald-400">"Computer Vision & Deep Learning"</span>,
-            <span class="text-emerald-400">"Aarav AI Voice Companion"</span>,
+            <span class="text-emerald-400">"Meta AI Natural Voice Assistant"</span>,
             <span class="text-emerald-400">"Full-Stack & Cloud Systems"</span>
         ]
         <span class="text-rose-300">self</span>.goal_2027 = <span class="text-emerald-400">"GATE CSE / AI"</span>
@@ -746,51 +744,53 @@
       </div>
     </section>
 
-    <!-- AARAV AI: PERSONAL CONVERSATIONAL COMPANION & NEURAL LAB -->
+    <!-- META AI: NATURAL HUMAN VOICE COMPANION & ROLE-FIT LAB -->
     <section id="ai-lab" class="py-20 sm:py-24 relative overflow-hidden">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-widest bg-accent-500/10 text-accent-400 border border-accent-500/25">
-            <i class="fa-solid fa-atom fa-spin"></i>
-            <span>Meet Aarav AI &bull; Conversational Indian Voice Companion</span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-widest bg-sky-500/10 text-sky-400 border border-sky-500/25">
+            <span class="w-2.5 h-2.5 rounded-full border-2 border-sky-400 inline-block"></span>
+            <span>Meta AI &bull; Natural Human Voice Assistant</span>
           </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Talk to Aarav AI &amp; Neural Lab</h2>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight">Ask Meta AI Anything</h2>
           <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Aap <strong>Aarav AI</strong> se ek dost ki tarah baat kar sakte hain—general chit-chat, jokes, motivation, live time, ya Vineet ke AI/ML projects aur career ke baare mein poochiye!
+            Powered by <strong>Meta AI</strong>—aap isse normal insaan ki tarah baat kar sakte hain (chit-chat, jokes, motivation, live time, ya Vineet ke projects aur skills) natural human voice ke saath!
           </p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-7 items-stretch">
-          <!-- Left: Aarav AI Conversational Companion -->
+          <!-- Left: Meta AI Conversational Assistant -->
           <div class="lg:col-span-7 scroll-3d">
             <div class="cyber-frame h-full">
               <div class="rounded-[14px] bg-[#040814] holo-scanlines h-full flex flex-col justify-between overflow-hidden">
-                <!-- Futuristic Top Telemetry Bar -->
+                <!-- Meta AI Top Bar -->
                 <div class="px-5 py-4 bg-slate-950/90 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3.5">
-                    <div id="ai-holo-orb" class="holo-orb shrink-0"></div>
+                    <div id="ai-holo-orb" class="meta-ai-ring shrink-0">
+                      <div class="meta-ai-ring-inner"></div>
+                    </div>
                     <div>
                       <div class="flex items-center gap-2">
-                        <span class="text-sm font-extrabold tracking-wide text-white">AARAV AI</span>
-                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-400 border border-accent-500/30">FRIENDLY IN</span>
+                        <span class="text-sm font-extrabold tracking-wide text-white">Meta AI</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">LLAMA ENGINE</span>
                       </div>
-                      <div class="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 mt-0.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span id="ai-voice-status-text">Aarav Online &bull; Indian Voice Ready</span>
+                      <div class="text-[11px] font-mono text-sky-400 flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span>
+                        <span id="ai-voice-status-text">Natural Human Voice Ready</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Voice Controls & Indian Voice Selector -->
+                  <!-- Natural Human Voice Selector -->
                   <div class="flex flex-wrap items-center gap-2">
-                    <select id="indian-voice-select" aria-label="Select Indian Voice"
-                      class="max-w-[145px] truncate px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-accent-400">
-                      <option value="auto">Auto Indian Voice</option>
+                    <select id="indian-voice-select" aria-label="Select Human Voice"
+                      class="max-w-[155px] truncate px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-sky-400">
+                      <option value="auto">Natural Human Voice</option>
                     </select>
 
-                    <button id="ai-voice-toggle" type="button" title="Toggle Aarav Voice Reply"
-                      class="text-xs font-mono text-slate-200 hover:text-accent-400 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-accent-400/60 transition-colors">
-                      <i id="ai-voice-icon" class="fa-solid fa-volume-high mr-1 text-accent-400"></i><span id="ai-voice-label">Voice On</span>
+                    <button id="ai-voice-toggle" type="button" title="Toggle Meta AI Voice Reply"
+                      class="text-xs font-mono text-slate-200 hover:text-sky-400 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400/60 transition-colors">
+                      <i id="ai-voice-icon" class="fa-solid fa-volume-high mr-1 text-sky-400"></i><span id="ai-voice-label">Voice On</span>
                     </button>
 
                     <button id="ai-reset-chat" type="button" title="Reset Chat"
@@ -802,23 +802,23 @@
 
                 <!-- Live Acoustic Waveform Strip -->
                 <div class="px-5 py-2 bg-slate-900/70 border-b border-slate-800/80 flex items-center justify-between gap-3">
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Aarav Voice</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Meta Voice</span>
                   <canvas id="ai-wave-canvas" width="260" height="22" class="flex-1 max-w-[260px] h-[22px]"></canvas>
                   <button id="ai-play-intro-btn" type="button"
-                    class="text-[11px] font-mono font-semibold text-accent-400 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                    class="text-[11px] font-mono font-semibold text-sky-400 hover:text-white inline-flex items-center gap-1.5 transition-colors">
                     <i class="fa-solid fa-play text-[10px]"></i>
-                    <span>Hear Aarav Intro</span>
+                    <span>Hear Human Intro</span>
                   </button>
                 </div>
 
                 <!-- Chat Feed -->
                 <div id="ai-chat-feed" class="p-5 space-y-3.5 h-72 overflow-y-auto text-xs sm:text-sm">
                   <div class="flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                      <i class="fa-solid fa-sparkles text-xs"></i>
+                    <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
+                      <div class="w-full h-full rounded-full bg-slate-950"></div>
                     </div>
                     <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-                      Namaste dost! Mera naam <strong>Aarav</strong> hai—main Vineet Kumar ka personal AI companion hoon. Aap mujhse normal baat bhi kar sakte hain (jaise <em>"Kaise ho Aarav?"</em>, <em>"Ek joke sunao"</em>, ya <em>"Mera naam Rahul hai"</em>) aur Vineet ke <strong>projects, skills, ya GATE 2027</strong> ke baare mein bhi pooch sakte hain!
+                      Hey! Main <strong>Meta AI</strong> hoon—Vineet Kumar ke portfolio par aapka swagat hai. Aap mujhse ek normal insaan ki tarah baat kar sakte hain (jaise <em>"Kaise ho Meta AI?"</em>, <em>"Ek joke sunao"</em>, ya <em>"Mera naam Rahul hai"</em>) aur Vineet ke <strong>projects, skills, ya GATE 2027</strong> ke baare mein bhi pooch sakte hain!
                     </div>
                   </div>
                 </div>
@@ -826,29 +826,29 @@
                 <!-- Conversational + Portfolio Chips & Input -->
                 <div class="p-4 bg-slate-950/95 border-t border-slate-800/90 space-y-3">
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-ai-prompt="Kaise ho Aarav? Apne baare mein batao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 transition-colors">
-                      Kaise ho Aarav?
+                    <button type="button" data-ai-prompt="Kaise ho Meta AI? Apne baare mein batao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-slate-950 transition-colors">
+                      Kaise ho Meta AI?
                     </button>
-                    <button type="button" data-ai-prompt="Ek badhiya coding joke sunao Aarav" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/30 hover:bg-pink-500 hover:text-white transition-colors">
+                    <button type="button" data-ai-prompt="Ek badhiya coding joke sunao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-pink-500/15 text-pink-300 border border-pink-500/30 hover:bg-pink-500 hover:text-white transition-colors">
                       Coding Joke Sunao
                     </button>
                     <button type="button" data-ai-prompt="Vineet ke top AI aur Vision projects batao" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-brand-500/15 text-brand-300 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-colors">
                       Vineet ke Projects
                     </button>
-                    <button type="button" data-ai-prompt="Thoda study aur career motivation do Aarav" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 transition-colors">
+                    <button type="button" data-ai-prompt="Thoda study aur career motivation do" class="ai-chip px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500 hover:text-slate-950 transition-colors">
                       Motivation Do
                     </button>
                   </div>
 
                   <form id="ai-chat-form" class="flex items-center gap-2">
-                    <button id="ai-mic-btn" type="button" title="Speak to Aarav in Indian English / Hindi"
-                      class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 text-accent-400 border border-slate-700 hover:border-accent-400 transition-colors shrink-0">
+                    <button id="ai-mic-btn" type="button" title="Speak to Meta AI"
+                      class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900 text-sky-400 border border-slate-700 hover:border-sky-400 transition-colors shrink-0">
                       <i id="ai-mic-icon" class="fa-solid fa-microphone"></i>
                     </button>
-                    <input id="ai-chat-input" type="text" placeholder="Aarav se kuch bhi baat karein (e.g. Kaise ho, Joke, Projects)..."
-                      class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900/90 text-white border border-slate-800 focus:outline-none focus:border-accent-400 transition-colors" />
+                    <input id="ai-chat-input" type="text" placeholder="Ask Meta AI anything (e.g. Kaise ho, Joke, Projects)..."
+                      class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900/90 text-white border border-slate-800 focus:outline-none focus:border-sky-400 transition-colors" />
                     <button type="submit"
-                      class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-brand-600 to-accent-500 text-white hover:opacity-95 transition-opacity shrink-0">
+                      class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#0082fb] to-[#00b8ff] text-white hover:opacity-95 transition-opacity shrink-0">
                       <i class="fa-solid fa-paper-plane"></i>
                     </button>
                   </form>
@@ -857,7 +857,7 @@
             </div>
           </div>
 
-          <!-- Right: Futuristic AI Role-Fit & Skill Vector Matrix -->
+          <!-- Right: Neural Role-Fit & Skill Vector Matrix -->
           <div class="lg:col-span-5 surface-card spotlight-card rounded-2xl p-6 flex flex-col justify-between scroll-3d" style="transition-delay: 0.14s;">
             <div class="space-y-4">
               <div class="flex items-center justify-between gap-2">
@@ -1278,7 +1278,7 @@
           </div>
           <div>
             <h3 id="settings-title" class="text-base font-bold leading-none">Portfolio Control Center</h3>
-            <span class="text-[11px] font-mono text-slate-400">Visuals, 3D Engine, Aarav AI &amp; Export</span>
+            <span class="text-[11px] font-mono text-slate-400">Visuals, 3D Engine, Meta AI &amp; Export</span>
           </div>
         </div>
         <button id="close-settings-btn" type="button" aria-label="Close Settings" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
@@ -1399,22 +1399,22 @@
           </label>
         </div>
 
-        <!-- Aarav AI & Sound -->
+        <!-- Meta AI & Human Voice -->
         <div class="space-y-3">
-          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. Aarav AI &amp; Indian Voice</label>
+          <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. Meta AI &amp; Human Voice</label>
 
           <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-2">
-            <div class="text-xs font-semibold">Aarav Conversation Style</div>
+            <div class="text-xs font-semibold">Meta AI Conversation Style</div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-ai-lang="hinglish" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Hinglish (IN)</button>
-              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Indian English</button>
+              <button type="button" data-ai-lang="english" class="ai-lang-btn py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700">Natural English</button>
             </div>
           </div>
 
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
             <div>
-              <div class="text-xs font-semibold">Real Indian Voice Replies</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak Aarav's replies in Indian accent</div>
+              <div class="text-xs font-semibold">Natural Human Voice Replies</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Speak Meta AI replies with natural pauses</div>
             </div>
             <input id="opt-ai-voice" type="checkbox" checked class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
           </label>
@@ -1518,7 +1518,7 @@
 
       let prefs = { ...defaultPrefs };
       try {
-        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v5'));
+        const stored = JSON.parse(localStorage.getItem('vk-portfolio-prefs-v6'));
         if (stored) prefs = { ...defaultPrefs, ...stored };
       } catch (e) {}
 
@@ -1553,7 +1553,7 @@
       }
 
       function savePrefs(toastMsg = 'Preferences saved') {
-        localStorage.setItem('vk-portfolio-prefs-v5', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v6', JSON.stringify(prefs));
         playClickTone(620);
         if (toastMsg) showToast(toastMsg);
       }
@@ -1900,7 +1900,7 @@
         optAiVoice.checked = prefs.aiVoice;
         optSoundFx.checked = prefs.soundFx;
         if (prefs.aiVoice) {
-          voiceIcon.className = 'fa-solid fa-volume-high mr-1 text-accent-400';
+          voiceIcon.className = 'fa-solid fa-volume-high mr-1 text-sky-400';
           voiceLabel.textContent = 'Voice On';
         } else {
           voiceIcon.className = 'fa-solid fa-volume-xmark mr-1';
@@ -2051,7 +2051,7 @@
       document.querySelectorAll('.ai-lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           prefs.aiLang = btn.dataset.aiLang;
-          savePrefs(`Aarav Style: ${btn.textContent}`);
+          savePrefs(`Meta AI Style: ${btn.textContent}`);
           applyAllPrefs();
         });
       });
@@ -2059,13 +2059,13 @@
       optAiVoice.addEventListener('change', () => {
         prefs.aiVoice = optAiVoice.checked;
         if (!prefs.aiVoice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-        savePrefs(prefs.aiVoice ? 'Aarav Voice ON' : 'Voice OFF');
+        savePrefs(prefs.aiVoice ? 'Human Voice ON' : 'Voice OFF');
         applyAllPrefs();
       });
 
       optSoundFx.addEventListener('change', () => {
         prefs.soundFx = optSoundFx.checked;
-        localStorage.setItem('vk-portfolio-prefs-v5', JSON.stringify(prefs));
+        localStorage.setItem('vk-portfolio-prefs-v6', JSON.stringify(prefs));
         if (prefs.soundFx) playClickTone(660);
         showToast(prefs.soundFx ? 'Click Sound ON' : 'Click Sound OFF');
       });
@@ -2427,7 +2427,7 @@
       renderProjects('all');
       attachInteractiveCards();
 
-      /* 9. AARAV AI: PERSONAL CONVERSATIONAL COMPANION + REAL INDIAN VOICE ENGINE */
+      /* 9. META AI: NATURAL HUMAN VOICE ENGINE + WAVEFORM + CONVERSATION */
       const chatFeed = document.getElementById('ai-chat-feed');
       const chatForm = document.getElementById('ai-chat-form');
       const chatInput = document.getElementById('ai-chat-input');
@@ -2442,47 +2442,54 @@
       const wCtx = waveCanvas.getContext('2d');
 
       let isAISpeaking = false;
+      let speechSessionId = 0;
       let wavePhase = 0;
-      let availableIndianVoices = [];
       let visitorName = '';
 
-      function loadIndianVoices() {
+      /* Score voices to prioritize the most natural human-sounding voices first */
+      function scoreHumanVoice(v) {
+        let score = 0;
+        const name = v.name.toLowerCase();
+        const lang = v.lang.toLowerCase();
+        if (/natural|neural|online|premium|enhanced|siri|google/i.test(name)) score += 50;
+        if (/rishi|lekha|neerja|heera|veena|samantha|ava|allison|karen|daniel|serena/i.test(name)) score += 35;
+        if (lang === 'en-in' || lang === 'hi-in') score += 25;
+        else if (lang.startsWith('en-')) score += 10;
+        if (v.localService) score += 5;
+        return score;
+      }
+
+      function loadHumanVoices() {
         if (!('speechSynthesis' in window)) return;
         const allVoices = window.speechSynthesis.getVoices();
         if (!allVoices.length) return;
 
-        const indianMatches = allVoices.filter(v =>
-          v.lang.toLowerCase().includes('in') ||
-          /india|hindi|rishi|lekha|neerja|heera|prabhat|swara|madhur|veena/i.test(v.name)
-        );
-
-        availableIndianVoices = indianMatches.length ? indianMatches : allVoices;
-        indianVoiceSelect.innerHTML = '<option value="auto">Auto Indian (en-IN)</option>' +
-          availableIndianVoices.map(v =>
-            `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google /g, '')} (${v.lang})</option>`
+        const rankedVoices = [...allVoices].sort((a, b) => scoreHumanVoice(b) - scoreHumanVoice(a));
+        indianVoiceSelect.innerHTML = '<option value="auto">Natural Human (Auto)</option>' +
+          rankedVoices.slice(0, 18).map(v =>
+            `<option value="${v.voiceURI}">${v.name.replace(/Microsoft |Google |Apple /g, '')} (${v.lang})</option>`
           ).join('');
 
-        if (prefs.selectedVoiceURI && availableIndianVoices.some(v => v.voiceURI === prefs.selectedVoiceURI)) {
+        if (prefs.selectedVoiceURI && rankedVoices.some(v => v.voiceURI === prefs.selectedVoiceURI)) {
           indianVoiceSelect.value = prefs.selectedVoiceURI;
         }
       }
 
       if ('speechSynthesis' in window) {
-        loadIndianVoices();
-        window.speechSynthesis.onvoiceschanged = loadIndianVoices;
+        loadHumanVoices();
+        window.speechSynthesis.onvoiceschanged = loadHumanVoices;
       }
 
       indianVoiceSelect.addEventListener('change', () => {
         prefs.selectedVoiceURI = indianVoiceSelect.value;
-        savePrefs('Aarav Indian voice updated');
-        speakText('Namaste dost! Main Aarav hoon, aapka personal AI assistant.');
+        savePrefs('Meta AI human voice updated');
+        speakText('Hey! Main Meta AI hoon. Ab meri awaaz bilkul natural human jaisi lag rahi hai na?');
       });
 
       function renderAcousticWave() {
         const w = waveCanvas.width;
         const h = waveCanvas.height;
         wCtx.clearRect(0, 0, w, h);
-        const pal = accentPalettes[prefs.accent] || accentPalettes.indigo;
 
         wavePhase += isAISpeaking ? 0.22 : 0.04;
         const amp = isAISpeaking ? 8.5 : 2.2;
@@ -2494,7 +2501,7 @@
           if (x === 0) wCtx.moveTo(x, y);
           else wCtx.lineTo(x, y);
         }
-        wCtx.strokeStyle = isAISpeaking ? pal.hexA : pal.hexB;
+        wCtx.strokeStyle = isAISpeaking ? '#00d4ff' : '#0082fb';
         wCtx.lineWidth = isAISpeaking ? 2.2 : 1.4;
         wCtx.stroke();
 
@@ -2502,69 +2509,106 @@
       }
       renderAcousticWave();
 
+      function stopSpeech() {
+        speechSessionId++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        isAISpeaking = false;
+        holoOrb.classList.remove('speaking');
+        voiceStatusText.textContent = 'Natural Human Voice Ready';
+      }
+
       voiceToggleBtn.addEventListener('click', () => {
         prefs.aiVoice = !prefs.aiVoice;
-        if (!prefs.aiVoice && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          isAISpeaking = false;
-          holoOrb.classList.remove('speaking');
-        }
-        savePrefs(prefs.aiVoice ? 'Aarav Voice ON' : 'Voice OFF');
+        if (!prefs.aiVoice) stopSpeech();
+        savePrefs(prefs.aiVoice ? 'Meta AI Voice ON' : 'Voice OFF');
         applyAllPrefs();
       });
 
-      function getBestIndianVoice() {
+      function getBestHumanVoice() {
         if (!('speechSynthesis' in window)) return null;
         const allVoices = window.speechSynthesis.getVoices();
+        if (!allVoices.length) return null;
+
         if (prefs.selectedVoiceURI && prefs.selectedVoiceURI !== 'auto') {
           const exact = allVoices.find(v => v.voiceURI === prefs.selectedVoiceURI);
           if (exact) return exact;
         }
-        return (
-          allVoices.find(v => v.lang.toLowerCase() === 'en-in' && /natural|neural|google|rishi|neerja|heera|veena/i.test(v.name)) ||
-          allVoices.find(v => v.lang.toLowerCase() === 'en-in') ||
-          allVoices.find(v => v.lang.toLowerCase() === 'hi-in') ||
-          allVoices.find(v => /india|hindi/i.test(v.name)) ||
-          null
-        );
+
+        const sorted = [...allVoices].sort((a, b) => scoreHumanVoice(b) - scoreHumanVoice(a));
+        return sorted[0] || null;
       }
 
+      /* Natural Human Speech Engine: Splits text into natural phrases with breathing pauses */
       function speakText(plainText) {
         if (!prefs.aiVoice || !('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
+        stopSpeech();
+        const currentSession = speechSessionId;
+        const chosenVoice = getBestHumanVoice();
 
-        const utter = new SpeechSynthesisUtterance(plainText);
-        const chosenVoice = getBestIndianVoice();
-        if (chosenVoice) {
-          utter.voice = chosenVoice;
-          utter.lang = chosenVoice.lang;
-        } else {
-          utter.lang = 'en-IN';
+        // Break into natural human clauses/sentences for realistic breathing cadence
+        const chunks = plainText
+          .split(/(?<=[.!?।])\s+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        let idx = 0;
+
+        function speakNextChunk() {
+          if (currentSession !== speechSessionId || idx >= chunks.length) {
+            isAISpeaking = false;
+            holoOrb.classList.remove('speaking');
+            voiceStatusText.textContent = 'Natural Human Voice Ready';
+            return;
+          }
+
+          const utter = new SpeechSynthesisUtterance(chunks[idx]);
+          if (chosenVoice) {
+            utter.voice = chosenVoice;
+            utter.lang = chosenVoice.lang;
+          } else {
+            utter.lang = 'en-IN';
+          }
+
+          // Subtle natural human prosody variation
+          utter.rate = 0.96;
+          utter.pitch = idx % 2 === 0 ? 1.0 : 1.03;
+
+          utter.onstart = () => {
+            isAISpeaking = true;
+            holoOrb.classList.add('speaking');
+            voiceStatusText.textContent = 'Meta AI Speaking...';
+          };
+
+          utter.onend = () => {
+            idx++;
+            if (idx < chunks.length && currentSession === speechSessionId) {
+              setTimeout(speakNextChunk, 155); // Natural human breathing pause between sentences
+            } else {
+              isAISpeaking = false;
+              holoOrb.classList.remove('speaking');
+              voiceStatusText.textContent = 'Natural Human Voice Ready';
+            }
+          };
+
+          utter.onerror = () => {
+            isAISpeaking = false;
+            holoOrb.classList.remove('speaking');
+            voiceStatusText.textContent = 'Natural Human Voice Ready';
+          };
+
+          window.speechSynthesis.speak(utter);
         }
-        utter.rate = 0.98;
-        utter.pitch = 1.02;
 
-        utter.onstart = () => {
-          isAISpeaking = true;
-          holoOrb.classList.add('speaking');
-          voiceStatusText.textContent = 'Aarav Speaking...';
-        };
-        utter.onend = utter.onerror = () => {
-          isAISpeaking = false;
-          holoOrb.classList.remove('speaking');
-          voiceStatusText.textContent = 'Aarav Online • Indian Voice Ready';
-        };
-
-        window.speechSynthesis.speak(utter);
+        speakNextChunk();
       }
 
       document.getElementById('ai-play-intro-btn').addEventListener('click', () => {
         prefs.aiVoice = true;
-        savePrefs('Playing Aarav Indian Intro');
+        savePrefs('Playing Meta AI Human Intro');
         applyAllPrefs();
-        const introSpeech = 'Namaste! Mera naam Aarav hai, aur main Vineet Kumar ka personal AI assistant hoon. Vineet Kanpur, Uttar Pradesh se final-year B-Tech Computer Science AI and ML kar rahe hain. Unhone real-time Computer Vision aur NLP projects jaise Online Exam Proctoring System, AI Virtual Interview Assistant, aur Fake News Detection banaye hain. Aap mujhse kuch bhi pooch sakte hain!';
+        const introSpeech = 'Hey, welcome to Vineet Kumar’s portfolio! I am Meta AI. Vineet is a final-year B-Tech Computer Science student from Kanpur, specializing in Artificial Intelligence and Machine Learning. Feel free to ask me about his projects, skills, or just have a casual chat!';
         appendChatBubble('ai', {
-          html: '<strong><i class="fa-solid fa-volume-high text-accent-400 mr-1"></i> Aarav AI Intro:</strong> "Namaste! Mera naam Aarav hai, aur main Vineet Kumar ka personal AI assistant hoon. Vineet Kanpur se final-year B.Tech CSE (AI &amp; ML) kar rahe hain aur real-time Computer Vision &amp; Web systems banate hain!"',
+          html: '<strong><i class="fa-solid fa-volume-high text-sky-400 mr-1"></i> Meta AI Intro:</strong> "Hey, welcome to Vineet Kumar’s portfolio! I am Meta AI. Vineet is a final-year B.Tech CSE (AI &amp; ML) student from Kanpur. Feel free to ask me about his projects, skills, or just chat!"',
           action: { label: 'Connect with Vineet', href: '#contact' }
         });
         speakText(introSpeech);
@@ -2580,9 +2624,9 @@
           try {
             recognition.start();
             micIcon.className = 'fa-solid fa-microphone-lines text-rose-400 animate-pulse';
-            chatInput.placeholder = 'Aarav sun raha hai... Boliye';
+            chatInput.placeholder = 'Meta AI is listening... Speak now';
           } catch (err) {
-            chatInput.placeholder = 'Aarav se kuch bhi baat karein...';
+            chatInput.placeholder = 'Ask Meta AI anything...';
           }
         });
 
@@ -2594,7 +2638,7 @@
 
         recognition.onend = () => {
           micIcon.className = 'fa-solid fa-microphone';
-          chatInput.placeholder = 'Aarav se kuch bhi baat karein (e.g. Kaise ho, Joke, Projects)...';
+          chatInput.placeholder = 'Ask Meta AI anything (e.g. Kaise ho, Joke, Projects)...';
         };
       } else {
         micBtn.style.display = 'none';
@@ -2607,11 +2651,11 @@
         },
         {
           html: 'Why do AI engineers prefer dark mode? Kyunki light mode mein bugs aur bhi zyada chamakte hain! 🐛✨',
-          speech: 'Why do AI engineers prefer dark mode? Kyunki light mode mein bugs aur bhi zyada chamakte hain!'
+          speech: 'Why do AI engineers prefer dark mode? Because in light mode, bugs shine even brighter!'
         },
         {
           html: 'Machine Learning aur Statistics mein kya farq hai? Jab Python mein likho to Machine Learning, aur PowerPoint mein dikhao to Artificial Intelligence! 😄',
-          speech: 'Machine Learning aur Statistics mein kya farq hai? Jab Python mein likho to Machine Learning, aur PowerPoint mein dikhao to Artificial Intelligence!'
+          speech: 'What is the difference between Machine Learning and Statistics? When written in Python, it is Machine Learning. When shown in PowerPoint, it is Artificial Intelligence!'
         }
       ];
 
@@ -2620,29 +2664,29 @@
         const isEn = prefs.aiLang === 'english';
         const namePrefix = visitorName ? `${visitorName}, ` : '';
 
-        // 1. Visitor introduces their own name ("mera naam X hai" / "my name is X" / "i am X")
+        // 1. Visitor introduces their name
         const nameMatch = query.match(/(?:mera naam|my name is|i am|i'm)\s+([a-zA-Z\u0900-\u097F]{2,20})/i);
-        if (nameMatch && !['vineet', 'aarav', 'kya', 'kaun', 'aap'].includes(nameMatch[1].toLowerCase())) {
+        if (nameMatch && !['vineet', 'meta', 'aarav', 'kya', 'kaun', 'aap'].includes(nameMatch[1].toLowerCase())) {
           visitorName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
           return {
             html: isEn
               ? `Nice to meet you, <strong>${visitorName}</strong>! I'll remember your name. How can I help you today—want to chat or explore Vineet's AI projects?`
               : `Bahut khushi hui aapse milkar, <strong>${visitorName}</strong>! Maine aapka naam yaad kar liya hai. Bataiye, aaj hum kis baare mein baat karein—general chit-chat ya Vineet ke AI projects?`,
-            speech: `Bahut khushi hui aapse milkar ${visitorName}! Maine aapka naam yaad kar liya hai. Bataiye main aapki kya madad kar sakta hoon?`
+            speech: `Nice to meet you ${visitorName}! I have remembered your name. How can I help you today?`
           };
         }
 
-        // 2. Greetings & Casual Chit-Chat ("hi", "hello", "namaste", "kaise ho", "how are you", "tumhara naam")
+        // 2. Greetings & Casual Chit-Chat
         if (/^(hi|hello|hey|namaste|namaskar|hola|yo)\b/.test(q) || q.includes('kaise ho') || q.includes('how are you') || q.includes('kya haal') || q.includes('tumhara naam') || q.includes('who are you') || q.includes('apne baare')) {
           return {
             html: isEn
-              ? `Namaste ${namePrefix}I'm <strong>Aarav AI</strong>, Vineet Kumar's personal AI companion! I'm running at 100% neural efficiency. You can chat with me casually, ask for a joke, or explore Vineet's work!`
-              : `Namaste ${namePrefix}Main ekdum mast hoon! Mera naam <strong>Aarav</strong> hai aur main Vineet Kumar ka personal AI companion hoon. Aap mujhse normal baat, jokes, motivation, ya Vineet ke projects ke baare mein kuch bhi pooch sakte hain!`,
-            speech: `Namaste ${visitorName || 'dost'}! Main ekdum mast hoon. Mera naam Aarav hai aur main Vineet Kumar ka personal AI assistant hoon. Bataiye kya haal chaal hain?`
+              ? `Hey ${namePrefix}I'm <strong>Meta AI</strong>, assisting on Vineet Kumar's portfolio! Everything is running smoothly. You can chat with me casually, ask for a joke, or explore Vineet's work!`
+              : `Hey ${namePrefix}Main ekdum badhiya hoon! Main <strong>Meta AI</strong> hoon, aur Vineet Kumar ke portfolio par aapki help karne ke liye yahan hoon. Aap mujhse casual baat, jokes, motivation, ya Vineet ke projects ke baare mein kuch bhi pooch sakte hain!`,
+            speech: `Hey ${visitorName || 'there'}! I am doing great. I am Meta AI, assisting on Vineet Kumar's portfolio. What would you like to talk about today?`
           };
         }
 
-        // 3. Jokes / Fun / Bore
+        // 3. Jokes / Fun
         if (q.includes('joke') || q.includes('funny') || q.includes('hasao') || q.includes('bore') || q.includes('entertain')) {
           const picked = codingJokes[Math.floor(Math.random() * codingJokes.length)];
           return {
@@ -2652,96 +2696,86 @@
           };
         }
 
-        // 4. Motivation / Advice
+        // 4. Motivation
         if (q.includes('motivat') || q.includes('inspire') || q.includes('advice') || q.includes('sad') || q.includes('tired') || q.includes('thak')) {
           return {
             html: isEn
-              ? `${namePrefix}Remember: Every expert AI engineer once started with a single line of Python and a hundred syntax errors. Keep building, keep learning—consistency always beats intensity!`
+              ? `${namePrefix}Remember: Every expert AI engineer once started with a single line of Python and a hundred syntax errors. Keep building and keep learning—consistency always wins!`
               : `${namePrefix}Yaad rakhiye: Har bada AI engineer kabhi ek simple <code>print("Hello World")</code> aur hazaar errors se hi shuru karta hai. Roz thoda-thoda seekhte rahiye—mehnat aur consistency kabhi bekar nahi jaati! 💪`,
-            speech: `${visitorName || 'Dost'}, yaad rakhiye har bada engineer ek simple hello world se hi shuru karta hai. Roz thoda thoda seekhte rahiye, mehnat kabhi bekar nahi jaati!`
+            speech: `Remember ${visitorName || 'friend'}, every great engineer started with a single line of code and a hundred errors. Keep building and stay consistent!`
           };
         }
 
-        // 5. Live Time & Date
+        // 5. Time & Date
         if (q.includes('time') || q.includes('samay') || q.includes('date') || q.includes('tareekh') || q.includes('aaj kya din')) {
           const now = new Date();
           const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
           const dateStr = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
           return {
             html: `${namePrefix}Abhi time ho raha hai <strong>${timeStr}</strong>, aur aaj <strong>${dateStr}</strong> hai!`,
-            speech: `${visitorName || 'Dost'}, abhi time ho raha hai ${timeStr}, aur aaj ${dateStr} hai.`
+            speech: `The current time is ${timeStr}, and today is ${dateStr}.`
           };
         }
 
         // 6. Gratitude / Bye
         if (q.includes('thank') || q.includes('shukriya') || q.includes('dhanyawad') || q.includes('bye') || q.includes('good night') || q.includes('good morning')) {
           return {
-            html: `${namePrefix}Aapka bahut-bahut shukriya! Jab bhi baat karne ka mann ho ya Vineet ke projects dekhne hon, Aarav hamesha yahin hai. 😊`,
-            speech: `${visitorName || 'Dost'}, aapka bahut bahut shukriya! Jab bhi baat karne ka mann ho, Aarav hamesha yahin hai.`
+            html: `${namePrefix}You're most welcome! Jab bhi baat karne ka mann ho ya Vineet ke projects dekhne hon, Meta AI hamesha yahin hai. 😊`,
+            speech: `You are most welcome ${visitorName || 'friend'}! Whenever you want to chat or explore Vineet's projects, I am right here.`
           };
         }
 
-        // 7. Portfolio: Projects
+        // 7. Projects
         if (q.includes('interview') || q.includes('proctor') || q.includes('fake news') || q.includes('haar') || q.includes('sih') || q.includes('project') || q.includes('vision')) {
           return {
             html: isEn
               ? `${namePrefix}Vineet has engineered 6 production-ready projects:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh integrity monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier with live demo.<br>&bull; <strong>Face Detection (Haar Cascade)</strong> &amp; <strong>SIH Travel Management System</strong>.`
               : `${namePrefix}Vineet ne 6 solid projects banaye hain:<br>&bull; <strong>AI Virtual Interview Assistant:</strong> WebRTC + Speech AI + MediaPipe CV.<br>&bull; <strong>Online Exam Proctoring System:</strong> Real-time OpenCV &amp; Face Mesh monitor.<br>&bull; <strong>Fake News Detection:</strong> TF-IDF + NLP classifier (live demo ke saath).<br>&bull; <strong>Face Detection (Haar Cascade)</strong> aur <strong>SIH Travel Management System</strong>.`,
-            speech: isEn
-              ? 'Vineet has built six core projects including an AI Virtual Interview Assistant, an Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.'
-              : 'Vineet ne chhah core projects banaye hain, jinmein AI Virtual Interview Assistant, OpenCV par based Online Exam Proctoring System, Fake News Detection, aur SIH Travel Management System shamil hain.',
+            speech: 'Vineet has built six core projects. These include an AI Virtual Interview Assistant, an Online Exam Proctoring System using OpenCV, Fake News Detection using NLP, and a concurrency-safe SIH Travel Management System.',
             action: { label: 'Explore All 6 Projects', href: '#projects' }
           };
         }
 
-        // 8. Portfolio: Tech Stack
+        // 8. Tech Stack
         if (q.includes('skill') || q.includes('stack') || q.includes('python') || q.includes('tech') || q.includes('language')) {
           return {
             html: isEn
               ? `${namePrefix}Vineet's core technical stack spans:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.`
               : `${namePrefix}Vineet ka core tech stack hai:<br>&bull; <strong>Languages:</strong> Python, C/C++, Java, JavaScript (ES6+), SQL.<br>&bull; <strong>AI/ML &amp; Vision:</strong> Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP.<br>&bull; <strong>Web &amp; Cloud:</strong> HTML5, CSS3, React, WebRTC, Linux, Git &amp; GitHub Pages.`,
-            speech: isEn
-              ? 'Vineet is skilled in Python, C plus plus, Java, JavaScript, and SQL, along with Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP, React, WebRTC, and Linux.'
-              : 'Vineet Python, C plus plus, Java, JavaScript, aur SQL mein mahir hain, saath hi Deep Learning, OpenCV, MediaPipe, NLP, React, aur Linux par kaam karte hain.',
+            speech: 'Vineet is skilled in Python, C plus plus, Java, JavaScript, and SQL. He also works with Deep Learning, OpenCV, MediaPipe, Scikit-Learn, NLP, React, WebRTC, and Linux.',
             action: { label: 'View Technical Skills', href: '#skills' }
           };
         }
 
-        // 9. Portfolio: Hiring / Roles
+        // 9. Hiring
         if (q.includes('hire') || q.includes('why') || q.includes('intern') || q.includes('job') || q.includes('role') || q.includes('available')) {
           return {
             html: isEn
               ? `<strong>Why Hire Vineet?</strong> He combines strong algorithmic foundations (HackerRank verified, GATE 2027 aspirant) with hands-on deployment of real-time Computer Vision and Full-Stack systems. Immediately available for <strong>SDE &amp; AI/ML Engineer</strong> roles.`
               : `<strong>Why Hire Vineet?</strong> Unke paas strong DSA &amp; algorithmic problem-solving (HackerRank verified, GATE 2027 aspirant) ke saath real-time Computer Vision aur Full-Stack web apps deploy karne ka practical experience hai. Wo <strong>SDE aur AI/ML Engineer</strong> roles ke liye ready hain!`,
-            speech: isEn
-              ? 'Vineet combines strong algorithmic problem solving with real-world deployment of Computer Vision and Full-Stack AI systems, and is immediately available for Software Development and AI ML roles.'
-              : 'Vineet ke paas strong algorithmic problem solving ke saath real-time Computer Vision aur Full-Stack AI systems deploy karne ka practical experience hai, aur wo SDE aur AI ML roles ke liye ready hain.',
+            speech: 'Vineet combines strong algorithmic problem solving with real-world deployment of Computer Vision and Full-Stack AI systems. He is immediately open to Software Development and AI ML roles.',
             action: { label: 'Send Direct Email', href: '#contact' }
           };
         }
 
-        // 10. Portfolio: GATE 2027 & Education
+        // 10. GATE 2027 & Education
         if (q.includes('gate') || q.includes('education') || q.includes('college') || q.includes('study') || q.includes('btech') || q.includes('kanpur')) {
           return {
             html: isEn
               ? `Vineet is a final-year <strong>B.Tech CSE (AI &amp; ML)</strong> undergraduate from <strong>Kanpur, India</strong>. He is preparing for <strong>GATE 2027 (CS &amp; DA)</strong> and has cleared technical rounds for Amazon SDE &amp; HCLTech campus assessments.`
               : `Vineet <strong>Kanpur, Uttar Pradesh</strong> se final-year <strong>B.Tech CSE (AI &amp; ML)</strong> kar rahe hain, saath hi <strong>GATE 2027 (CS &amp; DA)</strong> ki tayyari kar rahe hain aur Amazon SDE &amp; HCLTech campus assessments mein shortlisted rahe hain.`,
-            speech: isEn
-              ? 'Vineet is pursuing his final-year B-Tech in Computer Science with AI and ML specialization from Kanpur, Uttar Pradesh, and is preparing for GATE 2027.'
-              : 'Vineet Kanpur, Uttar Pradesh se final-year B-Tech Computer Science AI aur ML specialization kar rahe hain, aur GATE 2027 ki tayyari kar rahe hain.',
+            speech: 'Vineet is pursuing his final-year B-Tech in Computer Science with AI and ML specialization from Kanpur, Uttar Pradesh, and is preparing for GATE 2027.',
             action: { label: 'View Achievements', href: '#achievements' }
           };
         }
 
-        // 11. Portfolio: Contact
+        // 11. Contact
         if (q.includes('contact') || q.includes('email') || q.includes('whatsapp') || q.includes('linkedin') || q.includes('github') || q.includes('instagram')) {
           return {
             html: isEn
               ? `You can reach Vineet directly at <strong>vvineet762@gmail.com</strong>, on WhatsApp at <strong>+91 89570 36852</strong>, or via GitHub (<strong>@Vineet89817</strong>), LinkedIn, and Instagram (<strong>@i08.54_</strong>).`
               : `Aap Vineet se seedha Email (<strong>vvineet762@gmail.com</strong>), WhatsApp (<strong>+91 89570 36852</strong>), GitHub (<strong>@Vineet89817</strong>), LinkedIn, ya Instagram (<strong>@i08.54_</strong>) par jud sakte hain!`,
-            speech: isEn
-              ? 'You can contact Vineet directly via email at vvineet762 at gmail dot com, or message him on WhatsApp and LinkedIn.'
-              : 'Aap Vineet ko vvineet762 at gmail dot com par email kar sakte hain ya WhatsApp aur LinkedIn par message bhej sakte hain.',
+            speech: 'You can contact Vineet directly via email at vvineet762 at gmail dot com, or message him on WhatsApp and LinkedIn.',
             action: { label: 'Go to Contact Form', href: '#contact' }
           };
         }
@@ -2749,9 +2783,9 @@
         // Smart Friendly Fallback
         return {
           html: isEn
-            ? `Interesting thought, ${namePrefix}I'm <strong>Aarav</strong>! While I'm best at chatting about AI, tech, jokes, and Vineet's engineering portfolio, you can ask me about his <strong>6 projects</strong>, <strong>tech stack</strong>, or <strong>GATE 2027 prep</strong>!`
-            : `Badhiya baat kahi ${namePrefix}Main <strong>Aarav</strong> hoon! Aap mujhse casual baatein (jaise <em>"Ek joke sunao"</em> ya <em>"Motivation do"</em>) kar sakte hain, ya phir Vineet ke <strong>AI projects</strong>, <strong>tech stack</strong>, aur <strong>GATE 2027</strong> ke baare mein pooch sakte hain!`,
-          speech: `Badhiya baat kahi ${visitorName || 'dost'}! Main Aarav hoon. Aap mujhse koi joke sunne ke liye bol sakte hain, ya Vineet ke AI projects aur tech stack ke baare mein pooch sakte hain.`,
+            ? `Interesting thought, ${namePrefix}I'm <strong>Meta AI</strong>! You can chat with me casually, ask for a coding joke, or explore Vineet's <strong>6 projects</strong>, <strong>tech stack</strong>, and <strong>GATE 2027 prep</strong>!`
+            : `Badhiya baat kahi ${namePrefix}Main <strong>Meta AI</strong> hoon! Aap mujhse casual baatein (jaise <em>"Ek joke sunao"</em> ya <em>"Motivation do"</em>) kar sakte hain, ya phir Vineet ke <strong>AI projects</strong>, <strong>tech stack</strong>, aur <strong>GATE 2027</strong> ke baare mein pooch sakte hain!`,
+          speech: `That is an interesting thought ${visitorName || 'friend'}! You can ask me for a coding joke, some motivation, or explore Vineet's AI projects and technical stack.`,
           action: { label: 'Explore Vineet\'s Projects', href: '#projects' }
         };
       }
@@ -2761,7 +2795,7 @@
         if (sender === 'user') {
           wrapper.className = 'flex justify-end';
           wrapper.innerHTML = `
-            <div class="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-brand-600 text-white max-w-[85%] leading-relaxed shadow-sm">
+            <div class="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-gradient-to-r from-[#0082fb] to-brand-600 text-white max-w-[85%] leading-relaxed shadow-sm">
               ${payload}
             </div>
           `;
@@ -2769,15 +2803,15 @@
           wrapper.className = 'flex items-start gap-2.5';
           const actionBtnHtml = payload.action
             ? `<div class="mt-2.5 pt-2 border-t border-slate-800/80">
-                 <a href="${payload.action.href}" class="inline-flex items-center gap-1.5 text-[11px] font-mono text-accent-400 hover:underline">
+                 <a href="${payload.action.href}" class="inline-flex items-center gap-1.5 text-[11px] font-mono text-sky-400 hover:underline">
                    <span>${payload.action.label}</span>
                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
                  </a>
                </div>`
             : '';
           wrapper.innerHTML = `
-            <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-sparkles text-xs"></i>
+            <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-slate-950"></div>
             </div>
             <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
               <div>${payload.html}</div>
@@ -2798,8 +2832,8 @@
         const typingId = 'ai-typing-' + Date.now();
         const typingEl = document.createElement('div');
         typingEl.id = typingId;
-        typingEl.className = 'flex items-center gap-2 text-xs font-mono text-accent-400 pl-9';
-        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Aarav soch raha hai...</span>';
+        typingEl.className = 'flex items-center gap-2 text-xs font-mono text-sky-400 pl-9';
+        typingEl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Meta AI is thinking...</span>';
         chatFeed.appendChild(typingEl);
         chatFeed.scrollTop = chatFeed.scrollHeight;
 
@@ -2824,17 +2858,15 @@
       });
 
       resetChatBtn.addEventListener('click', () => {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        isAISpeaking = false;
+        stopSpeech();
         visitorName = '';
-        holoOrb.classList.remove('speaking');
         chatFeed.innerHTML = `
           <div class="flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-lg bg-accent-500/20 text-accent-400 border border-accent-500/30 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-sparkles text-xs"></i>
+            <div class="w-7 h-7 rounded-full p-[2px] bg-gradient-to-tr from-[#0082fb] via-[#00d4ff] to-[#8b5cf6] shrink-0 mt-0.5 flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-slate-950"></div>
             </div>
             <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-slate-900/90 border border-slate-800 text-slate-200 leading-relaxed max-w-[90%]">
-              Namaste! Aarav phir se ready hai. Bataiye aaj hum kis topic par baat karein?
+              Hey! Meta AI is ready again. What would you like to talk about today?
             </div>
           </div>
         `;
