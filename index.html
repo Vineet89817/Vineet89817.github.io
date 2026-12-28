@@ -88,7 +88,6 @@
       transition: opacity 0.4s ease;
     }
 
-    /* Custom Cursor Follower Glow */
     #cursor-aura {
       position: fixed;
       width: 340px;
@@ -400,13 +399,17 @@
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <div class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
         <a href="#home" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
         <a href="#skills" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
         <a href="#projects" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
         <a href="#ai-lab" class="nav-link hover:text-accent-500 transition-colors inline-flex items-center gap-1.5">
           <i class="fa-solid fa-wand-magic-sparkles text-xs text-accent-400"></i>
           <span>AI Lab</span>
+        </a>
+        <a href="#game-zone" class="nav-link hover:text-brand-500 transition-colors inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-gamepad text-xs text-brand-400"></i>
+          <span>Games</span>
         </a>
         <a href="#achievements" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Achievements</a>
         <a href="#contact" class="nav-link hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
@@ -416,7 +419,7 @@
         <button id="open-settings-btn" type="button" aria-label="Open Portfolio Settings"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-500 group transition-all text-xs font-semibold">
           <i class="fa-solid fa-gear text-sm group-hover:rotate-90 transition-transform duration-300 text-brand-500"></i>
-          <span class="hidden lg:inline">Settings</span>
+          <span class="hidden xl:inline">Settings</span>
         </button>
 
         <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" title="Switch Theme"
@@ -448,6 +451,7 @@
       <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Technical Skills</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Featured Projects</a>
       <a href="#ai-lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-accent-500/10 hover:text-accent-400">AI Assistant &amp; NLP Lab</a>
+      <a href="#game-zone" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-400">Interactive Arcade Games</a>
       <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Certifications &amp; Achievements</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-500/10 hover:text-brand-500">Networking &amp; Contact</a>
       <button id="mobile-settings-btn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-500 bg-brand-500/10 hover:bg-brand-500/20">
@@ -515,11 +519,11 @@
                 <span>Ask AI Assistant</span>
               </a>
 
-              <button id="open-resume-btn" type="button"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm surface-card hover:border-brand-500">
-                <i class="fa-regular fa-file-lines text-brand-500"></i>
-                <span>Resume Summary</span>
-              </button>
+              <a href="#game-zone"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm surface-card hover:border-brand-500">
+                <i class="fa-solid fa-gamepad text-brand-500"></i>
+                <span>Play Mini-Game</span>
+              </a>
             </div>
 
             <div class="cine-enter cine-d5 pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm">
@@ -595,8 +599,10 @@
                     <div class="text-[11px] text-slate-400">Specialization</div>
                   </div>
                   <div>
-                    <div class="text-base sm:text-lg font-extrabold text-indigo-400">3D FX</div>
-                    <div class="text-[11px] text-slate-400">Interactive UI</div>
+                    <button id="open-resume-btn" type="button" class="text-xs font-mono font-bold text-indigo-400 hover:text-white underline">
+                      Resume &rarr;
+                    </button>
+                    <div class="text-[11px] text-slate-400">Quick Snapshot</div>
                   </div>
                 </div>
               </div>
@@ -821,8 +827,130 @@
       </div>
     </section>
 
+    <!-- NEW INTERACTIVE ARCADE GAME ZONE -->
+    <section id="game-zone" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Interactive Mini-Arcade</span>
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Take a Break &amp; Play</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Built with pure HTML5 Canvas &amp; Vanilla JS—test your reflexes in <strong>Cyber Snake (AI Data Collector)</strong> or <strong>Neural Reflex Aim</strong>!
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Game 1: Cyber Snake -->
+          <div class="lg:col-span-6 scroll-3d">
+            <div class="cyber-frame h-full">
+              <div class="rounded-[14px] bg-slate-950 p-5 sm:p-6 h-full flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                      <i class="fa-solid fa-worm"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-base font-bold text-white leading-tight">Cyber Snake: Data Collector</h3>
+                      <p class="text-[11px] font-mono text-slate-400">Arrow Keys / WASD or Touch D-Pad</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs font-mono">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-accent-400">Score: <strong id="snake-score">0</strong></span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-amber-400">Best: <strong id="snake-best">0</strong></span>
+                  </div>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-[340px] aspect-square rounded-xl overflow-hidden border border-slate-800 bg-[#050914]">
+                  <canvas id="snake-canvas" width="340" height="340" class="w-full h-full block"></canvas>
+                  <div id="snake-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl mb-3">
+                      <i class="fa-solid fa-play"></i>
+                    </div>
+                    <h4 id="snake-status-title" class="text-base font-bold text-white mb-1">Ready to Collect Data Orbs?</h4>
+                    <p id="snake-status-sub" class="text-xs text-slate-400 mb-4">Collect glowing teal nodes without hitting walls or yourself.</p>
+                    <button id="snake-start-btn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-lg hover:opacity-95 transition-opacity">
+                      Start Game
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Mobile / Click D-Pad Controls -->
+                <div class="mt-4 grid grid-cols-3 gap-2 max-w-[190px] mx-auto select-none">
+                  <div></div>
+                  <button type="button" data-dir="UP" class="snake-pad py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-brand-500 active:bg-brand-600 text-xs">
+                    <i class="fa-solid fa-arrow-up"></i>
+                  </button>
+                  <div></div>
+                  <button type="button" data-dir="LEFT" class="snake-pad py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-brand-500 active:bg-brand-600 text-xs">
+                    <i class="fa-solid fa-arrow-left"></i>
+                  </button>
+                  <button type="button" data-dir="DOWN" class="snake-pad py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-brand-500 active:bg-brand-600 text-xs">
+                    <i class="fa-solid fa-arrow-down"></i>
+                  </button>
+                  <button type="button" data-dir="RIGHT" class="snake-pad py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 hover:border-brand-500 active:bg-brand-600 text-xs">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game 2: Neural Reflex Aim Trainer -->
+          <div class="lg:col-span-6 scroll-3d" style="transition-delay: 0.14s;">
+            <div class="surface-card spotlight-card rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center">
+                    <i class="fa-solid fa-bullseye"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold leading-tight">Neural Reflex Aim (30s)</h3>
+                    <p class="text-[11px] font-mono text-slate-400">Click/Tap glowing AI targets fast!</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 text-xs font-mono">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Time: <strong id="reflex-time" class="text-rose-400">30s</strong></span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Hits: <strong id="reflex-score" class="text-accent-400">0</strong></span>
+                </div>
+              </div>
+
+              <div id="reflex-arena" class="relative w-full h-[340px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 select-none cursor-crosshair">
+                <!-- Animated Grid Lines inside Arena -->
+                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px); background-size: 34px 34px;"></div>
+
+                <!-- Target Orb -->
+                <button id="reflex-target" type="button" aria-label="Hit Target"
+                  class="hidden absolute w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-accent-400 to-brand-500 text-slate-950 font-bold text-xs shadow-lg shadow-accent-400/50 flex items-center justify-center active:scale-90 transition-transform">
+                  <i class="fa-solid fa-crosshairs"></i>
+                </button>
+
+                <!-- Start / End Overlay -->
+                <div id="reflex-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-12 h-12 rounded-2xl bg-accent-500/20 text-accent-400 flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-bolt"></i>
+                  </div>
+                  <h4 id="reflex-title" class="text-base font-bold text-white mb-1">Test Your Neural Reflex Speed</h4>
+                  <p id="reflex-sub" class="text-xs text-slate-400 mb-4">Hit as many pulsing targets as possible in 30 seconds.</p>
+                  <button id="reflex-start-btn" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-accent-400 hover:bg-accent-500 text-slate-950 shadow-lg transition-colors">
+                    Start 30s Challenge
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pt-1">
+                <span>Best Reflex Score: <strong id="reflex-best" class="text-brand-400">0</strong> hits</span>
+                <span>60 FPS Canvas Engine</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ACHIEVEMENTS -->
-    <section id="achievements" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
+    <section id="achievements" class="py-20 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Milestones &amp; Credentials</span>
@@ -897,7 +1025,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="py-20 sm:py-24">
+    <section id="contact" class="py-20 sm:py-24 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-[2px] border-t border-slate-200/60 dark:border-slate-800/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14 scroll-3d">
           <span class="text-xs font-mono font-semibold uppercase tracking-widest text-brand-500">Get In Touch</span>
@@ -1075,7 +1203,7 @@
     </div>
   </footer>
 
-  <!-- EXPANDED PORTFOLIO CONTROL CENTER (SETTINGS DRAWER) -->
+  <!-- PORTFOLIO CONTROL CENTER (SETTINGS DRAWER) -->
   <div id="settings-drawer" class="fixed inset-0 z-[65] hidden justify-end bg-slate-950/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div id="settings-backdrop" class="flex-1 h-full"></div>
     <div class="settings-panel w-full max-w-md h-full flex flex-col justify-between overflow-hidden">
@@ -1095,7 +1223,7 @@
       </div>
 
       <div class="p-6 space-y-6 overflow-y-auto text-sm flex-1">
-        <!-- 1. Recruiter Focus Mode (One-Click Preset) -->
+        <!-- Recruiter Focus Mode -->
         <div class="p-3.5 rounded-2xl bg-gradient-to-r from-brand-500/15 to-accent-500/15 border border-brand-500/30 flex items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold flex items-center gap-1.5">
@@ -1107,7 +1235,7 @@
           <input id="opt-recruiter-mode" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
         </div>
 
-        <!-- 2. Appearance Mode -->
+        <!-- Appearance Mode -->
         <div class="space-y-2.5">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">1. Appearance Mode</label>
           <div class="grid grid-cols-2 gap-2.5">
@@ -1122,7 +1250,7 @@
           </div>
         </div>
 
-        <!-- 3. Accent Color Palette -->
+        <!-- Accent Color Palette -->
         <div class="space-y-2.5">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">2. Accent Color Palette</label>
           <div class="grid grid-cols-2 gap-2.5">
@@ -1145,7 +1273,7 @@
           </div>
         </div>
 
-        <!-- 4. 3D Visuals, Warp Speed & Cursor -->
+        <!-- 3D Engine & Background FX -->
         <div class="space-y-3">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">3. 3D Engine &amp; Background FX</label>
 
@@ -1207,7 +1335,7 @@
           </label>
         </div>
 
-        <!-- 5. AI Copilot & Sound -->
+        <!-- AI Copilot & Sound -->
         <div class="space-y-3">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">4. AI Copilot &amp; Sound</label>
 
@@ -1236,7 +1364,7 @@
           </label>
         </div>
 
-        <!-- 6. Typography, vCard & Print -->
+        <!-- Readability & Recruiter Tools -->
         <div class="space-y-3">
           <label class="text-xs font-mono uppercase tracking-wider text-slate-400 block">5. Readability &amp; Recruiter Tools</label>
 
@@ -1329,7 +1457,6 @@
         if (stored) prefs = { ...defaultPrefs, ...stored };
       } catch (e) {}
 
-      /* Subtle Web Audio API Click Feedback */
       let audioCtx = null;
       function playClickTone(freq = 540) {
         if (!prefs.soundFx) return;
@@ -1348,7 +1475,6 @@
         } catch (e) {}
       }
 
-      /* Toast Feedback Helper */
       const toastEl = document.getElementById('settings-toast');
       const toastTextEl = document.getElementById('settings-toast-text');
       let toastTimer = null;
@@ -1390,7 +1516,6 @@
         }
       };
 
-      /* CURSOR SPOTLIGHT AURA */
       const cursorAura = document.getElementById('cursor-aura');
       window.addEventListener('mousemove', (e) => {
         if (!prefs.showCursorAura || prefs.recruiterMode) return;
@@ -1655,7 +1780,6 @@
       const voiceLabel = document.getElementById('ai-voice-label');
 
       function applyAllPrefs() {
-        // Theme
         if (prefs.theme === 'dark') {
           htmlEl.classList.add('dark');
           themeIcon.className = 'fa-solid fa-sun text-amber-400 text-sm';
@@ -1664,7 +1788,6 @@
           themeIcon.className = 'fa-solid fa-moon text-indigo-600 text-sm';
         }
 
-        // Accent Palette
         const pal = accentPalettes[prefs.accent] || accentPalettes.indigo;
         htmlEl.style.setProperty('--brand-400', pal.b400);
         htmlEl.style.setProperty('--brand-500', pal.b500);
@@ -1676,20 +1799,17 @@
 
         optRecruiterMode.checked = prefs.recruiterMode;
 
-        // 3D Canvas & Particle Count
         const active3D = prefs.show3DCanvas && !prefs.recruiterMode;
         canvas.style.opacity = active3D ? '1' : '0';
         opt3DCanvas.checked = prefs.show3DCanvas;
         optParticleCount.value = prefs.particleCount;
         particleCountLabel.textContent = `${prefs.particleCount} Stars`;
 
-        // Aurora & Cyber Grid
         const activeAurora = prefs.showAuroraGrid && !prefs.recruiterMode;
         heroAurora.style.opacity = activeAurora ? '1' : '0';
         heroGridFloor.style.opacity = activeAurora ? '1' : '0';
         optAuroraGrid.checked = prefs.showAuroraGrid;
 
-        // 3D Motion
         const activeMotion = prefs.enable3DMotion && !prefs.recruiterMode;
         if (activeMotion) {
           htmlEl.classList.remove('no-motion');
@@ -1698,11 +1818,9 @@
         }
         opt3DMotion.checked = prefs.enable3DMotion;
 
-        // Cursor Aura
         cursorAura.style.opacity = (prefs.showCursorAura && !prefs.recruiterMode) ? '1' : '0';
         optCursorAura.checked = prefs.showCursorAura;
 
-        // Scroll HUD & Progress Beam
         const activeHud = prefs.showScrollHud && !prefs.recruiterMode;
         scrollProgress.style.opacity = activeHud ? '1' : '0';
         if (activeHud) {
@@ -1714,7 +1832,6 @@
         }
         optScrollHud.checked = prefs.showScrollHud;
 
-        // AI Voice & Sound FX
         optAiVoice.checked = prefs.aiVoice;
         optSoundFx.checked = prefs.soundFx;
         if (prefs.aiVoice) {
@@ -1725,10 +1842,8 @@
           voiceLabel.textContent = 'Voice Off';
         }
 
-        // Font Scale
         htmlEl.style.fontSize = prefs.fontScale || '100%';
 
-        // Highlight Active Option Buttons
         document.querySelectorAll('.set-theme-btn').forEach(btn => {
           const active = btn.dataset.setTheme === prefs.theme;
           btn.classList.toggle('border-brand-500', active);
@@ -1773,7 +1888,6 @@
         applyAllPrefs();
       });
 
-      /* Settings Drawer Open / Close & Event Listeners */
       const settingsDrawer = document.getElementById('settings-drawer');
       const settingsBackdrop = document.getElementById('settings-backdrop');
 
@@ -1899,7 +2013,6 @@
         });
       });
 
-      /* Downloadable vCard (.vcf) Contact */
       document.getElementById('download-vcard-btn').addEventListener('click', () => {
         const vcard = [
           'BEGIN:VCARD',
@@ -1924,7 +2037,6 @@
         showToast('Vineet_Kumar_Contact.vcf downloaded!');
       });
 
-      /* Print / Save PDF */
       document.getElementById('print-portfolio-btn').addEventListener('click', () => {
         closeSettingsDrawer();
         setTimeout(() => window.print(), 250);
@@ -2045,7 +2157,7 @@
         });
       }
 
-      /* 8. ALL 6 PROJECTS DATA (UNCHANGED) */
+      /* 8. ALL 6 PROJECTS DATA */
       const projectsData = [
         {
           id: 'ai-interview-assistant',
@@ -2502,7 +2614,224 @@
       jdAnalyzeBtn.addEventListener('click', runJDInference);
       runJDInference();
 
-      /* 10. DETAIL MODAL LOGIC */
+      /* 10. INTERACTIVE ARCADE GAMES (CYBER SNAKE + NEURAL REFLEX AIM) */
+      // GAME 1: CYBER SNAKE
+      const snakeCanvas = document.getElementById('snake-canvas');
+      const sCtx = snakeCanvas.getContext('2d');
+      const snakeScoreEl = document.getElementById('snake-score');
+      const snakeBestEl = document.getElementById('snake-best');
+      const snakeOverlay = document.getElementById('snake-overlay');
+      const snakeTitle = document.getElementById('snake-status-title');
+      const snakeSub = document.getElementById('snake-status-sub');
+      const snakeStartBtn = document.getElementById('snake-start-btn');
+
+      const gridSize = 17;
+      const tileCount = 20; // 17 * 20 = 340px
+      let snake = [];
+      let snakeDir = { x: 1, y: 0 };
+      let nextDir = { x: 1, y: 0 };
+      let orb = { x: 12, y: 10 };
+      let snakeScore = 0;
+      let snakeBest = Number(localStorage.getItem('vk-snake-best') || 0);
+      let snakeInterval = null;
+      let snakeRunning = false;
+
+      snakeBestEl.textContent = snakeBest;
+
+      function spawnOrb() {
+        orb = {
+          x: Math.floor(Math.random() * tileCount),
+          y: Math.floor(Math.random() * tileCount)
+        };
+        if (snake.some(seg => seg.x === orb.x && seg.y === orb.y)) spawnOrb();
+      }
+
+      function drawSnakeGame() {
+        const pal = accentPalettes[prefs.accent] || accentPalettes.indigo;
+        sCtx.fillStyle = '#050914';
+        sCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+        // Grid dots
+        sCtx.fillStyle = 'rgba(148, 163, 184, 0.12)';
+        for (let gx = 0; gx < tileCount; gx++) {
+          for (let gy = 0; gy < tileCount; gy++) {
+            sCtx.fillRect(gx * gridSize + 8, gy * gridSize + 8, 1.5, 1.5);
+          }
+        }
+
+        // Draw Data Orb
+        sCtx.beginPath();
+        sCtx.arc(orb.x * gridSize + gridSize / 2, orb.y * gridSize + gridSize / 2, 6, 0, Math.PI * 2);
+        sCtx.fillStyle = pal.hexA;
+        sCtx.shadowColor = pal.hexA;
+        sCtx.shadowBlur = 12;
+        sCtx.fill();
+        sCtx.shadowBlur = 0;
+
+        // Draw Snake
+        snake.forEach((seg, index) => {
+          sCtx.fillStyle = index === 0 ? '#ffffff' : pal.hexB;
+          sCtx.beginPath();
+          sCtx.roundRect(seg.x * gridSize + 1.5, seg.y * gridSize + 1.5, gridSize - 3, gridSize - 3, 4);
+          sCtx.fill();
+        });
+      }
+
+      function endSnakeGame() {
+        snakeRunning = false;
+        clearInterval(snakeInterval);
+        playClickTone(240);
+        if (snakeScore > snakeBest) {
+          snakeBest = snakeScore;
+          localStorage.setItem('vk-snake-best', snakeBest);
+          snakeBestEl.textContent = snakeBest;
+        }
+        snakeTitle.textContent = `Simulation Over! Score: ${snakeScore}`;
+        snakeSub.textContent = snakeScore >= snakeBest && snakeScore > 0
+          ? 'New High Score! Ready for another run?'
+          : 'Avoid hitting walls or your own data tail.';
+        snakeStartBtn.textContent = 'Play Again';
+        snakeOverlay.classList.remove('hidden');
+      }
+
+      function stepSnake() {
+        snakeDir = nextDir;
+        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+        if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount ||
+            snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+          endSnakeGame();
+          return;
+        }
+
+        snake.unshift(head);
+        if (head.x === orb.x && head.y === orb.y) {
+          snakeScore += 10;
+          snakeScoreEl.textContent = snakeScore;
+          playClickTone(760);
+          spawnOrb();
+        } else {
+          snake.pop();
+        }
+        drawSnakeGame();
+      }
+
+      function startSnakeGame() {
+        snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
+        snakeDir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        snakeScore = 0;
+        snakeScoreEl.textContent = '0';
+        spawnOrb();
+        snakeOverlay.classList.add('hidden');
+        snakeRunning = true;
+        playClickTone(580);
+        clearInterval(snakeInterval);
+        drawSnakeGame();
+        snakeInterval = setInterval(stepSnake, 115);
+      }
+
+      function setSnakeDirection(dir) {
+        if (!snakeRunning) return;
+        if (dir === 'UP' && snakeDir.y !== 1) nextDir = { x: 0, y: -1 };
+        if (dir === 'DOWN' && snakeDir.y !== -1) nextDir = { x: 0, y: 1 };
+        if (dir === 'LEFT' && snakeDir.x !== 1) nextDir = { x: -1, y: 0 };
+        if (dir === 'RIGHT' && snakeDir.x !== -1) nextDir = { x: 1, y: 0 };
+      }
+
+      snakeStartBtn.addEventListener('click', startSnakeGame);
+      document.querySelectorAll('.snake-pad').forEach(btn => {
+        btn.addEventListener('click', () => setSnakeDirection(btn.dataset.dir));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!snakeRunning) return;
+        const keyMap = {
+          ArrowUp: 'UP', w: 'UP', W: 'UP',
+          ArrowDown: 'DOWN', s: 'DOWN', S: 'DOWN',
+          ArrowLeft: 'LEFT', a: 'LEFT', A: 'LEFT',
+          ArrowRight: 'RIGHT', d: 'RIGHT', D: 'RIGHT'
+        };
+        if (keyMap[e.key]) {
+          e.preventDefault();
+          setSnakeDirection(keyMap[e.key]);
+        }
+      });
+
+      // Draw initial static preview
+      snake = [{ x: 8, y: 10 }, { x: 7, y: 10 }, { x: 6, y: 10 }];
+      drawSnakeGame();
+
+      // GAME 2: NEURAL REFLEX AIM
+      const reflexArena = document.getElementById('reflex-arena');
+      const reflexTarget = document.getElementById('reflex-target');
+      const reflexOverlay = document.getElementById('reflex-overlay');
+      const reflexTitle = document.getElementById('reflex-title');
+      const reflexSub = document.getElementById('reflex-sub');
+      const reflexStartBtn = document.getElementById('reflex-start-btn');
+      const reflexTimeEl = document.getElementById('reflex-time');
+      const reflexScoreEl = document.getElementById('reflex-score');
+      const reflexBestEl = document.getElementById('reflex-best');
+
+      let reflexScore = 0;
+      let reflexTime = 30;
+      let reflexBest = Number(localStorage.getItem('vk-reflex-best') || 0);
+      let reflexTimer = null;
+
+      reflexBestEl.textContent = reflexBest;
+
+      function moveReflexTarget() {
+        const pad = 34;
+        const maxX = Math.max(80, reflexArena.clientWidth - pad);
+        const maxY = Math.max(80, reflexArena.clientHeight - pad);
+        const rx = Math.floor(Math.random() * (maxX - pad)) + pad;
+        const ry = Math.floor(Math.random() * (maxY - pad)) + pad;
+        reflexTarget.style.left = rx + 'px';
+        reflexTarget.style.top = ry + 'px';
+      }
+
+      function startReflexGame() {
+        reflexScore = 0;
+        reflexTime = 30;
+        reflexScoreEl.textContent = '0';
+        reflexTimeEl.textContent = '30s';
+        reflexOverlay.classList.add('hidden');
+        reflexTarget.classList.remove('hidden');
+        moveReflexTarget();
+        playClickTone(620);
+
+        clearInterval(reflexTimer);
+        reflexTimer = setInterval(() => {
+          reflexTime--;
+          reflexTimeEl.textContent = reflexTime + 's';
+          if (reflexTime <= 0) {
+            clearInterval(reflexTimer);
+            reflexTarget.classList.add('hidden');
+            if (reflexScore > reflexBest) {
+              reflexBest = reflexScore;
+              localStorage.setItem('vk-reflex-best', reflexBest);
+              reflexBestEl.textContent = reflexBest;
+            }
+            reflexTitle.textContent = `Time's Up! ${reflexScore} Hits`;
+            reflexSub.textContent = `Average speed: ${(reflexScore / 30).toFixed(2)} hits/sec. Want to beat it?`;
+            reflexStartBtn.textContent = 'Retry 30s Challenge';
+            reflexOverlay.classList.remove('hidden');
+            playClickTone(300);
+          }
+        }, 1000);
+      }
+
+      reflexTarget.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        reflexScore++;
+        reflexScoreEl.textContent = reflexScore;
+        playClickTone(820);
+        moveReflexTarget();
+      });
+
+      reflexStartBtn.addEventListener('click', startReflexGame);
+
+      /* 11. DETAIL MODAL LOGIC */
       const modal = document.getElementById('detail-modal');
       const modalBadge = document.getElementById('modal-badge');
       const modalTitle = document.getElementById('modal-title');
@@ -2732,7 +3061,7 @@
         }
       });
 
-      /* 11. COPY EMAIL */
+      /* 12. COPY EMAIL */
       const copyEmailBtn = document.getElementById('copy-email-btn');
       const emailText = document.getElementById('email-text').textContent.trim();
       const copyFeedback = document.getElementById('copy-feedback');
@@ -2759,7 +3088,7 @@
         document.body.removeChild(tempInput);
       });
 
-      /* 12. REAL EMAIL DELIVERY VIA FORMSUBMIT AJAX + MAILTO FALLBACK */
+      /* 13. REAL EMAIL DELIVERY VIA FORMSUBMIT AJAX + MAILTO FALLBACK */
       const contactForm = document.getElementById('contact-form');
       const formFeedback = document.getElementById('form-feedback');
       const sendMsgBtn = document.getElementById('send-msg-btn');
